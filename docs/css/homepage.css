@@ -8,10 +8,26 @@
 /* ---------- hero ---------- */
 
 .site-header {
+    overflow: hidden;
     padding: clamp(var(--space-5), 5vw, var(--space-8)) clamp(var(--space-4), 5vw, var(--space-7)) clamp(var(--space-6), 6vw, var(--space-8));
+    position: relative;
+}
+
+.hero-skeleton {
+    bottom: 6px;
+    color: var(--ink);
+    height: clamp(180px, 27vw, 300px);
+    left: 52%;
+    opacity: 0.07;
+    pointer-events: none;
+    position: absolute;
+    width: auto;
+    z-index: 0;
 }
 
 .header-inner {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: clamp(var(--space-6), 6vw, var(--space-8));
     grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.7fr);
@@ -140,9 +156,18 @@
 
 /* ---------- hero side panel ---------- */
 
+.hero-side > .skull-sticker {
+    right: -14px;
+    top: -28px;
+    transform: rotate(10deg);
+    width: 76px;
+    z-index: 3;
+}
+
 .hero-side {
     align-self: start;
     background: var(--surface);
+    position: relative;
     border: var(--bw) solid var(--ink);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
@@ -274,6 +299,25 @@
     position: absolute;
     text-align: center;
     z-index: 1;
+}
+
+.game-overlay h2,
+.game-overlay p,
+.game-overlay #doom-play {
+    position: relative;
+    z-index: 1;
+}
+
+.doom-skull {
+    bottom: 8px;
+    color: var(--panel-ink);
+    height: auto;
+    opacity: 0.16;
+    pointer-events: none;
+    position: absolute;
+    right: 10px;
+    width: 104px;
+    z-index: 0;
 }
 
 .game-overlay h2 {
@@ -581,6 +625,11 @@
     color: var(--on-inverse);
 }
 
+.site-footer {
+    --pattern-ink: var(--on-inverse);
+    --pattern-opacity: 0.22;
+}
+
 .site-footer :focus-visible {
     outline-color: var(--on-inverse);
 }
@@ -607,6 +656,10 @@
 /* ---------- responsive ---------- */
 
 @media (max-width: 1000px) {
+    .hero-skeleton {
+        display: none;
+    }
+
     .header-inner {
         grid-template-columns: 1fr;
     }
@@ -631,6 +684,12 @@
     .social-links {
         display: grid;
         grid-template-columns: repeat(4, 44px);
+    }
+
+    .hero-side > .skull-sticker {
+        right: 6px;
+        top: -24px;
+        width: 64px;
     }
 
     .site-header h1 {

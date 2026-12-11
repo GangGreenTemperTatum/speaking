@@ -49,6 +49,14 @@ Rules:
 - Buttons: 44px minimum target, ink outline, hard shadow, translate on hover, visible `:focus-visible` ring. Focus colour flips to `--on-inverse` on footers and `--panel-ink` on saturated panels.
 - Pages own their component class names (`tab-btn`, `content-card`, `cve-entry`, `btn-read`, `comic-panel`); `theme.css` supplies the shared look.
 
+## Skeleton motifs
+
+Original line art ships in `docs/img/skeletons.svg` (`skull-sticker`, `skull-line`, `bones-line`, `skeleton-line`) and `docs/img/skeleton-pattern.svg` (a mask tile).
+
+- Stickers use `.skull-sticker`: fixed cream/ink artwork, `pointer-events: none`, positioned per page.
+- Background texture uses `.skeleton-band` (bottom strip), `.skeleton-band--top` (footer strip) or `.skeleton-patterned` (full overlay). The pattern is a CSS mask coloured by `--pattern-ink`, so it follows the light/dark tokens.
+- Every decorative SVG is `aria-hidden="true"` and carries no meaning. Assets are local; `<use>` references must resolve to a symbol in the sprite.
+
 ## Grain
 
 `body::after` paints a fixed, non-interactive SVG turbulence tile at 7% (light) or 9% (dark). It must stay `pointer-events: none` and must not be given a background colour.

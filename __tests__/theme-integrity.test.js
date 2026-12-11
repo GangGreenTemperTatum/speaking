@@ -124,6 +124,42 @@ describe('Theme integrity', () => {
         }
     });
 
+    test('skeleton motifs are local, resolvable and decorative', () => {
+        const sprite = read('img/skeletons.svg');
+        const pattern = read('img/skeleton-pattern.svg');
+        expect(sprite).not.toMatch(/<script|(?:href|src)=["']https?:|url\(["']?https?:/i);
+        expect(pattern).not.toMatch(/<script|(?:href|src)=["']https?:|url\(["']?https?:/i);
+
+        const symbolIds = new Set([...sprite.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map(match => match[1]));
+        expect(symbolIds.size).toBeGreaterThan(0);
+        expect(cssSource('theme.css')).toMatch(/skeleton-pattern\.svg/);
+
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            const base = path.dirname(path.join(DOCS, page));
+            for (const match of html.matchAll(/<use\s+href="([^"]+)"/g)) {
+                const [asset, fragment] = match[1].split('#');
+                expect({ page, asset, exists: fs.existsSync(path.resolve(base, asset)) }).toEqual({
+                    page,
+                    asset,
+                    exists: true
+                });
+                expect({ page, fragment, symbol: symbolIds.has(fragment) }).toEqual({
+                    page,
+                    fragment,
+                    symbol: true
+                });
+            }
+            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom)[^"]*"[^>]*>/g)) {
+                expect({ page, svg: match[0], decorative: /aria-hidden="true"/.test(match[0]) }).toEqual({
+                    page,
+                    svg: match[0],
+                    decorative: true
+                });
+            }
+        }
+    });
+
     test('the published tree stays inside the Pages size limit with URL-safe names', () => {
         const limit = 950_000_000;
         let bytes = 0;

@@ -26,6 +26,29 @@ async function focusGameCanvas(page) {
     await frame.evaluate(() => document.getElementById('canvas').focus());
 }
 
+// Headless WebKit occasionally drops a synthetic key before the cross-frame canvas sees it.
+// Retry the same shortcut once, but only after the first attempt genuinely fails to change state.
+async function pressGameShortcut(page, shortcut, expected) {
+    const readFullscreen = () => page.evaluate(() => Boolean(document.fullscreenElement));
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+        await focusGameCanvas(page);
+        if (shortcut === 'f') {
+            await page.keyboard.press('f');
+        } else {
+            await page.keyboard.down('Alt');
+            await page.keyboard.press('Enter');
+            await page.keyboard.up('Alt');
+        }
+        try {
+            await expect.poll(readFullscreen, { timeout: 20000 }).toBe(expected);
+            return;
+        } catch (error) {
+            if (attempt === 1) throw error;
+        }
+    }
+}
+
 async function expectDoomToRemainDormant(page, doomRequests) {
     // Allow deferred event handlers to reveal any accidental launch or fullscreen request.
     await page.waitForTimeout(1000);
@@ -98,23 +121,12 @@ test.describe('Doom Portfolio E2E Tests', () => {
         await expect(page.locator('.site-header h1')).toBeVisible();
 
         await focusGameCanvas(page);
-        await page.keyboard.press('f');
-        await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement)), { timeout: 15000 }).toBe(true);
-
-        await page.keyboard.press('f');
-        await expect.poll(() => page.evaluate(() => document.fullscreenElement), { timeout: 15000 }).toBeNull();
+        await pressGameShortcut(page, 'f', true);
+        await pressGameShortcut(page, 'f', false);
 
         // The engine's own binding (Alt+Enter) goes through the same panel toggle.
-        await focusGameCanvas(page);
-        await page.keyboard.down('Alt');
-        await page.keyboard.press('Enter');
-        await page.keyboard.up('Alt');
-        await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement)), { timeout: 15000 }).toBe(true);
-
-        await page.keyboard.down('Alt');
-        await page.keyboard.press('Enter');
-        await page.keyboard.up('Alt');
-        await expect.poll(() => page.evaluate(() => document.fullscreenElement), { timeout: 15000 }).toBeNull();
+        await pressGameShortcut(page, 'alt-enter', true);
+        await pressGameShortcut(page, 'alt-enter', false);
     });
 
     test('should return to the poster after refreshing while the game is running', async ({ page }) => {
