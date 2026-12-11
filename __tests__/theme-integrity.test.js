@@ -132,6 +132,11 @@ describe('Theme integrity', () => {
 
         const symbolIds = new Set([...sprite.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map(match => match[1]));
         expect(symbolIds.size).toBeGreaterThan(0);
+        for (const id of ['dino-rex-line', 'dino-longneck-line']) {
+            expect({ id, present: symbolIds.has(id) }).toEqual({ id, present: true });
+        }
+        expect({ rex: /data-motif="dino-rex"/.test(pattern) }).toEqual({ rex: true });
+        expect({ longneck: /data-motif="dino-longneck"/.test(pattern) }).toEqual({ longneck: true });
         expect(cssSource('theme.css')).toMatch(/skeleton-pattern\.svg/);
 
         for (const page of SITE_PAGES) {
@@ -150,7 +155,7 @@ describe('Theme integrity', () => {
                     symbol: true
                 });
             }
-            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom)[^"]*"[^>]*>/g)) {
+            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom|dino)[^"]*"[^>]*>/g)) {
                 expect({ page, svg: match[0], decorative: /aria-hidden="true"/.test(match[0]) }).toEqual({
                     page,
                     svg: match[0],

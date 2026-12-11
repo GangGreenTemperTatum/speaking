@@ -25,6 +25,32 @@
     z-index: 0;
 }
 
+.hero-dino {
+    bottom: 4px;
+    height: clamp(150px, 20vw, 230px);
+    opacity: 0.16;
+    pointer-events: none;
+    position: absolute;
+    width: auto;
+    z-index: 0;
+}
+
+.hero-dino--rex {
+    bottom: -4px;
+    color: var(--orange);
+    height: clamp(120px, 15vw, 180px);
+    left: 34%;
+    transform: rotate(-5deg);
+}
+
+.hero-dino--longneck {
+    bottom: 12px;
+    color: var(--teal);
+    height: clamp(165px, 23vw, 260px);
+    right: 4%;
+    transform: rotate(4deg);
+}
+
 .header-inner {
     position: relative;
     z-index: 1;
@@ -654,6 +680,12 @@
 }
 
 /* ---------- responsive ---------- */
+
+@media (max-width: 1240px) {
+    .hero-dino {
+        display: none;
+    }
+}
 
 @media (max-width: 1000px) {
     .hero-skeleton {
