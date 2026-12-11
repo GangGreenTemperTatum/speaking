@@ -5,6 +5,7 @@ const PAGES = [
     { path: 'cves.html?id=cve-2026-86490', name: 'cve case file' },
     { path: 'content-viewer.html?type=conference&id=blackhat-2026', name: 'conference case file' },
     { path: 'content-viewer.html?type=television&id=bbc-2026', name: 'television case file' },
+    { path: 'content-viewer.html?type=television&id=bbc-ethical-hacking-2026-12-11', name: 'BBC ethical hacking case file' },
     { path: '404.html', name: '404' },
     { path: 'podcasts/index.html', name: 'podcasts' },
     { path: 'publications/index.html', name: 'publications' },
