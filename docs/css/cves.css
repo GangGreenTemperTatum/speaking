@@ -4,6 +4,8 @@
 
 .case-header {
     background: var(--paper);
+    overflow: hidden;
+    position: relative;
     border-bottom: var(--bw) solid var(--ink);
     color: var(--ink);
     padding: var(--space-5) clamp(var(--space-4), 6vw, var(--space-8)) clamp(var(--space-7), 8vw, var(--space-8));
@@ -70,6 +72,14 @@
     font-size: 0.72rem;
     margin-left: auto;
     text-align: right;
+}
+
+.case-header > .skull-sticker {
+    right: clamp(var(--space-4), 6vw, var(--space-8));
+    top: clamp(64px, 9vw, 96px);
+    transform: rotate(9deg);
+    width: clamp(64px, 7vw, 96px);
+    z-index: 3;
 }
 
 .brand-mark span {
@@ -456,6 +466,12 @@
 }
 
 /* ---------- responsive ---------- */
+
+@media (max-width: 1000px) {
+    .case-header > .skull-sticker {
+        display: none;
+    }
+}
 
 @media (max-width: 760px) {
     .case-nav {

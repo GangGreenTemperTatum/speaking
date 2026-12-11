@@ -373,6 +373,41 @@ test.describe('Interaction details', () => {
         }
     });
 
+    test('skeleton motifs render and stay decorative', async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await open(page, 'index.html');
+        const home = await page.evaluate(() => {
+            const sticker = document.querySelector('.skull-sticker');
+            const skeleton = document.querySelector('.hero-skeleton');
+            const band = getComputedStyle(document.querySelector('.site-header'), '::before');
+            const stickerBox = sticker?.getBoundingClientRect();
+            const skeletonBox = skeleton?.getBoundingClientRect();
+            return {
+                stickerWidth: stickerBox ? Math.round(stickerBox.width) : 0,
+                skeletonHeight: skeletonBox ? Math.round(skeletonBox.height) : 0,
+                mask: (band.maskImage || band.webkitMaskImage || '').includes('skeleton-pattern'),
+                pointer: sticker ? getComputedStyle(sticker).pointerEvents : ''
+            };
+        });
+        expect({ sticker: home.stickerWidth >= 64 }).toEqual({ sticker: true });
+        expect({ skeleton: home.skeletonHeight >= 180 }).toEqual({ skeleton: true });
+        expect({ mask: home.mask }).toEqual({ mask: true });
+        expect({ pointerEvents: home.pointer }).toEqual({ pointerEvents: 'none' });
+
+        await open(page, 'publications/index.html');
+        const category = await page.evaluate(() => {
+            const sticker = document.querySelector('.intro-panel .skull-sticker');
+            const pattern = getComputedStyle(document.querySelector('.intro-panel'), '::before');
+            const box = sticker?.getBoundingClientRect();
+            return {
+                stickerWidth: box ? Math.round(box.width) : 0,
+                mask: (pattern.maskImage || pattern.webkitMaskImage || '').includes('skeleton-pattern')
+            };
+        });
+        expect({ sticker: category.stickerWidth >= 56 }).toEqual({ sticker: true });
+        expect({ mask: category.mask }).toEqual({ mask: true });
+    });
+
     test('document references are internally consistent', async ({ page }) => {
         for (const entry of PAGES) {
             await open(page, entry.path);

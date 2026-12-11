@@ -338,6 +338,65 @@ iframe:focus-visible {
     transform: translateY(0);
 }
 
+/* ---------- skeleton motifs ---------- */
+
+.skull-sticker {
+    color: var(--ink);
+    filter: drop-shadow(3px 3px 0 var(--panel-ink));
+    height: auto;
+    pointer-events: none;
+    position: absolute;
+    transform: rotate(8deg);
+    width: clamp(64px, 6vw, 92px);
+    z-index: 2;
+}
+
+.sticker-icon {
+    flex: 0 0 auto;
+    height: 1.15em;
+    width: 1.15em;
+}
+
+.skeleton-patterned {
+    isolation: isolate;
+    position: relative;
+}
+
+.skeleton-patterned::before,
+.skeleton-band::before {
+    -webkit-mask: url("../img/skeleton-pattern.svg") repeat;
+    -webkit-mask-size: 160px 160px;
+    background-color: var(--pattern-ink, var(--ink));
+    content: "";
+    inset: 0;
+    mask: url("../img/skeleton-pattern.svg") repeat;
+    mask-size: 160px 160px;
+    opacity: var(--pattern-opacity, 0.1);
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+}
+
+.skeleton-band {
+    isolation: isolate;
+    position: relative;
+}
+
+.skeleton-band::before {
+    bottom: 0;
+    height: 64px;
+    inset-inline: 0;
+    opacity: var(--pattern-opacity, 0.12);
+    top: auto;
+}
+
+.skeleton-band--top::before {
+    bottom: auto;
+    height: 40px;
+    opacity: var(--pattern-opacity, 0.2);
+    top: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

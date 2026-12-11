@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <!-- Original skeleton motifs, drawn for this site. -->
+    <symbol id="skull-sticker" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="#f6e1c6" stroke="#141414" stroke-width="6"/>
+        <g fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+            <path d="M60 22C43 22 30 35 30 52c0 9 4 16 11 21v8h38v-8c7-5 11-12 11-21 0-17-13-30-30-30Z"/>
+            <path d="M60 58l-5 9h10l-5-9Z" fill="#141414" stroke="none"/>
+            <path d="M42 81v15M50 81v15M58 81v15M66 81v15M74 81v15M82 81v15"/>
+            <path d="M36 96h48"/>
+            <path d="M49 47a7 8 0 1 0 0.1 0M71 47a7 8 0 1 0 0.1 0" fill="#141414" stroke="none"/>
+        </g>
+    </symbol>
+
+    <symbol id="skull-line" viewBox="0 0 120 120">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+            <path d="M60 16C42 16 28 30 28 48c0 10 5 18 12 23v10h40V71c7-5 12-13 12-23 0-18-14-32-32-32Z"/>
+            <circle cx="47" cy="46" r="8"/>
+            <circle cx="73" cy="46" r="8"/>
+            <path d="M60 55l-5 10h10l-5-10Z"/>
+            <path d="M42 81v13M52 81v13M60 81v13M68 81v13M78 81v13"/>
+            <path d="M36 94h48"/>
+        </g>
+    </symbol>
+
+    <symbol id="bones-line" viewBox="0 0 120 120">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="8">
+            <g transform="rotate(45 60 60)">
+                <path d="M30 60h60"/>
+                <circle cx="27" cy="53" r="5"/>
+                <circle cx="27" cy="67" r="5"/>
+                <circle cx="93" cy="53" r="5"/>
+                <circle cx="93" cy="67" r="5"/>
+            </g>
+            <g transform="rotate(-45 60 60)">
+                <path d="M30 60h60"/>
+                <circle cx="27" cy="53" r="5"/>
+                <circle cx="27" cy="67" r="5"/>
+                <circle cx="93" cy="53" r="5"/>
+                <circle cx="93" cy="67" r="5"/>
+            </g>
+        </g>
+    </symbol>
+
+    <symbol id="skeleton-line" viewBox="0 0 200 320">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+            <circle cx="100" cy="44" r="28"/>
+            <circle cx="90" cy="40" r="5" fill="currentColor"/>
+            <circle cx="110" cy="40" r="5" fill="currentColor"/>
+            <path d="M100 48l-5 8h10l-5-8Z"/>
+            <path d="M88 68h24M100 66v8"/>
+            <path d="M100 74v96"/>
+            <path d="M84 94c10 6 42 6 52 0M82 110c12 7 44 7 56 0M84 126c10 6 42 6 52 0M88 142c8 5 36 5 44 0"/>
+            <path d="M84 94L58 122l-6 40"/>
+            <path d="M116 94l30 10 22 26"/>
+            <circle cx="58" cy="122" r="5"/>
+            <circle cx="52" cy="162" r="7"/>
+            <circle cx="168" cy="130" r="7"/>
+            <path d="M84 168c10 10 32 10 42 0"/>
+            <path d="M86 176l-14 54 8 54"/>
+            <path d="M114 176l14 54-8 54"/>
+            <circle cx="72" cy="230" r="6"/>
+            <circle cx="128" cy="230" r="6"/>
+            <path d="M64 284l16 4M136 284l-16 4"/>
+        </g>
+    </symbol>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+    <!-- Mask tile: white shapes on transparent, coloured by the page via CSS. -->
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <g transform="translate(8 6) rotate(-10 60 60) scale(.55)">
+            <path d="M60 16C42 16 28 30 28 48c0 10 5 18 12 23v10h40V71c7-5 12-13 12-23 0-18-14-32-32-32Z"/>
+            <circle cx="47" cy="46" r="8"/>
+            <circle cx="73" cy="46" r="8"/>
+            <path d="M60 55l-5 10h10l-5-10Z"/>
+            <path d="M42 81v13M52 81v13M60 81v13M68 81v13M78 81v13"/>
+            <path d="M36 94h48"/>
+        </g>
+        <g transform="translate(132 28) rotate(18 60 60) scale(.42)">
+            <path d="M30 60h60"/>
+            <circle cx="27" cy="53" r="5"/>
+            <circle cx="27" cy="67" r="5"/>
+            <circle cx="93" cy="53" r="5"/>
+            <circle cx="93" cy="67" r="5"/>
+            <path d="M30 60h60" transform="rotate(90 60 60)"/>
+        </g>
+        <g transform="translate(128 132) rotate(8 60 60) scale(.55)">
+            <path d="M60 16C42 16 28 30 28 48c0 10 5 18 12 23v10h40V71c7-5 12-13 12-23 0-18-14-32-32-32Z"/>
+            <circle cx="47" cy="46" r="8"/>
+            <circle cx="73" cy="46" r="8"/>
+            <path d="M60 55l-5 10h10l-5-10Z"/>
+            <path d="M42 81v13M52 81v13M60 81v13M68 81v13M78 81v13"/>
+            <path d="M36 94h48"/>
+        </g>
+        <g transform="translate(2 138) rotate(-24 60 60) scale(.4)">
+            <path d="M30 60h60"/>
+            <circle cx="27" cy="53" r="5"/>
+            <circle cx="27" cy="67" r="5"/>
+            <circle cx="93" cy="53" r="5"/>
+            <circle cx="93" cy="67" r="5"/>
+            <path d="M30 60h60" transform="rotate(90 60 60)"/>
+        </g>
+    </g>
+</svg>
