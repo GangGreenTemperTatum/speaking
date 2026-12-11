@@ -383,17 +383,34 @@ test.describe('Interaction details', () => {
             const band = getComputedStyle(document.querySelector('.site-header'), '::before');
             const stickerBox = sticker?.getBoundingClientRect();
             const skeletonBox = skeleton?.getBoundingClientRect();
+            const dinos = [...document.querySelectorAll('.hero-dino')].map(dino => {
+                const box = dino.getBoundingClientRect();
+                return {
+                    height: Math.round(box.height),
+                    width: Math.round(box.width),
+                    pointer: getComputedStyle(dino).pointerEvents,
+                    hidden: dino.getAttribute('aria-hidden')
+                };
+            });
             return {
                 stickerWidth: stickerBox ? Math.round(stickerBox.width) : 0,
                 skeletonHeight: skeletonBox ? Math.round(skeletonBox.height) : 0,
+                dinos,
                 mask: (band.maskImage || band.webkitMaskImage || '').includes('skeleton-pattern'),
                 pointer: sticker ? getComputedStyle(sticker).pointerEvents : ''
             };
         });
         expect({ sticker: home.stickerWidth >= 64 }).toEqual({ sticker: true });
         expect({ skeleton: home.skeletonHeight >= 180 }).toEqual({ skeleton: true });
+        expect({ count: home.dinos.length }).toEqual({ count: 2 });
+        expect({ heights: home.dinos.every(dino => dino.height >= 120 && dino.width >= 180) }).toEqual({ heights: true });
+        expect({ pointer: home.dinos.every(dino => dino.pointer === 'none') }).toEqual({ pointer: true });
+        expect({ hidden: home.dinos.every(dino => dino.hidden === 'true') }).toEqual({ hidden: true });
         expect({ mask: home.mask }).toEqual({ mask: true });
         expect({ pointerEvents: home.pointer }).toEqual({ pointerEvents: 'none' });
+
+        await page.setViewportSize({ width: 1024, height: 800 });
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.hero-dino')].every(dino => getComputedStyle(dino).display === 'none'))).toBe(true);
 
         await open(page, 'publications/index.html');
         const category = await page.evaluate(() => {
