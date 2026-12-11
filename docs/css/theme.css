@@ -67,6 +67,11 @@
     --panel-ink: #141414;
     --panel-paper: #f6e1c6;
     --stage: #0d0b0a;
+    /* Fixed plush-moose palette (mascot stays brown in both schemes). */
+    --moose-fur: #d79a5d;
+    --moose-muzzle: #eab77c;
+    --moose-antler: #754b30;
+    --moose-ear: #4e3020;
     --dot: color-mix(in srgb, var(--on-accent) 55%, transparent);
 
     /* Sticker colours */

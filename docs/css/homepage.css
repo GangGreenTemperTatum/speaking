@@ -69,6 +69,75 @@
     overflow-wrap: anywhere;
 }
 
+.moose-mark {
+    display: inline-block;
+    filter: drop-shadow(4px 4px 0 var(--ink));
+    height: auto;
+    margin-right: 0.08em;
+    pointer-events: none;
+    transform: rotate(-4deg);
+    vertical-align: middle;
+    width: clamp(56px, 9vw, 126px);
+}
+
+.moose-bg {
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 7;
+}
+
+.moose-fur {
+    fill: var(--moose-fur);
+    stroke: var(--ink);
+    stroke-linejoin: round;
+    stroke-width: 7;
+}
+
+.moose-muzzle {
+    fill: var(--moose-muzzle);
+    stroke: var(--ink);
+    stroke-linejoin: round;
+    stroke-width: 6;
+}
+
+.moose-ear-inner {
+    fill: var(--moose-ear);
+    stroke: var(--ink);
+    stroke-width: 4;
+}
+
+.moose-antler-outline {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 30;
+}
+
+.moose-antler-fill {
+    fill: none;
+    stroke: var(--moose-antler);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 20;
+}
+
+.moose-ink {
+    fill: var(--ink);
+}
+
+.moose-glint {
+    fill: var(--surface);
+}
+
+.moose-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4;
+}
+
 .site-header h1 .handle {
     display: inline-block;
     text-transform: none;

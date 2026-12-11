@@ -155,7 +155,7 @@ describe('Theme integrity', () => {
                     symbol: true
                 });
             }
-            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom|dino)[^"]*"[^>]*>/g)) {
+            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom|dino|moose)[^"]*"[^>]*>/g)) {
                 expect({ page, svg: match[0], decorative: /aria-hidden="true"/.test(match[0]) }).toEqual({
                     page,
                     svg: match[0],
@@ -231,6 +231,20 @@ describe('Theme integrity', () => {
                 expect({ page, pressed: /\baria-pressed="false"/.test(button) }).toEqual({ page, pressed: true });
             }
         }
+    });
+
+    test('the homepage masthead uses the custom moose badge', () => {
+        const html = read('index.html');
+        const heading = html.match(/<h1>([\s\S]*?)<\/h1>/);
+        expect(heading).not.toBeNull();
+        expect(heading[1]).toContain('class="moose-mark"');
+        expect(heading[1]).toContain('aria-hidden="true"');
+        expect(heading[1]).toContain('ADS DAWSON');
+        expect(heading[1]).toContain('@0xmoose');
+        expect(heading[1]).not.toContain('🫎');
+        expect(cssSource('homepage.css')).toMatch(/\.moose-mark\s*\{/);
+        expect(cssSource('homepage.css')).toMatch(/\.moose-antler-fill\s*\{/);
+        expect(cssSource('homepage.css')).toMatch(/\.moose-fur\s*\{/);
     });
 
     test('the theme fonts are self-hosted and present', () => {
