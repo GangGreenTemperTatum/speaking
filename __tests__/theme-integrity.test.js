@@ -124,6 +124,31 @@ describe('Theme integrity', () => {
         }
     });
 
+    test('the published tree stays inside the Pages size limit with URL-safe names', () => {
+        const limit = 950_000_000;
+        let bytes = 0;
+        const hostile = [];
+
+        const walk = directory => {
+            for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+                const full = path.join(directory, entry.name);
+                if (entry.isDirectory()) {
+                    walk(full);
+                    continue;
+                }
+                bytes += fs.statSync(full).size;
+                if (/[#?]/.test(entry.name)) hostile.push(path.relative(DOCS, full));
+            }
+        };
+        walk(DOCS);
+
+        expect({ underLimit: bytes < limit, megabytes: Math.round(bytes / 1e6) }).toEqual({
+            underLimit: true,
+            megabytes: expect.any(Number)
+        });
+        expect(hostile).toEqual([]);
+    });
+
     test('every third-party stylesheet is pinned with subresource integrity', () => {
         for (const page of SITE_PAGES) {
             const html = read(page);
