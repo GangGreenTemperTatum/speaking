@@ -392,9 +392,18 @@ test.describe('Interaction details', () => {
                     hidden: dino.getAttribute('aria-hidden')
                 };
             });
+            const moose = document.querySelector('.moose-mark');
+            const mooseBox = moose?.getBoundingClientRect();
             return {
                 stickerWidth: stickerBox ? Math.round(stickerBox.width) : 0,
                 skeletonHeight: skeletonBox ? Math.round(skeletonBox.height) : 0,
+                moose: {
+                    height: mooseBox ? Math.round(mooseBox.height) : 0,
+                    width: mooseBox ? Math.round(mooseBox.width) : 0,
+                    pointer: moose ? getComputedStyle(moose).pointerEvents : '',
+                    hidden: moose?.getAttribute('aria-hidden'),
+                    heading: document.querySelector('h1')?.innerText.trim()
+                },
                 dinos,
                 mask: (band.maskImage || band.webkitMaskImage || '').includes('skeleton-pattern'),
                 pointer: sticker ? getComputedStyle(sticker).pointerEvents : ''
@@ -408,6 +417,10 @@ test.describe('Interaction details', () => {
         expect({ hidden: home.dinos.every(dino => dino.hidden === 'true') }).toEqual({ hidden: true });
         expect({ mask: home.mask }).toEqual({ mask: true });
         expect({ pointerEvents: home.pointer }).toEqual({ pointerEvents: 'none' });
+        expect({ width: home.moose.width >= 100, height: home.moose.height >= 100 }).toEqual({ width: true, height: true });
+        expect({ pointer: home.moose.pointer }).toEqual({ pointer: 'none' });
+        expect({ hidden: home.moose.hidden }).toEqual({ hidden: 'true' });
+        expect({ heading: home.moose.heading }).toEqual({ heading: 'ADS DAWSON @0xmoose' });
 
         await page.setViewportSize({ width: 1024, height: 800 });
         await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.hero-dino')].every(dino => getComputedStyle(dino).display === 'none'))).toBe(true);

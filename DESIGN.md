@@ -55,6 +55,7 @@ Rules:
 Original line art ships in `docs/img/skeletons.svg` (`skull-sticker`, `skull-line`, `bones-line`, `skeleton-line`, `dino-rex-line`, `dino-longneck-line`) and `docs/img/skeleton-pattern.svg` (a mask tile that mixes skulls, bones and the two dinosaur outlines).
 
 - Stickers use `.skull-sticker`: fixed cream/ink artwork, `pointer-events: none`, positioned per page.
+- The masthead logo is an inline `.moose-mark`: a custom sticker badge with plush brown fur, an oversized tan muzzle, broad two-lobed brown antlers, dark ear insets, and a hard ink shadow. It replaces the system emoji, uses fixed mascot tokens plus the light/dark ink outline, is `aria-hidden` and pointer-transparent, and scales from 56px to 126px.
 - The homepage adds two large line-art dinosaurs, `.hero-dino--rex` (orange) and `.hero-dino--longneck` (teal), above the skeleton at 16% opacity. They are decorative, pointer-transparent and hidden below 1240px where the hero copy needs the width.
 - Background texture uses `.skeleton-band` (bottom strip), `.skeleton-band--top` (footer strip) or `.skeleton-patterned` (full overlay). The pattern is a CSS mask coloured by `--pattern-ink`, so the skulls, bones and dinos follow the light/dark tokens.
 - Every decorative SVG is `aria-hidden="true"` and carries no meaning. Assets are local; `<use>` references must resolve to a symbol in the sprite.

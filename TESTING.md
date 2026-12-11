@@ -16,9 +16,9 @@ Playwright starts `npx http-server docs -p 8081` itself. A browser suite covers 
 | --- | --- |
 | `__tests__/content-data.test.js` | Content collections stay populated and valid |
 | `__tests__/markdown-rendering-node.test.js`, `title-rendering.test.js`, `content-viewer.test.js` | Markdown, links, images and title handling |
-| `__tests__/theme-integrity.test.js` | Theme boot before styles, one toggle per page, stylesheet order, self-hosted fonts, SRI on third-party stylesheets, internal link resolution, published-site size and URL-safe names, skeleton/dino asset/use integrity, raw-colour drift, token declarations, retired skin, dark-scheme parity/coverage, contrast, heading order, landmarks, skip targets, safe external links |
+| `__tests__/theme-integrity.test.js` | Theme boot before styles, one toggle per page, stylesheet order, self-hosted fonts, SRI on third-party stylesheets, internal link resolution, published-site size and URL-safe names, skeleton/dino/moose asset/use integrity, raw-colour drift, token declarations, retired skin, dark-scheme parity/coverage, contrast, heading order, landmarks, skip targets, safe external links |
 | `__tests__/e2e.spec.js` | Search and filters, tab switching, case-file routes, narrow viewports, Doom panel lifecycle |
-| `__tests__/theme.spec.js` | Every page at 320/375/768/1024/1440px in light and dark: overflow, palette, real font loading, text/icon/focus contrast, icon touch targets, accessible names, skip focus, tab and live-status state, DOM references, skeleton/dino motif rendering, 200% text reflow (including the Doom poster), theme toggle keyboard/persistence/system precedence, forced colors, reduced motion, console errors |
+| `__tests__/theme.spec.js` | Every page at 320/375/768/1024/1440px in light and dark: overflow, palette, real font loading, text/icon/focus contrast, icon touch targets, accessible names, skip focus, tab and live-status state, DOM references, skeleton/dino/moose motif rendering, 200% text reflow (including the Doom poster), theme toggle keyboard/persistence/system precedence, forced colors, reduced motion, console errors |
 
 The design contract lives in [DESIGN.md](DESIGN.md).
 
