@@ -118,7 +118,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
         color-scheme: dark;
 
         --paper: #15120f;
@@ -137,6 +137,32 @@
         --grain-opacity: 0.09;
         --grain-blend: screen;
     }
+}
+
+/* Manual override. Keep these tokens in sync with the media palette above;
+   theme-integrity.test.js compares both token sets. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --paper: #15120f;
+    --paper-2: #0f0d0b;
+    --surface: #211b15;
+    --surface-2: #2a231b;
+    --field: #1b1712;
+    --ink: #f6e1c6;
+    --ink-2: #dcc9ad;
+    --ink-3: #a69074;
+
+    --accent-ink: #ff9a6b;
+    --focus: #ffd24a;
+    --red: #ff7b72;
+
+    --grain-opacity: 0.09;
+    --grain-blend: screen;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
 }
 
 /* ---------- base ---------- */
@@ -267,6 +293,73 @@ iframe:focus-visible {
 
 ::selection {
     background: var(--pink);
+    color: var(--on-accent);
+}
+
+/* Theme toggle: same sticker language as .sticker, but interactive. */
+.theme-toggle {
+    align-items: center;
+    background: var(--surface);
+    border: var(--bw-thin) solid var(--ink);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    gap: 0.45em;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    min-height: 44px;
+    padding: 0.55em 0.85em;
+    text-transform: uppercase;
+    transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.theme-toggle i {
+    font-size: 0.95em;
+    line-height: 1;
+}
+
+.theme-toggle:hover {
+    background: var(--yellow);
+    box-shadow: var(--shadow);
+    color: var(--on-accent);
+    transform: translate(-1px, -1px);
+}
+
+.theme-toggle:active {
+    box-shadow: none;
+    transform: translate(2px, 2px);
+}
+
+.theme-toggle[aria-pressed="true"] {
+    background: var(--pink);
+    color: var(--on-accent);
+}
+
+.theme-toggle[aria-pressed="true"]:hover {
+    background: var(--yellow);
+}
+
+.intro-panel .theme-toggle {
+    background: var(--panel-paper);
+    border-color: var(--panel-ink);
+    box-shadow: 3px 3px 0 var(--panel-ink);
+    color: var(--panel-ink);
+}
+
+.intro-panel .theme-toggle:hover,
+.intro-panel .theme-toggle:focus-visible {
+    background: var(--yellow);
+    color: var(--on-accent);
+}
+
+.intro-panel .theme-toggle[aria-pressed="true"] {
+    background: var(--pink);
+    border-color: var(--panel-ink);
     color: var(--on-accent);
 }
 

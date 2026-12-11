@@ -6,11 +6,11 @@ The published site uses a neo-brutalist skin: warm cream paper, ink outlines, sa
 
 - Reference: retro-comic neo-brutalism — thick ink borders, rounded chunky cards, pink/orange/teal/yellow colour blocks, sticker badges, printed-paper grain.
 - Every page shares one palette and one type system. No page-specific accent colours.
-- Color scheme follows the operating system: light by default, `prefers-color-scheme: dark` flips paper and ink while the sticker colours stay saturated.
+- Color scheme follows the operating system until the visitor uses the `.theme-toggle` sticker: the choice persists in `localStorage` (`portfolio-theme`) and applies to every page. `docs/js/theme.js` loads synchronously before `theme.css` so `data-theme` is set before first paint; with JavaScript disabled, the `prefers-color-scheme` fallback still applies.
 
 ## Tokens
 
-All tokens live in the first `:root` block of `docs/css/theme.css`; the dark scheme overrides the semantic ones in the `prefers-color-scheme` block. Page stylesheets must not introduce raw colours or font stacks; radii, border widths and shadow offsets use the shared shape tokens.
+All tokens live in the first `:root` block of `docs/css/theme.css`; the dark scheme overrides the semantic ones in both the `prefers-color-scheme` block (no manual choice) and the `:root[data-theme="dark"]` block (manual choice). The two dark blocks must stay in sync; `theme-integrity.test.js` compares their token sets. Page stylesheets must not introduce raw colours or font stacks; radii, border widths and shadow offsets use the shared shape tokens.
 
 Fonts are self-hosted from `docs/fonts/` (four latin `woff2` files, loaded by `@font-face` in `theme.css`). The only cross-origin resource is the Font Awesome stylesheet, pinned with a SHA-512 `integrity` hash and `crossorigin="anonymous"` on every page.
 
@@ -44,6 +44,7 @@ Rules:
 ## Components
 
 - `.sticker`: pill badge with ink outline, hard shadow and `.sticker--pink` / `--orange` / `--lime` modifiers.
+- `.theme-toggle`: interactive sticker that flips light/dark. One per page, 44px minimum target, `aria-pressed` reflects dark mode, and its visible label and icon show the current scheme.
 - `.label`, `.meta-label`, `.eyebrow`: monospaced uppercase metadata.
 - `.skip-link` / `.visually-hidden`: keyboard bypass and screen-reader-only text.
 - Buttons: 44px minimum target, ink outline, hard shadow, translate on hover, visible `:focus-visible` ring. Focus colour flips to `--on-inverse` on footers and `--panel-ink` on saturated panels.
@@ -63,15 +64,18 @@ Original line art ships in `docs/img/skeletons.svg` (`skull-sticker`, `skull-lin
 
 ## Dark scheme
 
-The dark block in `theme.css` overrides `--paper`, surfaces, ink, accent text, focus and grain. Saturated stickers, `--inverse`/`--on-inverse` and `--panel-ink`/`--panel-paper` intentionally stay fixed: a black footer and a black outline on a pink poster read correctly in both schemes. The automated contrast test asserts every semantic pair at 4.5:1 or better.
+The dark blocks in `theme.css` override `--paper`, surfaces, ink, accent text, focus and grain. Saturated stickers, `--inverse`/`--on-inverse` and `--panel-ink`/`--panel-paper` intentionally stay fixed: a black footer and a black outline on a pink poster read correctly in both schemes. The automated contrast test asserts every semantic pair at 4.5:1 or better in both schemes.
+
+The visitor's toggle sets `data-theme="light"` or `data-theme="dark"` on `<html>` and wins over the operating system on reload. Clearing `portfolio-theme` returns control to `prefers-color-scheme`. The label names the current scheme and the icon matches it (sun for light, moon for dark).
 
 ## Adding a page
 
-1. Link `theme.css` before the page stylesheet; the fonts ship inside it.
+1. Load `js/theme.js` before `theme.css` (with `../` on nested pages), then link `theme.css` before the page stylesheet; the fonts ship inside it.
 2. Load Font Awesome only if icons are used.
 3. Add `<html lang>`, the viewport meta, one `<h1>`, a skip link and a `main` landmark whose id the skip link targets. Give the target `tabindex="-1"` so focus lands there.
-4. Add the page to `SITE_PAGES` in `__tests__/theme-integrity.test.js` and `PAGES` in `__tests__/theme.spec.js`.
-5. Keep raw colours out of the page stylesheet; extend tokens in `theme.css` if a new semantic colour is genuinely needed.
+4. Add one `[data-theme-toggle]` button in the page chrome; the shared controller wires it.
+5. Add the page to `SITE_PAGES` in `__tests__/theme-integrity.test.js` and `PAGES` in `__tests__/theme.spec.js`.
+6. Keep raw colours out of the page stylesheet; extend tokens in `theme.css` if a new semantic colour is genuinely needed.
 
 ## Guardrails
 
@@ -80,4 +84,4 @@ npm test              # jest, including theme-integrity.test.js
 npm run test:e2e      # playwright: behaviour + theme.spec.js
 ```
 
-`theme-integrity.test.js` checks stylesheet order, retired skin removal, self-hosted font files, third-party stylesheet SRI, internal link resolution, asset existence, raw-colour drift, token declarations, dark-scheme coverage, contrast ratios, heading order, landmarks, skip targets, target-blank isolation and unsafe schemes. `theme.spec.js` exercises every page at 320/375/768/1024/1440px in light and dark: overflow, applied palette, real font loading, text, icon and focus-ring contrast, icon-only 44px targets, accessible names, skip-link focus, tab state and live status, DOM reference integrity, 200% text reflow including the Doom poster, forced colors, reduced motion and console errors. The existing `e2e.spec.js` remains the behaviour guard for search, filters, case files and the Doom panel.
+`theme-integrity.test.js` checks theme boot before styles, one toggle per page, stylesheet order, retired skin removal, self-hosted font files, third-party stylesheet SRI, internal link resolution, asset existence, raw-colour drift, token declarations, dark-scheme parity/coverage, contrast ratios, heading order, landmarks, skip targets, target-blank isolation and unsafe schemes. `theme.spec.js` exercises every page at 320/375/768/1024/1440px in light and dark: overflow, applied palette, real font loading, text, icon and focus-ring contrast, icon-only 44px targets, accessible names, skip-link focus, tab state and live status, DOM reference integrity, 200% text reflow including the Doom poster, theme toggle persistence/system precedence/no-JS fallback, forced colors, reduced motion and console errors. The existing `e2e.spec.js` remains the behaviour guard for search, filters, case files and the Doom panel.
