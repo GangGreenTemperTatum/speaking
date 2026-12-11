@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Not Found | Ads Dawson</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto+Mono:wght@400;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to the message</a>
     <div class="comic-container">
         <!-- Header Panel -->
         <header class="comic-panel intro-panel">
@@ -24,7 +23,7 @@
         </header>
 
         <!-- Main Content -->
-        <main class="comic-grid">
+        <main class="comic-grid" id="main" tabindex="-1">
             <section class="content-section active">
                 <div class="comic-panel">
                     <div class="panel-content">
@@ -43,13 +42,13 @@
         <footer class="comic-panel footer-panel">
             <div class="panel-content">
                 <div class="social-links">
-                    <a href="https://github.com/GangGreenTemperTatum" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com/in/adamdawson0" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://bugcrowd.com/h/0xmoose" target="_blank" title="Bugcrowd Profile"><i class="fas fa-bug"></i></a>
-                    <a href="https://hackerone.com/0xmoose" target="_blank" title="HackerOne Profile"><i class="fas fa-user-secret"></i></a>
-                    <a href="https://arxiv.org/a/dawson_a_1.html" target="_blank" title="arXiv Author Profile"><i class="fas fa-file-alt"></i></a>
-                    <a href="https://scholar.google.com/citations?hl=en&view_op=list_works&authuser=1&gmla=AEk_c1uE4w0qL7MdjrA-0HX3DftQfBN3v04ze2OG5VaZlLfEuPc66atm1GXVmC8_x1MNpQuZ_ycUxHyYGwYfEQ&user=pY1bjzIAAAAJ" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-                    <a href="https://0xmoose.substack.com/" target="_blank" title="Substack Blog"><i class="fas fa-pen-nib"></i></a>
+                    <a href="https://github.com/GangGreenTemperTatum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com/in/adamdawson0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://bugcrowd.com/h/0xmoose" target="_blank" rel="noopener noreferrer" title="Bugcrowd Profile" aria-label="Bugcrowd profile"><i class="fas fa-bug" aria-hidden="true"></i></a>
+                    <a href="https://hackerone.com/0xmoose" target="_blank" rel="noopener noreferrer" title="HackerOne Profile" aria-label="HackerOne profile"><i class="fas fa-user-secret" aria-hidden="true"></i></a>
+                    <a href="https://arxiv.org/a/dawson_a_1.html" target="_blank" rel="noopener noreferrer" title="arXiv Author Profile" aria-label="arXiv author profile"><i class="fas fa-file-alt" aria-hidden="true"></i></a>
+                    <a href="https://scholar.google.com/citations?hl=en&view_op=list_works&authuser=1&gmla=AEk_c1uE4w0qL7MdjrA-0HX3DftQfBN3v04ze2OG5VaZlLfEuPc66atm1GXVmC8_x1MNpQuZ_ycUxHyYGwYfEQ&user=pY1bjzIAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar profile"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+                    <a href="https://0xmoose.substack.com/" target="_blank" rel="noopener noreferrer" title="Substack Blog" aria-label="Substack blog"><i class="fas fa-pen-nib" aria-hidden="true"></i></a>
                 </div>
                 <p>&copy; <span id="year"></span> Ads Dawson. All rights reserved.</p>
                 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

@@ -19,6 +19,8 @@ npm run test:e2e   # playwright, when a page's behaviour changed
 
 Content lives in `docs/js/content-data.js`; see the `portfolio-add-content` skill for the add-an-entry flow. Commit the regenerated `docs/data/content.json` alongside the data change.
 
+CSS or markup changes must keep the shared theme contract in [DESIGN.md](DESIGN.md): use the tokens from `docs/css/theme.css`, load `theme.css` before the page stylesheet, and run `npm run test:e2e` so the light/dark, contrast and overflow checks run.
+
 ## Checks that run on every change
 
 - **pre-commit** (`.pre-commit-config.yaml`): conventional commit messages, whitespace and file hygiene, `actionlint` and `zizmor` on the workflows, a full-SHA-pin check on actions, TruffleHog on the diff, and the jest suite.

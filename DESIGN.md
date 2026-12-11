@@ -1,0 +1,75 @@
+# Design System
+
+The published site uses a neo-brutalist skin: warm cream paper, ink outlines, saturated sticker blocks, hard offset shadows and heavy display type. `docs/css/theme.css` owns the tokens and shared building blocks; page stylesheets only add layout.
+
+## Direction
+
+- Reference: retro-comic neo-brutalism — thick ink borders, rounded chunky cards, pink/orange/teal/yellow colour blocks, sticker badges, printed-paper grain.
+- Every page shares one palette and one type system. No page-specific accent colours.
+- Color scheme follows the operating system: light by default, `prefers-color-scheme: dark` flips paper and ink while the sticker colours stay saturated.
+
+## Tokens
+
+All tokens live in the first `:root` block of `docs/css/theme.css`; the dark scheme overrides the semantic ones in the `prefers-color-scheme` block. Page stylesheets must not introduce raw colours or font stacks; radii, border widths and shadow offsets use the shared shape tokens.
+
+Fonts are self-hosted from `docs/fonts/` (four latin `woff2` files, loaded by `@font-face` in `theme.css`). The only cross-origin resource is the Font Awesome stylesheet, pinned with a SHA-512 `integrity` hash and `crossorigin="anonymous"` on every page.
+
+| Group | Tokens |
+| --- | --- |
+| Type | `--font-display` (Archivo Black), `--font-body` (Space Grotesk), `--font-mono` (Space Mono) |
+| Paper | `--paper`, `--paper-2`, `--surface`, `--surface-2`, `--field` |
+| Ink | `--ink`, `--ink-2`, `--ink-3`, `--on-accent`, `--inverse`, `--on-inverse`, `--panel-ink`, `--panel-paper` |
+| Stickers | `--pink`, `--orange`, `--teal`, `--blue`, `--yellow`, `--lime`, `--red` |
+| Accent text | `--accent-ink`, `--focus` |
+| Shape | `--bw`, `--bw-thin`, `--bw-hair`, `--bw-bold`, `--radius`, `--radius-sm`, `--radius-xs`, `--radius-lg`, `--radius-pill`, `--shadow`, `--shadow-sm`, `--shadow-lg` |
+| Rhythm | `--space-1` … `--space-8`, `--measure`, `--max` |
+| Motion | `--dur`, `--ease` |
+| Surface | `--stage`, `--dot`, `--grain`, `--grain-opacity`, `--grain-blend` |
+
+Rules:
+
+- Body copy uses `--ink` or `--ink-2`; muted metadata may use `--ink-3` (4.8:1 or better on paper in both schemes).
+- Coloured text on paper uses `--accent-ink`, never the raw sticker colour.
+- Text inside a sticker uses `--on-accent`.
+- Footers and other always-dark surfaces use `--inverse` / `--on-inverse`, so links stay readable in both schemes.
+- Bright panels that stay saturated in both schemes (category heroes, the Doom poster) use the fixed `--panel-ink` / `--panel-paper` pair for their type shadow, borders and CTAs.
+
+## Typography
+
+- Display face: page titles, cards, panel headings. Uppercase, `line-height: 0.88–0.96`, negative tracking.
+- Body: Space Grotesk, `line-height: 1.65`, `max-width: var(--measure)` for prose.
+- Labels: Space Mono uppercase with `0.14em` tracking for eyebrows, dates, badges and buttons.
+- Titles use `text-wrap: balance`; long identifiers set `overflow-wrap: anywhere` on the container.
+
+## Components
+
+- `.sticker`: pill badge with ink outline, hard shadow and `.sticker--pink` / `--orange` / `--lime` modifiers.
+- `.label`, `.meta-label`, `.eyebrow`: monospaced uppercase metadata.
+- `.skip-link` / `.visually-hidden`: keyboard bypass and screen-reader-only text.
+- Buttons: 44px minimum target, ink outline, hard shadow, translate on hover, visible `:focus-visible` ring. Focus colour flips to `--on-inverse` on footers and `--panel-ink` on saturated panels.
+- Pages own their component class names (`tab-btn`, `content-card`, `cve-entry`, `btn-read`, `comic-panel`); `theme.css` supplies the shared look.
+
+## Grain
+
+`body::after` paints a fixed, non-interactive SVG turbulence tile at 7% (light) or 9% (dark). It must stay `pointer-events: none` and must not be given a background colour.
+
+## Dark scheme
+
+The dark block in `theme.css` overrides `--paper`, surfaces, ink, accent text, focus and grain. Saturated stickers, `--inverse`/`--on-inverse` and `--panel-ink`/`--panel-paper` intentionally stay fixed: a black footer and a black outline on a pink poster read correctly in both schemes. The automated contrast test asserts every semantic pair at 4.5:1 or better.
+
+## Adding a page
+
+1. Link `theme.css` before the page stylesheet; the fonts ship inside it.
+2. Load Font Awesome only if icons are used.
+3. Add `<html lang>`, the viewport meta, one `<h1>`, a skip link and a `main` landmark whose id the skip link targets. Give the target `tabindex="-1"` so focus lands there.
+4. Add the page to `SITE_PAGES` in `__tests__/theme-integrity.test.js` and `PAGES` in `__tests__/theme.spec.js`.
+5. Keep raw colours out of the page stylesheet; extend tokens in `theme.css` if a new semantic colour is genuinely needed.
+
+## Guardrails
+
+```bash
+npm test              # jest, including theme-integrity.test.js
+npm run test:e2e      # playwright: behaviour + theme.spec.js
+```
+
+`theme-integrity.test.js` checks stylesheet order, retired skin removal, self-hosted font files, third-party stylesheet SRI, internal link resolution, asset existence, raw-colour drift, token declarations, dark-scheme coverage, contrast ratios, heading order, landmarks, skip targets, target-blank isolation and unsafe schemes. `theme.spec.js` exercises every page at 320/375/768/1024/1440px in light and dark: overflow, applied palette, real font loading, text, icon and focus-ring contrast, icon-only 44px targets, accessible names, skip-link focus, tab state and live status, DOM reference integrity, 200% text reflow including the Doom poster, forced colors, reduced motion and console errors. The existing `e2e.spec.js` remains the behaviour guard for search, filters, case files and the Doom panel.

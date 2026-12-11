@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Neo-brutalist design system
+   --------------------------------------------------------------------------
+   Shared by every page: cream paper, ink outlines, saturated sticker blocks,
+   heavy display type, hard offset shadows and a printed-paper grain.
+
+   Load this file first, then the page stylesheet. Page stylesheets may only
+   use the custom properties declared here; a new colour, radius, shadow or
+   font goes in this file so light/dark stay in sync.
+   ========================================================================== */
+
+/* Self-hosted so the design does not depend on a third-party font CDN. */
+@font-face {
+    font-display: swap;
+    font-family: "Archivo Black";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../fonts/archivo-black-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 400 700;
+    src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Space Mono";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../fonts/space-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-display: swap;
+    font-family: "Space Mono";
+    font-style: normal;
+    font-weight: 700;
+    src: url("../fonts/space-mono-700-latin.woff2") format("woff2");
+}
+
+:root {
+    color-scheme: light;
+
+    /* Type */
+    --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", sans-serif;
+    --font-body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Paper and ink */
+    --paper: #f6e1c6;
+    --paper-2: #eed5b4;
+    --surface: #fbedd8;
+    --surface-2: #f2d9b8;
+    --field: #fff8ea;
+    --ink: #141414;
+    --ink-2: #3b342b;
+    --ink-3: #6a6053;
+    --on-accent: #141414;
+    /* Surfaces that stay dark in both schemes (footers, ink panels). */
+    --inverse: #141414;
+    --on-inverse: #f6e1c6;
+    /* Fixed ink/paper pair for saturated sticker panels in both schemes. */
+    --panel-ink: #141414;
+    --panel-paper: #f6e1c6;
+    --stage: #0d0b0a;
+    --dot: color-mix(in srgb, var(--on-accent) 55%, transparent);
+
+    /* Sticker colours */
+    --pink: #f68097;
+    --orange: #f47035;
+    --teal: #6fb4a4;
+    --blue: #8fb2e8;
+    --yellow: #f6c945;
+    --lime: #cfe07a;
+    --red: #d93b3b;
+
+    /* Accent text colour, dark enough for body copy on paper */
+    --accent-ink: #9c2f0c;
+    --focus: #1d4ed8;
+
+    /* Shape */
+    --bw: 3px;
+    --bw-thin: 2px;
+    --bw-hair: 1px;
+    --bw-bold: 8px;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --radius-xs: 6px;
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+    --shadow-lg: 10px 10px 0 var(--ink);
+
+    /* Rhythm */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --measure: 72ch;
+    --max: 1200px;
+
+    /* Motion */
+    --dur: 160ms;
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+    --grain-opacity: 0.07;
+    --grain-blend: multiply;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --paper: #15120f;
+        --paper-2: #0f0d0b;
+        --surface: #211b15;
+        --surface-2: #2a231b;
+        --field: #1b1712;
+        --ink: #f6e1c6;
+        --ink-2: #dcc9ad;
+        --ink-3: #a69074;
+
+        --accent-ink: #ff9a6b;
+        --focus: #ffd24a;
+        --red: #ff7b72;
+
+        --grain-opacity: 0.09;
+        --grain-blend: screen;
+    }
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--paper);
+    scroll-behavior: smooth;
+    scrollbar-color: var(--ink) var(--paper);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Printed-paper grain, inert and above the page so cards pick it up too. */
+body::after {
+    background-image: var(--grain);
+    background-size: 160px 160px;
+    content: "";
+    inset: 0;
+    mix-blend-mode: var(--grain-blend);
+    opacity: var(--grain-opacity);
+    pointer-events: none;
+    position: fixed;
+    z-index: 9999;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    margin: 0 0 0.5em;
+    overflow-wrap: break-word;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+}
+
+h3 {
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+}
+
+p {
+    margin: 0 0 1em;
+    max-width: var(--measure);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration-color: var(--accent-ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--accent-ink);
+}
+
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Skip targets receive programmatic focus; the whole landmark should not flash a ring. */
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
+.visually-hidden {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+img {
+    height: auto;
+}
+
+:focus-visible {
+    outline: var(--bw) solid var(--focus);
+    outline-offset: 3px;
+}
+
+/* WebKit renders a focused same-document iframe; it needs its own ring. */
+iframe:focus-visible {
+    outline: var(--bw) solid var(--focus);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--pink);
+    color: var(--on-accent);
+}
+
+/* ---------- shared building blocks ---------- */
+
+.label,
+.meta-label,
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    color: var(--accent-ink);
+}
+
+.sticker {
+    align-items: center;
+    background: var(--yellow);
+    border: var(--bw-thin) solid var(--ink);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    color: var(--on-accent);
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    gap: 0.45em;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    padding: 0.45em 0.85em;
+    text-transform: uppercase;
+}
+
+.sticker--pink {
+    background: var(--pink);
+}
+
+.sticker--orange {
+    background: var(--orange);
+}
+
+.sticker--lime {
+    background: var(--lime);
+}
+
+.skip-link {
+    background: var(--ink);
+    border: var(--bw-thin) solid var(--ink);
+    border-radius: var(--radius-sm);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    left: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    position: absolute;
+    text-transform: uppercase;
+    top: var(--space-4);
+    transform: translateY(-200%);
+    z-index: 10000;
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    :root {
+        --dur: 0.001s;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}

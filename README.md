@@ -137,20 +137,9 @@ CVE records are stored in the `cves` array in `docs/js/content-data.js` and rend
 4. Start the local server: `npm start`
 5. Open your browser to http://localhost:8081
 
-### Testing Locally
+### Design and tests
 
-```bash
-npm install -g serve
-cd docs
-serve
-```
-
-Run with the following command to serve the files with CORS enabled:
-
-```bash
-npm install -g http-server
-npx http-server -p 3000 --cors
-```
+The site uses one shared neo-brutalist design system. Tokens, components, the dark scheme and the page checklist are documented in [DESIGN.md](DESIGN.md). `npm test` runs the Jest suites, including theme integrity; `npm run test:e2e` runs Playwright across Chromium, Firefox and WebKit. [TESTING.md](TESTING.md) covers what each suite proves and how to smoke-test locally.
 
 ## License
 

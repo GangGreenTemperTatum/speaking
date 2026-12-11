@@ -117,6 +117,21 @@ test.describe('Doom Portfolio E2E Tests', () => {
         await expect.poll(() => page.evaluate(() => document.fullscreenElement), { timeout: 15000 }).toBeNull();
     });
 
+    test('should return to the poster after refreshing while the game is running', async ({ page }) => {
+        test.setTimeout(120000);
+        await startDoom(page);
+
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForTimeout(3000);
+
+        await expect(page.locator('#doom-start')).toBeVisible();
+        await expect(page.locator('#doom-play')).toBeEnabled();
+        await expect(page.locator('.doom-wrapper')).not.toHaveClass(/doom-started/);
+        expect(await page.locator('#doom-game').getAttribute('src')).toBeNull();
+        expect(page.frames().filter(frame => frame.url().includes('/doom/'))).toHaveLength(0);
+        expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
+    });
+
     test('should offer a retry when the game runtime cannot start', async ({ page }) => {
         test.setTimeout(120000);
         await page.route('**/chocolate-doom.wasm', route => route.abort('failed'));
@@ -196,7 +211,7 @@ test.describe('Doom Portfolio E2E Tests', () => {
     test('should switch tabs when clicked', async ({ page }) => {
         await page.locator('[data-tab="podcasts"]').evaluate(button => button.click());
         await expect(page.locator('[data-tab="podcasts"]')).toHaveClass(/active/);
-        
+
         await page.locator('[data-tab="publications"]').evaluate(button => button.click());
         await expect(page.locator('[data-tab="publications"]')).toHaveClass(/active/);
     });
@@ -217,10 +232,10 @@ test.describe('Doom Portfolio E2E Tests', () => {
     test('should filter content by year', async ({ page }) => {
         await page.selectOption('#year-filter', '2025');
         await page.waitForTimeout(300);
-        
+
         const cards = page.locator('.content-card');
         const count = await cards.count();
-        
+
         if (count > 0) {
             const year = await cards.first().locator('.content-card-year').textContent();
             expect(year).toBe('2025');
@@ -230,7 +245,7 @@ test.describe('Doom Portfolio E2E Tests', () => {
     test('should search content', async ({ page }) => {
         await page.fill('#search-input', 'OWASP');
         await page.waitForTimeout(300);
-        
+
         const cards = page.locator('.content-card');
         expect(await cards.count()).toBeGreaterThan(0);
     });

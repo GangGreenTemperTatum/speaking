@@ -5,360 +5,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Ads Dawson - Principal Frontier AI Red Team Operator at BT6, AI/ML security researcher, co-host of the Critical Thinking - Bug Bounty Podcast, HackerOne ambassador, and offensive security speaker">
     <title>Ads Dawson | Security Research Portfolio</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Press+Start+2P&family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Audiowide&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: 'Roboto', sans-serif;
-            background: #2c3e50;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Header */
-        .site-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-            text-align: center;
-            color: white;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .site-header h1 {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 24px;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
-        }
-
-        .site-header p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .social-links {
-            margin-top: 15px;
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 20px;
-            margin: 0 10px;
-            text-decoration: none;
-            transition: transform 0.2s;
-        }
-
-        .social-links a:hover {
-            transform: scale(1.2);
-        }
-
-        /* Main Layout */
-        .main-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        /* Game Section */
-        .game-section {
-            flex: 2;
-            min-width: 320px;
-            max-width: 600px;
-        }
-
-        .game-wrapper {
-            position: relative;
-            background: #4EC0CA;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            border: 4px solid #fff;
-        }
-
-        /* Content Section */
-        .content-section {
-            flex: 3;
-            min-width: 320px;
-        }
-
-        .content-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 25px;
-            font-family: 'Roboto', sans-serif;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border: 2px solid rgba(255,255,255,0.2);
-        }
-
-        .tab-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-
-        .tab-btn.active {
-            background: #4EC0CA;
-            border-color: #4EC0CA;
-            color: white;
-        }
-
-        .tab-btn i {
-            font-size: 16px;
-        }
-
-        /* Content Grid */
-        .content-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
-            max-height: 600px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
-
-        .content-card {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            border-left: 4px solid #4EC0CA;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .content-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-        }
-
-        .content-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .content-card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: white;
-        }
-
-        .content-card-year {
-            background: #e0e0e0;
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #666;
-        }
-
-        .content-card h3 {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #2c3e50;
-            line-height: 1.3;
-        }
-
-        .content-card p {
-            font-size: 13px;
-            color: #666;
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
-
-        .content-card-meta {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .content-card-tag {
-            background: #f0f0f0;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            color: #666;
-        }
-
-        /* Filters */
-        .filters {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .filters input, .filters select {
-            padding: 10px 15px;
-            border: 2px solid rgba(255,255,255,0.2);
-            border-radius: 25px;
-            background: rgba(255,255,255,0.1);
-            color: white;
-            font-size: 14px;
-            flex: 1;
-        }
-
-        .filters input::placeholder {
-            color: rgba(255,255,255,0.6);
-        }
-
-        .filters select {
-            max-width: 120px;
-            cursor: pointer;
-        }
-
-        .filters select option {
-            background: #2c3e50;
-            color: white;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 968px) {
-            .main-container {
-                flex-direction: column;
-            }
-
-            .game-section {
-                max-width: 100%;
-            }
-
-            .site-header h1 {
-                font-size: 18px;
-            }
-
-            .content-tabs {
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                padding-bottom: 10px;
-            }
-
-            .tab-btn {
-                flex-shrink: 0;
-                padding: 10px 16px;
-                font-size: 12px;
-            }
-        }
-
-        /* Scrollbar styling */
-        .content-grid::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .content-grid::-webkit-scrollbar-track {
-            background: rgba(255,255,255,0.1);
-            border-radius: 4px;
-        }
-
-        .content-grid::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.3);
-            border-radius: 4px;
-        }
-
-        .content-grid::-webkit-scrollbar-thumb:hover {
-            background: rgba(255,255,255,0.5);
-        }
-
-        /* Empty state */
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: rgba(255,255,255,0.6);
-        }
-
-        .empty-state i {
-            font-size: 48px;
-            margin-bottom: 15px;
-            display: block;
-        }
-    </style>
-    <link rel="stylesheet" href="css/cves.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/homepage.css">
-    <link rel="stylesheet" href="css/y2k.css">
 </head>
-<body class="homepage y2k">
-    <!-- Header -->
+<body class="homepage">
+    <a class="skip-link" href="#work">Skip to the work</a>
+
+    <!-- Hero -->
     <header class="site-header">
-        <div class="y2k-ticker" aria-hidden="true"><span>★ NEW!! #1 HackerOne US 2026 ★ Now co-hosting the Critical Thinking Bug Bounty Podcast ★ Catch me on the NahamCon 2026 Prompt2Pwn live panel ★ AI Native LLM Security is in a Humble Bundle ★</span></div>
-        <h1>🫎 ADS DAWSON <span style="font-size: 0.55em; opacity: 0.75; font-weight: normal;">@0xmoose</span></h1>
-        <p>Principal Frontier AI Red Team Operator, <a href="https://bt6.gg" target="_blank" rel="noopener noreferrer" style="color: #9ee7ff; text-decoration: none;">BT6</a> | AI/ML Security Researcher</p>
-        <p style="margin-top: 6px; font-size: 13px;">🎙️ Co-Host, <a href="https://www.criticalthinkingpodcast.io/" target="_blank" rel="noopener noreferrer" style="color: #9ee7ff; text-decoration: none;">Critical Thinking - Bug Bounty Podcast</a> <span style="opacity: 0.75;">(Oct 2026–Present)</span></p>
-        <p style="margin-top: 8px; font-size: 12px; opacity: 0.85;">
-            <a href="https://hackerone.com/leaderboard/country?year=2026&country=US&assetType=WEB_APP&tab=bbp&userTypeTab=individual" target="_blank" rel="noopener noreferrer" title="Ranked #1 as of October 2026 — leaderboards update live" style="color: #ffd700; text-decoration: none;">🇺🇸 #1 HackerOne US 2026</a>
-            &nbsp;·&nbsp;
-            <a href="https://hackerone.com/leaderboard/country?year=2026&country=US&tab=vdp&userTypeTab=individual" target="_blank" rel="noopener noreferrer" style="color: #ffd700; text-decoration: none;">🏆 #1 HackerOne US VDP 2026</a>
-            &nbsp;·&nbsp;
-            <a href="https://hackerone.com/leaderboard/up_and_comers?year=2025&quarter=4&owasp=a1&country=US&assetType=WEB_APP&tab=bbp&userTypeTab=individual" target="_blank" rel="noopener noreferrer" style="color: #ffd700; text-decoration: none;">🏆 #1 HackerOne Up and Comers Q4 2025</a>
-            &nbsp;·&nbsp;
-            <a href="https://hackerone.com/leaderboard/country?year=2025&owasp=a1&country=CA&assetType=WEB_APP&tab=bbp&userTypeTab=individual" target="_blank" rel="noopener noreferrer" style="color: #ffd700; text-decoration: none;">🇨🇦 #2 HackerOne Canada 2025</a>
-        </p>
-        <p style="margin-top: 8px; font-size: 12px; opacity: 0.85;">
-            <a href="https://www.facebook.com/whitehat/event/mbbrc_2026/leaderboard" target="_blank" rel="noopener noreferrer" style="color: #ffd700; text-decoration: none;">Meta MBBRC Taipei 2026 (Top 25)</a>
-            &nbsp;·&nbsp;
-            <a href="https://bugbounty.meta.com/leaderboard/" target="_blank" rel="noopener noreferrer" style="color: #ffd700; text-decoration: none;">Ranked on Meta All-Time Bug Bounty Leaderboard</a>
-        </p>
-        <p style="margin-top: 8px; font-size: 12px; opacity: 0.85;">
-            Brand Ambassador, <a href="https://h1.community/us-south-hackerone-club/" target="_blank" rel="noopener noreferrer" style="color: #9ee7ff; text-decoration: none;">US South HackerOne Club</a>
-            &nbsp;·&nbsp;
-            <a href="https://www.bugcrowd.com/blog/what-is-bugcrowds-hacker-advisory-board/" target="_blank" rel="noopener noreferrer" style="color: #9ee7ff; text-decoration: none;">BugCrowd Hacker Advisory Board</a>
-        </p>
-        <div class="social-links">
-            <a href="https://github.com/GangGreenTemperTatum/speaking" target="_blank" rel="noopener noreferrer" title="Speaking Repository"><i class="fab fa-github"></i></a>
-            <a href="https://linkedin.com/in/adamdawson0" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://bugcrowd.com/h/0xmoose" target="_blank" rel="noopener noreferrer" title="Bugcrowd"><i class="fas fa-bug"></i></a>
-            <a href="https://hackerone.com/0xmoose" target="_blank" rel="noopener noreferrer" title="HackerOne"><i class="fas fa-user-secret"></i></a>
-            <a href="https://linktr.ee/adsdawson" target="_blank" rel="noopener noreferrer" title="Linktree"><i class="fas fa-link"></i></a>
-            <a href="https://arxiv.org/a/dawson_a_1.html" target="_blank" rel="noopener noreferrer" title="arXiv Author Profile"><i class="fas fa-file-alt"></i></a>
-            <a href="https://scholar.google.com/citations?hl=en&view_op=list_works&authuser=1&gmla=AEk_c1uE4w0qL7MdjrA-0HX3DftQfBN3v04ze2OG5VaZlLfEuPc66atm1GXVmC8_x1MNpQuZ_ycUxHyYGWfEQ&user=pY1bjzIAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-            <a href="https://0xmoose.substack.com/" target="_blank" rel="noopener noreferrer" title="Substack Blog"><i class="fas fa-pen-nib"></i></a>
-        </div>
-        <div class="y2k-row">
-            <span class="y2k-construction"><b>UNDER CONSTRUCTION</b></span>
-            <span>Your visits: <span class="y2k-counter" id="y2k-counter">0000001</span></span>
+        <div class="header-inner">
+            <div class="hero-copy">
+                <h1>🫎 ADS DAWSON <span class="handle sticker sticker--pink">@0xmoose</span></h1>
+                <p class="hero-lede">Principal Frontier AI Red Team Operator, <a href="https://bt6.gg" target="_blank" rel="noopener noreferrer">BT6</a> <span aria-hidden="true">|</span> AI/ML Security Researcher</p>
+                <p class="hero-podcast">🎙️ Co-Host, <a href="https://www.criticalthinkingpodcast.io/" target="_blank" rel="noopener noreferrer">Critical Thinking - Bug Bounty Podcast</a> <span class="muted">(Oct 2026–Present)</span></p>
+
+                <ul class="honor-list" aria-label="Selected leaderboards, honors and affiliations">
+                    <li><a href="https://hackerone.com/leaderboard/country?year=2026&amp;country=US&amp;assetType=WEB_APP&amp;tab=bbp&amp;userTypeTab=individual" target="_blank" rel="noopener noreferrer" title="Ranked #1 as of October 2026 — leaderboards update live">🇺🇸 #1 HackerOne US 2026</a></li>
+                    <li><a href="https://hackerone.com/leaderboard/country?year=2026&amp;country=US&amp;tab=vdp&amp;userTypeTab=individual" target="_blank" rel="noopener noreferrer">🏆 #1 HackerOne US VDP 2026</a></li>
+                    <li><a href="https://hackerone.com/leaderboard/up_and_comers?year=2025&amp;quarter=4&amp;owasp=a1&amp;country=US&amp;assetType=WEB_APP&amp;tab=bbp&amp;userTypeTab=individual" target="_blank" rel="noopener noreferrer">🏆 #1 HackerOne Up and Comers Q4 2025</a></li>
+                    <li><a href="https://hackerone.com/leaderboard/country?year=2025&amp;owasp=a1&amp;country=CA&amp;assetType=WEB_APP&amp;tab=bbp&amp;userTypeTab=individual" target="_blank" rel="noopener noreferrer">🇨🇦 #2 HackerOne Canada 2025</a></li>
+                    <li><a href="https://www.facebook.com/whitehat/event/mbbrc_2026/leaderboard" target="_blank" rel="noopener noreferrer">Meta MBBRC Taipei 2026 (Top 25)</a></li>
+                    <li><a href="https://bugbounty.meta.com/leaderboard/" target="_blank" rel="noopener noreferrer">Ranked on Meta All-Time Bug Bounty Leaderboard</a></li>
+                    <li><a href="https://h1.community/us-south-hackerone-club/" target="_blank" rel="noopener noreferrer">Brand Ambassador, US South HackerOne Club</a></li>
+                    <li><a href="https://www.bugcrowd.com/blog/what-is-bugcrowds-hacker-advisory-board/" target="_blank" rel="noopener noreferrer">BugCrowd Hacker Advisory Board</a></li>
+                </ul>
+
+                <div class="social-links" role="group" aria-label="Profiles and links">
+                    <a href="https://github.com/GangGreenTemperTatum/speaking" target="_blank" rel="noopener noreferrer" aria-label="Speaking repository on GitHub" title="Speaking Repository"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com/in/adamdawson0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://bugcrowd.com/h/0xmoose" target="_blank" rel="noopener noreferrer" aria-label="Bugcrowd profile" title="Bugcrowd"><i class="fas fa-bug" aria-hidden="true"></i></a>
+                    <a href="https://hackerone.com/0xmoose" target="_blank" rel="noopener noreferrer" aria-label="HackerOne profile" title="HackerOne"><i class="fas fa-user-secret" aria-hidden="true"></i></a>
+                    <a href="https://linktr.ee/adsdawson" target="_blank" rel="noopener noreferrer" aria-label="Linktree" title="Linktree"><i class="fas fa-link" aria-hidden="true"></i></a>
+                    <a href="https://arxiv.org/a/dawson_a_1.html" target="_blank" rel="noopener noreferrer" aria-label="arXiv author profile" title="arXiv Author Profile"><i class="fas fa-file-alt" aria-hidden="true"></i></a>
+                    <a href="https://scholar.google.com/citations?hl=en&amp;view_op=list_works&amp;authuser=1&amp;gmla=AEk_c1uE4w0qL7MdjrA-0HX3DftQfBN3v04ze2OG5VaZlLfEuPc66atm1GXVmC8_x1MNpQuZ_ycUxHyYGWfEQ&amp;user=pY1bjzIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile" title="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+                    <a href="https://0xmoose.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack blog" title="Substack Blog"><i class="fas fa-pen-nib" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="hero-side" role="group" aria-label="News and site status">
+                <p class="hero-note">
+                    <span class="sticker sticker--orange">Bulletin</span><br>
+                    ★ NEW!! #1 HackerOne US 2026 ★ Now co-hosting the Critical Thinking Bug Bounty Podcast ★ Catch me on the NahamCon 2026 Prompt2Pwn live panel ★ AI Native LLM Security is in a Humble Bundle ★
+                </p>
+                <div class="hero-meta">
+                    <span class="sticker sticker--lime">Under construction</span>
+                    <span class="visits">Your visits: <span class="counter" id="visit-counter">0000001</span></span>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- Main Container -->
-    <div class="main-container">
-        <!-- Game Section -->
-        <section class="game-section">
+    <!-- Main -->
+    <main class="main-container" id="work" tabindex="-1">
+        <section class="game-section" aria-labelledby="arcade-title">
+            <div class="section-head">
+                <h2 id="arcade-title">Arcade break</h2>
+                <span class="sticker sticker--orange">Doom</span>
+            </div>
             <div class="game-wrapper doom-wrapper">
                 <div class="doom-stage">
-                    <iframe id="doom-game" title="Playable Doom shareware episode" data-src="doom/index.html" allow="fullscreen"></iframe>
+                    <iframe id="doom-game" title="Playable Doom shareware episode" data-src="doom/index.html" allow="fullscreen" tabindex="-1"></iframe>
                     <div id="doom-start" class="game-overlay">
                         <h2>Doom</h2>
                         <p id="doom-start-copy" aria-live="polite">Shareware episode, loaded on demand. Arrows move · Ctrl fires · Space uses · F toggles fullscreen.</p>
@@ -369,35 +77,37 @@
             </div>
         </section>
 
-        <!-- Content Section -->
-        <section class="content-section">
-            <div class="content-tabs">
-                <button class="tab-btn active" data-tab="conferences">
-                    <i class="fas fa-microphone-alt"></i> Conferences
+        <section class="content-section" aria-labelledby="work-title">
+            <div class="section-head">
+                <h2 id="work-title">Published work</h2>
+            </div>
+            <div class="content-tabs" role="group" aria-label="Content category">
+                <button class="tab-btn active" data-tab="conferences" type="button" aria-pressed="true" aria-controls="content-grid">
+                    <i class="fas fa-microphone-alt" aria-hidden="true"></i> Conferences
                 </button>
-                <button class="tab-btn" data-tab="podcasts">
-                    <i class="fas fa-podcast"></i> Podcasts
+                <button class="tab-btn" data-tab="podcasts" type="button" aria-pressed="false" aria-controls="content-grid">
+                    <i class="fas fa-podcast" aria-hidden="true"></i> Podcasts
                 </button>
-                <button class="tab-btn" data-tab="publications">
-                    <i class="fas fa-book"></i> Publications
+                <button class="tab-btn" data-tab="publications" type="button" aria-pressed="false" aria-controls="content-grid">
+                    <i class="fas fa-book" aria-hidden="true"></i> Publications
                 </button>
-                <button class="tab-btn" data-tab="volunteering">
-                    <i class="fas fa-hands-helping"></i> Volunteering
+                <button class="tab-btn" data-tab="volunteering" type="button" aria-pressed="false" aria-controls="content-grid">
+                    <i class="fas fa-hands-helping" aria-hidden="true"></i> Volunteering
                 </button>
-                <button class="tab-btn" data-tab="television">
-                    <i class="fas fa-tv"></i> TV
+                <button class="tab-btn" data-tab="television" type="button" aria-pressed="false" aria-controls="content-grid">
+                    <i class="fas fa-tv" aria-hidden="true"></i> TV
                 </button>
-                <button class="tab-btn" data-tab="achievements">
-                    <i class="fas fa-trophy"></i> Achievements
+                <button class="tab-btn" data-tab="achievements" type="button" aria-pressed="false" aria-controls="content-grid">
+                    <i class="fas fa-trophy" aria-hidden="true"></i> Achievements
                 </button>
-                <button class="tab-btn" data-tab="cves">
-                    <i class="fas fa-shield-halved"></i> CVEs
+                <button class="tab-btn" data-tab="cves" type="button" aria-pressed="false" aria-controls="content-grid">
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i> CVEs
                 </button>
             </div>
 
             <div class="filters">
-                <input type="search" id="search-input" placeholder="Search content...">
-                <select id="year-filter">
+                <input type="search" id="search-input" placeholder="Search content..." aria-label="Search content">
+                <select id="year-filter" aria-label="Filter by year">
                     <option value="all">All Years</option>
                     <option value="2027">2027</option>
                     <option value="2026">2026</option>
@@ -407,22 +117,28 @@
                 </select>
             </div>
 
+            <p id="content-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
             <div id="content-grid" class="content-grid">
                 <!-- Content loaded by JavaScript -->
             </div>
         </section>
-    </div>
+    </main>
 
-    <footer class="y2k-footer">Best viewed in Netscape Navigator 4 at 800×600 · Psst: try the Konami code</footer>
+    <footer class="site-footer">
+        <p>© <span id="footer-year">2026</span> Ads Dawson · Speaking, research and disclosure archive.</p>
+        <p><a href="https://github.com/GangGreenTemperTatum/speaking" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+    </footer>
 
     <script src="js/content-data.js"></script>
-    <script src="js/y2k.js"></script>
+    <script src="js/site.js"></script>
     <script>
         // ============================================
         // CONTENT DISPLAY
         // ============================================
 
         const contentGrid = document.getElementById('content-grid');
+        const contentStatus = document.getElementById('content-status');
         const searchInput = document.getElementById('search-input');
         const yearFilter = document.getElementById('year-filter');
         const tabBtns = document.querySelectorAll('.tab-btn');
@@ -432,8 +148,12 @@
         // Tab switching
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                tabBtns.forEach(b => b.classList.remove('active'));
+                tabBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
                 currentTab = btn.dataset.tab;
                 renderContent();
             });
@@ -445,15 +165,15 @@
 
         function getColorForType(type) {
             const colors = {
-                conference: '#3498db',
-                podcast: '#9b59b6',
-                publication: '#27ae60',
-                volunteering: '#e67e22',
-                television: '#e74c3c',
-                cve: '#b84a39',
-                achievement: '#f1c40f'
+                conference: 'var(--orange)',
+                podcast: 'var(--teal)',
+                publication: 'var(--blue)',
+                volunteering: 'var(--pink)',
+                television: 'var(--lime)',
+                cve: 'var(--yellow)',
+                achievement: 'var(--red)'
             };
-            return colors[type] || '#3498db';
+            return colors[type] || 'var(--orange)';
         }
         function escapeHtml(value) {
             return String(value ?? '')
@@ -489,10 +209,16 @@
 
             contentGrid.innerHTML = '';
 
+            if (contentStatus) {
+                contentStatus.textContent = content.length === 0
+                    ? 'No items found'
+                    : `${content.length} ${content.length === 1 ? 'item' : 'items'} shown`;
+            }
+
             if (content.length === 0) {
                 contentGrid.innerHTML = `
-                    <div class="empty-state" style="grid-column: 1/-1;">
-                        <i class="fas fa-search"></i>
+                    <div class="empty-state">
+                        <i class="fas fa-search" aria-hidden="true"></i>
                         <p>No items found</p>
                     </div>
                 `;
@@ -502,7 +228,7 @@
             content.forEach(item => {
                 const card = document.createElement('a');
                 card.className = 'content-card';
-                card.style.borderLeftColor = getColorForType(item.type);
+                card.style.setProperty('--card-accent', getColorForType(item.type));
                 let url;
                 if (item.type === 'cve') {
                     url = `cves.html?id=${encodeURIComponent(item.id)}`;
@@ -523,8 +249,8 @@
 
                 card.innerHTML = `
                     <div class="content-card-header">
-                        <div class="content-card-icon" style="background: ${getColorForType(item.type)}">
-                            <i class="${escapeHtml(icon)}"></i>
+                        <div class="content-card-icon">
+                            <i class="${escapeHtml(icon)}" aria-hidden="true"></i>
                         </div>
                         <span class="content-card-year">${escapeHtml(item.year)}</span>
                     </div>
@@ -532,7 +258,7 @@
                     <p>${escapeHtml(item.description)}</p>
                     <div class="content-card-meta">
                         ${item.publisher ? `<span class="content-card-tag">${escapeHtml(item.publisher)}</span>` : ''}
-                        ${item.type ? `<span class="content-card-tag" style="background: ${getColorForType(item.type)}20; color: ${getColorForType(item.type)}">${escapeHtml(item.type)}</span>` : ''}
+                        ${item.type ? `<span class="content-card-tag">${escapeHtml(item.type)}</span>` : ''}
                     </div>
                 `;
 
@@ -550,6 +276,7 @@
         // Booting it on page load would start the game unprompted and push it fullscreen.
 
         const DOOM_BOOT_TIMEOUT_MS = 60000;
+        const DOOM_POSTER_COPY = 'Shareware episode, loaded on demand. Arrows move · Ctrl fires · Space uses · F toggles fullscreen.';
 
         const doomFrame = document.getElementById('doom-game');
         const doomWrapper = doomFrame.closest('.doom-wrapper');
@@ -557,6 +284,7 @@
         const doomPlay = document.getElementById('doom-play');
 
         let doomBootTimer = 0;
+        let doomRequested = false;
         let doomStartedWithKeyboard = false;
         let doomFailed = false;
 
@@ -567,7 +295,43 @@
             doomPlay.disabled = !retry;
         }
 
+        // Browsers restore the child frame on reload/back-forward cache, so the engine can boot
+        // without a Play click. Unload it and return to the poster before the visitor sees it.
+        function resetDoomPanel() {
+            clearTimeout(doomBootTimer);
+            doomRequested = false;
+            doomFailed = false;
+            doomStartedWithKeyboard = false;
+            doomWrapper.classList.remove('doom-started');
+            doomFrame.src = 'about:blank';
+            doomFrame.removeAttribute('src');
+            doomPlay.disabled = false;
+            doomCopy.textContent = DOOM_POSTER_COPY;
+        }
+
+        function resetDoomIfRestored() {
+            const frameLocation = doomFrame.contentWindow?.location?.href || '';
+            if (frameLocation.includes('/doom/') || doomWrapper.classList.contains('doom-started')) {
+                resetDoomPanel();
+            }
+        }
+
+        if (document.readyState === 'complete') {
+            resetDoomIfRestored();
+        } else {
+            window.addEventListener('load', resetDoomIfRestored);
+        }
+
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) {
+                resetDoomPanel();
+            } else {
+                resetDoomIfRestored();
+            }
+        });
+
         doomPlay.addEventListener('click', event => {
+            doomRequested = true;
             doomStartedWithKeyboard = event.detail === 0; // Enter/Space fire a click with no mouse detail
             doomFailed = false;
             doomPlay.disabled = true;
@@ -587,6 +351,10 @@
 
             if (event.data.type === 'doom-ready') {
                 if (doomFailed) return; // a reported failure outranks a late readiness signal
+                if (!doomRequested) {
+                    resetDoomPanel();
+                    return;
+                }
                 clearTimeout(doomBootTimer);
                 doomWrapper.classList.add('doom-started');
                 // Keyboard users just pressed Play: hand focus over so their keys reach the game.
