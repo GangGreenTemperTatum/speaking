@@ -484,6 +484,126 @@ test.describe('Interaction details', () => {
     });
 });
 
+test.describe('Theme toggle', () => {
+    test('switches, persists across reloads and pages, and works by keyboard', async ({ page }) => {
+        await open(page, 'index.html');
+
+        const toggle = page.locator('[data-theme-toggle]');
+        await expect(toggle).toHaveCount(1);
+        await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+        await expect(toggle).toHaveAttribute('aria-label', 'Light theme');
+        await expect(toggle.locator('.theme-toggle-label')).toHaveText('Light');
+        const labelInName = async () => {
+            const visible = (await toggle.locator('.theme-toggle-label').textContent()).toLowerCase();
+            const accessible = (await toggle.getAttribute('aria-label')).toLowerCase();
+            expect(accessible).toContain(visible);
+        };
+        await labelInName();
+
+        const lightBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+
+        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+        await expect(toggle).toHaveAttribute('aria-label', 'Dark theme');
+        await expect(toggle.locator('.theme-toggle-label')).toHaveText('Dark');
+        await labelInName();
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        const darkBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        expect(darkBackground).not.toBe(lightBackground);
+
+        await page.reload({ waitUntil: 'networkidle' });
+        await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-pressed', 'true');
+        expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBe('dark');
+
+        await open(page, 'cves.html');
+        await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-pressed', 'true');
+        await page.locator('[data-theme-toggle]').click();
+        await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-pressed', 'false');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+        await open(page, 'television/index.html');
+        await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-pressed', 'false');
+        await expect(page.locator('.theme-toggle-label')).toHaveText('Light');
+    });
+
+    test('defaults to the system scheme until the visitor overrides it', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'dark' });
+        await open(page, 'index.html');
+
+        const toggle = page.locator('[data-theme-toggle]');
+        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+        await expect(toggle).toHaveAttribute('aria-label', 'Dark theme');
+        await expect(toggle.locator('.theme-toggle-label')).toHaveText('Dark');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBeNull();
+
+        await toggle.click();
+        await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+        await page.reload({ waitUntil: 'networkidle' });
+        await expect(page.locator('[data-theme-toggle]')).toHaveAttribute('aria-pressed', 'false');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+        expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBe('light');
+    });
+
+    test('follows the operating system until a choice is stored', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await open(page, 'index.html');
+
+        const toggle = page.locator('[data-theme-toggle]');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+        await page.emulateMedia({ colorScheme: 'dark' });
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+        await toggle.click();
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+        await page.emulateMedia({ colorScheme: 'dark' });
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    });
+
+    test('falls back to the system scheme without JavaScript', async ({ browser }) => {
+        const context = await browser.newContext({ colorScheme: 'dark', javaScriptEnabled: false });
+        const page = await context.newPage();
+        await page.goto('/index.html', { waitUntil: 'networkidle' });
+
+        const state = await page.evaluate(() => ({
+            attribute: document.documentElement.getAttribute('data-theme'),
+            background: getComputedStyle(document.body).backgroundColor
+        }));
+        expect(state.attribute).toBeNull();
+        expect(state.background).toBe('rgb(21, 18, 15)');
+        await context.close();
+    });
+
+    test('every page exposes one visible 44px toggle', async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 800 });
+
+        for (const entry of PAGES) {
+            await open(page, entry.path);
+            const toggle = page.locator('[data-theme-toggle]');
+            expect({ page: entry.name, count: await toggle.count() }).toEqual({ page: entry.name, count: 1 });
+            await expect(toggle).toBeVisible();
+            await expect(toggle).toHaveAttribute('aria-label', /^(Light|Dark) theme$/);
+
+            const box = await toggle.boundingBox();
+            expect({ page: entry.name, boxed: Boolean(box) }).toEqual({ page: entry.name, boxed: true });
+            expect({ page: entry.name, accessible: box.height >= 44 }).toEqual({ page: entry.name, accessible: true });
+
+            const pressed = await toggle.getAttribute('aria-pressed');
+            const scheme = await page.evaluate(() => document.documentElement.dataset.theme);
+            expect({ page: entry.name, pressed, scheme }).toEqual({
+                page: entry.name,
+                pressed: scheme === 'dark' ? 'true' : 'false',
+                scheme
+            });
+        }
+    });
+});
+
 test.describe('Forced colors', () => {
     test.use({ forcedColors: 'active' });
 

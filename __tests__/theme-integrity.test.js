@@ -206,6 +206,28 @@ describe('Theme integrity', () => {
         }
     });
 
+    test('theme preference boots before styles and exposes one toggle per page', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            const scriptPos = html.search(/<script\b[^>]*src="[^"]*theme\.js"[^>]*>/i);
+            const stylePos = html.search(/<link\b[^>]*href="[^"]*theme\.css"[^>]*>/i);
+
+            expect({ page, scriptPos }).toEqual({ page, scriptPos: expect.any(Number) });
+            expect({ page, bootsBeforeStyles: scriptPos >= 0 && stylePos > scriptPos }).toEqual({
+                page,
+                bootsBeforeStyles: true
+            });
+
+            const buttons = [...html.matchAll(/<button\b[^>]*data-theme-toggle[^>]*>/gi)].map(match => match[0]);
+            expect({ page, count: buttons.length }).toEqual({ page, count: 1 });
+            for (const button of buttons) {
+                expect({ page, type: /\btype="button"/.test(button) }).toEqual({ page, type: true });
+                expect({ page, label: /\baria-label="Theme"/.test(button) }).toEqual({ page, label: true });
+                expect({ page, pressed: /\baria-pressed="false"/.test(button) }).toEqual({ page, pressed: true });
+            }
+        }
+    });
+
     test('the theme fonts are self-hosted and present', () => {
         const source = cssSource('theme.css');
         const fontUrls = [...source.matchAll(/url\("(\.\.\/fonts\/[^"]+)"\)/g)].map(match => match[1]);
@@ -256,9 +278,12 @@ describe('Theme integrity', () => {
     test('the dark scheme overrides every semantic token', () => {
         const source = cssSource('theme.css');
         const lightBlock = source.match(/:root\s*\{([^}]*)\}/)[1];
-        const darkMatch = source.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}/);
+        const darkMatch = source.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme\]\)\s*\{([^}]*)\}/);
+        const manualMatch = source.match(/:root\[data-theme="dark"\]\s*\{([^}]*)\}/);
         expect(darkMatch).not.toBeNull();
+        expect(manualMatch).not.toBeNull();
         const darkBlock = darkMatch[1];
+        const manualBlock = manualMatch[1];
 
         const required = [
             '--paper',
@@ -278,13 +303,28 @@ describe('Theme integrity', () => {
         for (const token of required) {
             expect({ token, light: lightBlock.includes(`${token}:`) }).toEqual({ token, light: true });
             expect({ token, dark: darkBlock.includes(`${token}:`) }).toEqual({ token, dark: true });
+            expect({ token, manual: manualBlock.includes(`${token}:`) }).toEqual({ token, manual: true });
+        }
+
+        const values = block => new Map(
+            [...block.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)].map(match => [match[1], match[2].trim()])
+        );
+        const mediaTokens = values(darkBlock);
+        const manualTokens = values(manualBlock);
+        expect([...manualTokens.keys()].sort()).toEqual([...mediaTokens.keys()].sort());
+        for (const [token, value] of manualTokens) {
+            expect({ token, manual: value, media: mediaTokens.get(token) }).toEqual({
+                token,
+                manual: value,
+                media: value
+            });
         }
     });
 
     test('both schemes keep their text colours readable', () => {
         const source = cssSource('theme.css');
         const lightBlock = source.match(/:root\s*\{([^}]*)\}/)[1];
-        const darkBlock = source.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}/)[1];
+        const darkBlock = source.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme\]\)\s*\{([^}]*)\}/)[1];
 
         const pairs = [
             ['--ink', '--paper', 7],
