@@ -1,60 +1,37 @@
 # Testing Guide
 
-## Important: Clear Browser Cache!
-
-The fixes for title rendering are in place, but you may see the old behavior due to browser caching.
-
-### How to Clear Cache and Test
-
-**Chrome/Edge:**
-1. Open DevTools (F12 or Cmd+Option+I)
-2. Right-click the refresh button
-3. Select "Empty Cache and Hard Reload"
-
-**Or simply:**
-- Press `Cmd+Shift+R` (Mac) or `Ctrl+Shift+R` (Windows)
-
-**Or use incognito mode:**
-- `Cmd+Shift+N` (Mac) or `Ctrl+Shift+N` (Windows)
-
-## What Should Work Now
-
-### 1. Title Links (TAICO Example)
-**URL:** http://127.0.0.1:3001/content-viewer.html?type=conference&org=taico&year=2026&subdir=february
-
-**Expected:** Title shows as clickable "TAICO" link, not `[TAICO](https://www.taico.ca/)`
-
-### 2. Back to Portfolio Button
-**All content-viewer pages** should have working "Back to Portfolio" button that returns to `index.html`
-
-**Examples to test:**
-- http://127.0.0.1:3001/content-viewer.html?type=conference&org=bugcrowd&year=2025&subdir=october/merritcollege
-- http://127.0.0.1:3001/content-viewer.html?type=conference&org=taico&year=2026&subdir=february
-
-### 3. Browse on GitHub Button
-All content pages should have "Browse on GitHub" button (not "Browse Directory") that links to the actual GitHub repo.
-
-### 4. Lakera Paths Fixed
-- **Lakera December 2023:** http://127.0.0.1:3001/content-viewer.html?type=conference&org=lakera&year=2023&subdir=december/2023
-- **Lakera April 2024:** http://127.0.0.1:3001/content-viewer.html?type=conference&org=lakera&year=2024&subdir=april/2024
-
-### 5. Linktree URL
-Homepage social links section should have correct Linktree: https://linktr.ee/adsdawson
-
-## Verification
-
-Run this to verify the server is serving the updated files:
+## Commands
 
 ```bash
-# Should return "3" (renderInlineMarkdown function exists)
-curl -s "http://127.0.0.1:3001/content-viewer.html" | grep -c "renderInlineMarkdown"
-
-# Should return "1" (correct Linktree URL)
-curl -s "http://127.0.0.1:3001/index.html" | grep -c "linktr.ee/adsdawson"
+npm test            # jest: data, markdown, viewer and theme integrity
+npm run test:e2e    # playwright: behaviour and theme, all three browsers
+npm run build       # regenerate docs/data/content.json after data edits
 ```
 
-If these return 0, restart the server:
+Playwright starts `npx http-server docs -p 8081` itself. A browser suite covers Chromium, Firefox and WebKit; the Doom panel boots the shareware runtime, so the suite is serialized and takes a few minutes.
+
+## What the suites cover
+
+| Suite | Covers |
+| --- | --- |
+| `__tests__/content-data.test.js` | Content collections stay populated and valid |
+| `__tests__/markdown-rendering-node.test.js`, `title-rendering.test.js`, `content-viewer.test.js` | Markdown, links, images and title handling |
+| `__tests__/theme-integrity.test.js` | Stylesheet order, self-hosted fonts, SRI on third-party stylesheets, internal link resolution, raw-colour drift, token declarations, retired skin, dark-scheme coverage, contrast, heading order, landmarks, skip targets, safe external links |
+| `__tests__/e2e.spec.js` | Search and filters, tab switching, case-file routes, narrow viewports, Doom panel lifecycle |
+| `__tests__/theme.spec.js` | Every page at 320/375/768/1024/1440px in light and dark: overflow, palette, real font loading, text/icon/focus contrast, icon touch targets, accessible names, skip focus, tab and live-status state, DOM references, 200% text reflow (including the Doom poster), forced colors, reduced motion, console errors |
+
+The design contract lives in [DESIGN.md](DESIGN.md).
+
+## Manual smoke check
+
 ```bash
-pkill -f http-server
-npx http-server docs -p 3001 --cors
+npm start           # http://127.0.0.1:8081
 ```
+
+Check the homepage, `cves.html`, a `content-viewer.html` record, `404.html`, and the `podcasts/`, `publications/`, `television/`, `volunteering/` listings. Toggle the operating system to dark mode and repeat. Verify no horizontal scrolling at phone width and that keyboard focus is visible.
+
+## Troubleshooting
+
+- Port already in use: stop the other server. Playwright only reuses a server when `CI` is unset.
+- Stale CSS: hard-reload (`Cmd+Shift+R` / `Ctrl+Shift+R`) or use a private window; `http-server` caches for an hour.
+- Doom fails to boot offline: the runtime is only fetched after Play; a failed load shows a retry message and is covered by `e2e.spec.js`.

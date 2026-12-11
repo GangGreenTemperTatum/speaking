@@ -1,0 +1,333 @@
+const fs = require('fs');
+const path = require('path');
+
+const DOCS = path.join(__dirname, '..', 'docs');
+
+const SITE_PAGES = [
+    'index.html',
+    'cves.html',
+    'content-viewer.html',
+    '404.html',
+    'podcasts/index.html',
+    'publications/index.html',
+    'television/index.html',
+    'volunteering/index.html'
+];
+
+const LIVE_CSS = ['theme.css', 'style.css', 'homepage.css', 'cves.css', 'content-viewer.css'];
+
+const LEGACY_FONT_PATTERNS = [
+    /Bangers/i,
+    /Comic\+Neue|Comic Neue/i,
+    /Press\+Start\+2P|Press Start 2P/i,
+    /Audiowide/i,
+    /Barlow\+Condensed|Barlow Condensed/i,
+    /Source\+Sans\+3|Source Sans 3/i,
+    /Roboto\+Mono|Roboto Mono/i
+];
+
+function read(relativePath) {
+    return fs.readFileSync(path.join(DOCS, relativePath), 'utf8');
+}
+
+function cssSource(name) {
+    return read(path.join('css', name));
+}
+
+function localStylesheetHrefs(html) {
+    const hrefs = [];
+    for (const match of html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/gi)) {
+        hrefs.push(match[1]);
+    }
+    return hrefs;
+}
+
+function localScriptSrcs(html) {
+    return [...html.matchAll(/<script\b[^>]*src="([^"]+)"/gi)].map(match => match[1]);
+}
+
+function hexToRgb(hex) {
+    const value = hex.replace('#', '');
+    const expanded = value.length === 3 ? value.split('').map(part => part + part).join('') : value;
+    return [0, 2, 4].map(offset => parseInt(expanded.slice(offset, offset + 2), 16));
+}
+
+function luminance(hex) {
+    const channels = hexToRgb(hex).map(channel => {
+        const value = channel / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrast(foreground, background) {
+    const lighter = Math.max(luminance(foreground), luminance(background));
+    const darker = Math.min(luminance(foreground), luminance(background));
+    return (lighter + 0.05) / (darker + 0.05);
+}
+
+function declaredTokens(source) {
+    return new Set([...source.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map(match => match[1]));
+}
+
+function usedTokens(source) {
+    return new Set([...source.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)].map(match => match[1]));
+}
+
+function tokenValue(block, token) {
+    const match = block.match(new RegExp(`${token}\\s*:\\s*(#[0-9a-f]{3,8})`, 'i'));
+    return match ? match[1] : null;
+}
+
+describe('Theme integrity', () => {
+    test('every site page loads the shared design system before its page stylesheet', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            const hrefs = localStylesheetHrefs(html);
+            const themeIndex = hrefs.findIndex(href => /(^|\/)theme\.css$/.test(href));
+
+            expect({ page, themeIndex }).toEqual({ page, themeIndex: expect.any(Number) });
+            expect(themeIndex).toBeGreaterThanOrEqual(0);
+            expect(hrefs.filter(href => /(^|\/)theme\.css$/.test(href))).toHaveLength(1);
+
+            const pageSheets = hrefs.filter(href => /(^|\/)(style|homepage|cves|content-viewer)\.css$/.test(href));
+            expect(pageSheets.length).toBeGreaterThan(0);
+            for (const sheet of pageSheets) {
+                expect(hrefs.indexOf(sheet)).toBeGreaterThan(themeIndex);
+            }
+        }
+    });
+
+    test('no page still references the retired Y2K skin', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            expect(html).not.toMatch(/y2k/i);
+        }
+        expect(fs.existsSync(path.join(DOCS, 'css', 'y2k.css'))).toBe(false);
+        expect(fs.existsSync(path.join(DOCS, 'js', 'y2k.js'))).toBe(false);
+    });
+
+    test('every local stylesheet and script referenced by a site page exists', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            const base = path.dirname(path.join(DOCS, page));
+            const assets = [...localStylesheetHrefs(html), ...localScriptSrcs(html)];
+
+            for (const asset of assets) {
+                if (/^(https?:)?\/\//.test(asset) || asset.startsWith('data:')) continue;
+                expect({ page, asset, exists: fs.existsSync(path.resolve(base, asset)) }).toEqual({
+                    page,
+                    asset,
+                    exists: true
+                });
+            }
+        }
+    });
+
+    test('every third-party stylesheet is pinned with subresource integrity', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            const external = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="(https?:[^"]+)"[^>]*>/gi)];
+            expect({ page, hasExternal: external.length > 0 }).toEqual({ page, hasExternal: true });
+
+            for (const [tag, url] of external) {
+                expect({ page, url, integrity: /\bintegrity="sha512-[A-Za-z0-9+/=]{40,}"/.test(tag) }).toEqual({
+                    page,
+                    url,
+                    integrity: true
+                });
+                expect({ page, url, crossorigin: /\bcrossorigin="anonymous"/.test(tag) }).toEqual({
+                    page,
+                    url,
+                    crossorigin: true
+                });
+            }
+        }
+    });
+
+    test('the theme fonts are self-hosted and present', () => {
+        const source = cssSource('theme.css');
+        const fontUrls = [...source.matchAll(/url\("(\.\.\/fonts\/[^"]+)"\)/g)].map(match => match[1]);
+        expect(fontUrls).toHaveLength(4);
+
+        for (const url of fontUrls) {
+            const file = path.resolve(DOCS, 'css', url);
+            expect({ url, exists: fs.existsSync(file) }).toEqual({ url, exists: true });
+            expect({ url, woff2: file.endsWith('.woff2') }).toEqual({ url, woff2: true });
+        }
+
+        for (const page of SITE_PAGES) {
+            expect({ page, externalFonts: /fonts\.(googleapis|gstatic)\.com/i.test(read(page)) }).toEqual({
+                page,
+                externalFonts: false
+            });
+        }
+    });
+
+    test('page stylesheets do not hardcode colours', () => {
+        for (const sheet of ['style.css', 'homepage.css', 'cves.css', 'content-viewer.css']) {
+            const source = cssSource(sheet).replace(/\/\*[\s\S]*?\*\//g, '');
+            const hardcoded = source.match(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+            expect({ sheet, hardcoded: hardcoded ? hardcoded[0] : null }).toEqual({ sheet, hardcoded: null });
+        }
+    });
+
+    test('no retired font family survives in the shipped pages or stylesheets', () => {
+        const sources = [...SITE_PAGES.map(read), ...LIVE_CSS.map(cssSource)];
+        for (const source of sources) {
+            for (const pattern of LEGACY_FONT_PATTERNS) {
+                expect(source).not.toMatch(pattern);
+            }
+        }
+    });
+
+    test('every custom property used by the shipped stylesheets is declared', () => {
+        const live = LIVE_CSS.map(cssSource).join('\n');
+        const declared = declaredTokens(live);
+        const used = usedTokens(live);
+        // Set on each content card at render time by the homepage script.
+        const runtime = new Set(['--card-accent']);
+
+        const missing = [...used].filter(token => !declared.has(token) && !runtime.has(token));
+        expect(missing).toEqual([]);
+    });
+
+    test('the dark scheme overrides every semantic token', () => {
+        const source = cssSource('theme.css');
+        const lightBlock = source.match(/:root\s*\{([^}]*)\}/)[1];
+        const darkMatch = source.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}/);
+        expect(darkMatch).not.toBeNull();
+        const darkBlock = darkMatch[1];
+
+        const required = [
+            '--paper',
+            '--paper-2',
+            '--surface',
+            '--surface-2',
+            '--field',
+            '--ink',
+            '--ink-2',
+            '--ink-3',
+            '--accent-ink',
+            '--focus',
+            '--grain-opacity',
+            '--grain-blend'
+        ];
+
+        for (const token of required) {
+            expect({ token, light: lightBlock.includes(`${token}:`) }).toEqual({ token, light: true });
+            expect({ token, dark: darkBlock.includes(`${token}:`) }).toEqual({ token, dark: true });
+        }
+    });
+
+    test('both schemes keep their text colours readable', () => {
+        const source = cssSource('theme.css');
+        const lightBlock = source.match(/:root\s*\{([^}]*)\}/)[1];
+        const darkBlock = source.match(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}/)[1];
+
+        const pairs = [
+            ['--ink', '--paper', 7],
+            ['--ink-3', '--paper', 4.5],
+            ['--accent-ink', '--paper', 4.5],
+            ['--on-accent', '--pink', 4.5],
+            ['--on-accent', '--orange', 4.5],
+            ['--on-accent', '--teal', 4.5],
+            ['--on-accent', '--blue', 4.5],
+            ['--on-accent', '--yellow', 4.5],
+            ['--on-accent', '--lime', 4.5],
+            ['--focus', '--paper', 3],
+            ['--focus', '--surface', 3],
+            ['--on-inverse', '--inverse', 3],
+            ['--pink', '--inverse', 3]
+        ];
+
+        for (const [scheme, block] of [['light', lightBlock], ['dark', darkBlock]]) {
+            for (const [foregroundToken, backgroundToken, minimum] of pairs) {
+                const foreground = tokenValue(block, foregroundToken) || tokenValue(lightBlock, foregroundToken);
+                const background = tokenValue(block, backgroundToken) || tokenValue(lightBlock, backgroundToken);
+                expect({ scheme, foregroundToken, foreground }).not.toEqual({ scheme, foregroundToken, foreground: null });
+                expect({ scheme, backgroundToken, background }).not.toEqual({ scheme, backgroundToken, background: null });
+                expect({
+                    scheme,
+                    pair: `${foregroundToken}/${backgroundToken}`,
+                    ratio: contrast(foreground, background) >= minimum
+                }).toEqual({
+                    scheme,
+                    pair: `${foregroundToken}/${backgroundToken}`,
+                    ratio: true
+                });
+            }
+        }
+    });
+});
+
+describe('Site page safety rails', () => {
+    test('each page keeps its document basics', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            expect({ page, lang: /<html[^>]*\blang="[a-z-]+"/i.test(html) }).toEqual({ page, lang: true });
+            expect({ page, viewport: /name="viewport"/i.test(html) }).toEqual({ page, viewport: true });
+            expect({ page, h1Count: (html.match(/<h1\b/gi) || []).length }).toEqual({ page, h1Count: 1 });
+            expect({ page, main: /<main\b/i.test(html) }).toEqual({ page, main: true });
+
+            const levels = [...html.matchAll(/<h([1-6])\b/gi)].map(match => Number(match[1]));
+            expect({ page, firstHeading: levels[0] }).toEqual({ page, firstHeading: 1 });
+            const skipped = levels.filter((level, index) => index > 0 && level > levels[index - 1] + 1);
+            expect({ page, skipped }).toEqual({ page, skipped: [] });
+
+            const skip = html.match(/<a class="skip-link" href="#([^"]+)"/i);
+            expect({ page, skipLink: Boolean(skip) }).toEqual({ page, skipLink: true });
+            expect({ page, skipTarget: new RegExp(`id="${skip[1]}"`).test(html) }).toEqual({
+                page,
+                skipTarget: true
+            });
+        }
+    });
+
+    test('internal links resolve to a local file, page or record', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            const base = path.dirname(path.join(DOCS, page));
+            const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);
+
+            for (const ref of new Set(refs)) {
+                if (/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(ref)) continue;
+                expect({ page, ref, rootAbsolute: ref.startsWith('/') }).toEqual({
+                    page,
+                    ref,
+                    rootAbsolute: false
+                });
+
+                const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
+                const target = path.resolve(base, clean);
+                const resolved = fs.existsSync(target) && fs.statSync(target).isFile()
+                    ? true
+                    : [path.join(target, 'index.html'), path.join(target, 'README.md')].some(candidate => fs.existsSync(candidate));
+                expect({ page, ref, resolved }).toEqual({ page, ref, resolved: true });
+            }
+        }
+    });
+
+    test('external windows are isolated and unsafe schemes are absent', () => {
+        for (const page of SITE_PAGES) {
+            const html = read(page);
+            const anchors = [...html.matchAll(/<a\b[^>]*>/gi)].map(match => match[0]);
+
+            for (const anchor of anchors) {
+                const tag = anchor.replace(/\s+/g, ' ');
+                expect({ page, tag, unsafe: /href="\s*(javascript|data|vbscript):/i.test(tag) }).toEqual({
+                    page,
+                    tag,
+                    unsafe: false
+                });
+                if (/target="_blank"/i.test(tag)) {
+                    expect({ page, tag, isolated: /rel="[^"]*noopener[^"]*noreferrer|rel="[^"]*noreferrer[^"]*noopener/i.test(tag) }).toEqual({
+                        page,
+                        tag,
+                        isolated: true
+                    });
+                }
+            }
+        }
+    });
+});

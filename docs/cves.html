@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Published CVE records and security research by Ads Dawson.">
     <title>CVE Portfolio | Ads Dawson</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/cves.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to the CVE records</a>
     <header class="case-header">
         <nav class="case-nav" aria-label="Primary">
             <a class="back-link" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
@@ -28,7 +27,7 @@
         </div>
     </header>
 
-    <main class="case-main">
+    <main class="case-main" id="main" tabindex="-1">
         <div id="cve-list" class="cve-list" aria-busy="true"></div>
         <noscript>
             <p class="empty-state">JavaScript is required to load the CVE records. Return to the <a href="index.html">main portfolio</a>.</p>
