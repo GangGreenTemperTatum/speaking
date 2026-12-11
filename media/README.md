@@ -11,6 +11,7 @@ absolute GitHub raw URLs.
 - `in-the-wild-ep2-ads-dawson.mp3` — referenced from `docs/podcasts/in_the_wild/README.md`
 - `nahamsec-ai-hacker-exfil-zero-clicks-2026.m4a` — archive only
 - `cybernews-dangerous-evolution-ai-hacking-2026.m4a` — archive only
+- `bbc-outside-source-what-is-ethical-hacking-2026-12-11.mp3` — referenced from `docs/television/bbc/ethical-hacking-2026/README.md`
 
 Do not move these back into `docs/`; `__tests__/theme-integrity.test.js` fails if
 the published tree exceeds 950 MB or contains URL-hostile filenames.

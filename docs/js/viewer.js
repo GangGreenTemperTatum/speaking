@@ -122,7 +122,7 @@
         if (!org) return '';
         if (type === 'conference') return safeContentPath(['conferences', org, year, subdir].filter(Boolean).join('/'));
         if (type === 'podcast') return safeContentPath(['podcasts', org].filter(Boolean).join('/'));
-        if (type === 'television') return safeContentPath(['television', org].filter(Boolean).join('/'));
+        if (type === 'television') return safeContentPath(['television', org, subdir].filter(Boolean).join('/'));
         return '';
     }
 

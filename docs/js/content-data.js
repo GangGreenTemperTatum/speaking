@@ -1554,6 +1554,19 @@ const television = [
         featured: true
     },
     {
+        id: "bbc-ethical-hacking-2026-12-11",
+        name: "BBC World Service",
+        title: "What is 'ethical hacking'?",
+        year: "2026",
+        icon: "fas fa-broadcast-tower",
+        description: "What is 'ethical hacking'? - Outside Source panel after a breach exposed passport and visa data, with ethical hackers discussing how the flaws were exposed and what it means for immigration systems",
+        path: "bbc",
+        subdir: "ethical-hacking-2026",
+        date: "2026-12-11",
+        audioUrl: "https://www.bbc.co.uk/sounds/play/w1730c6rrv6b5by",
+        type: "television"
+    },
+    {
         id: "nahamsec-live-ai-hacking-ecorp-2026",
         name: "NahamSec",
         year: "2026",
@@ -2338,7 +2351,7 @@ const zones = {
 // Get featured content (most recent from each category)
 function getFeaturedContent() {
     const sortByDate = (a, b) => new Date(b.date) - new Date(a.date);
-    
+
     return {
         conferences: conferences.filter(c => c.featured).sort(sortByDate).slice(0, 8),
         podcasts: podcasts.filter(p => p.featured).sort(sortByDate).slice(0, 5),
@@ -2385,10 +2398,10 @@ function filterByYear(content, year) {
 // Search content
 function searchContent(query, contentType = 'all') {
     const allContent = getAllContent();
-    const searchIn = contentType === 'all' ? 
+    const searchIn = contentType === 'all' ?
         [...allContent.conferences, ...allContent.podcasts, ...allContent.publications, ...allContent.volunteering, ...allContent.television, ...allContent.cves, ...allContent.achievements] :
         allContent[contentType];
-    
+
     const lowerQuery = query.toLowerCase();
     return searchIn.filter(item => {
         const text = `${item.name || item.title} ${item.description} ${item.organization || item.publisher || ''}`.toLowerCase();
