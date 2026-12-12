@@ -50,9 +50,14 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           # Any OpenRouter model: set the repository variable PR_AGENT_MODEL to openrouter/<vendor>/<model>.
           config.model: ${{ vars.PR_AGENT_MODEL || 'openrouter/moonshotai/kimi-k3.1-pro' }}
-          # Context window for a model this PR-Agent release has no built-in limit for. PR-Agent still
-          # sends at most config.max_model_tokens (32000) per request.
+          # Context window for a model this PR-Agent release has no built-in limit for. The
+          # request is still capped by config.max_model_tokens below.
           config.custom_model_max_tokens: "1048576"
+          # v0.51.0 raised the default request cap from 32000 to 256000. Pin the previous budget
+          # so the image upgrade does not raise review cost.
+          config.max_model_tokens: "32000"
+          # v0.51.0 can approve a clean review. This job leaves approvals to a human.
+          config.enable_auto_approval: "false"
           config.fallback_models: "[]"
           # Ignore .pr_agent.toml in this repository and in a pr-agent-settings repository.
           config.use_repo_settings_file: "false"
