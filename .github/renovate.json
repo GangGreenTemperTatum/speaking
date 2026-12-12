@@ -10,7 +10,7 @@
     ":automergeBranch"
   ],
   "dependencyDashboardTitle": "Renovate Dashboard 🤖",
-  "minimumReleaseAge": "0 days",
+  "minimumReleaseAge": "3 days",
   "platformAutomerge": false,
   "osvVulnerabilityAlerts": true,
   "suppressNotifications": [
