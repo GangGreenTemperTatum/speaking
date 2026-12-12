@@ -29,7 +29,7 @@
   "timezone": "America/New_York",
   "schedule": [
     "before 4am",
-    "after 12pm"
+    "after 10am"
   ],
   "labels": [
     "dependency"
