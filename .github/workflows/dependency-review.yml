@@ -1,0 +1,28 @@
+name: dependency-review
+
+# Gate the dependency versions a pull request introduces. Renovate already finds
+# updates and reads vulnerability alerts, but it does not refuse a version because
+# that version has a known advisory. This action compares the dependency graph of
+# the base and head commits against the GitHub Advisory Database, so a Renovate
+# PR (or a human one) cannot land a vulnerable dependency.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write # post the summary when the gate fails
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development
+          comment-summary-in-pr: on-failure
+          show-patched-versions: true

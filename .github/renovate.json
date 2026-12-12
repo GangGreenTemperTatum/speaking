@@ -11,6 +11,8 @@
   ],
   "dependencyDashboardTitle": "Renovate Dashboard 🤖",
   "minimumReleaseAge": "3 days",
+  "platformAutomerge": true,
+  "osvVulnerabilityAlerts": true,
   "suppressNotifications": [
     "prIgnoreNotification"
   ],
@@ -58,7 +60,7 @@
       ]
     },
     {
-      "description": "Auto merge non-major updates",
+      "description": "Auto merge non-major updates after CI and dependency review pass",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -68,7 +70,15 @@
         "lockFileMaintenance"
       ],
       "automerge": true,
-      "automergeType": "pr"
+      "automergeType": "pr",
+      "automergeStrategy": "squash"
+    },
+    {
+      "description": "Major updates always need a human",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     },
     {
       "description": "This image runs with the model API key: a person reads the release notes before it changes",
