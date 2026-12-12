@@ -243,23 +243,27 @@ test.describe('Doom Portfolio E2E Tests', () => {
 
     test('should filter content by year', async ({ page }) => {
         await page.selectOption('#year-filter', '2025');
-        await page.waitForTimeout(300);
 
         const cards = page.locator('.content-card');
-        const count = await cards.count();
+        await expect.poll(async () => {
+            const years = await cards.locator('.content-card-year').allTextContents();
+            return years.length > 1 && years.every(year => year === '2025');
+        }).toBe(true);
 
-        if (count > 0) {
-            const year = await cards.first().locator('.content-card-year').textContent();
-            expect(year).toBe('2025');
-        }
+        const years = await cards.locator('.content-card-year').allTextContents();
+        expect(years).toHaveLength(await cards.count());
     });
 
-    test('should search content', async ({ page }) => {
+    test('should search content and clear an empty result', async ({ page }) => {
         await page.fill('#search-input', 'OWASP');
-        await page.waitForTimeout(300);
+        await expect.poll(() => page.locator('.content-card').count()).toBeGreaterThan(1);
 
-        const cards = page.locator('.content-card');
-        expect(await cards.count()).toBeGreaterThan(0);
+        await page.fill('#search-input', 'no-such-talk-xyz');
+        await expect(page.locator('.empty-state')).toContainText('No items found');
+        await expect(page.locator('.content-card')).toHaveCount(0);
+
+        await page.fill('#search-input', '');
+        await expect(page.locator('.content-card').first()).toBeVisible();
     });
 
     test('should navigate to content viewer when a local card is clicked', async ({ page }) => {
