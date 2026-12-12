@@ -11,7 +11,7 @@
   ],
   "dependencyDashboardTitle": "Renovate Dashboard 🤖",
   "minimumReleaseAge": "3 days",
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "osvVulnerabilityAlerts": true,
   "suppressNotifications": [
     "prIgnoreNotification"
