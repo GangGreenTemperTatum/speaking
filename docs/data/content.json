@@ -989,6 +989,62 @@
       "featured": true
     },
     {
+      "id": "cve-2026-151787",
+      "cveId": "CVE-2026-151787",
+      "title": "CVE-2026-151787 — JetBrains Hub",
+      "organization": "JetBrains",
+      "product": "Hub",
+      "description": "In JetBrains Hub before 2026.3.2121 a CRLF injection in OAuth login allowed forging of login audit log entries",
+      "reportContext": "The report demonstrated that CRLF injection in the OAuth login flow let forged entries be injected into the dedicated audit log, fabricating administrator events that impersonate legitimate activity.",
+      "researcher": "Ads Dawson",
+      "url": "cves.html?id=cve-2026-151787",
+      "reportUrl": "https://hackerone.com/reports/4041499",
+      "state": "PUBLISHED",
+      "year": "2026",
+      "date": "2026-12-14",
+      "dateReserved": "2026-12-14T18:52:51.650Z",
+      "datePublished": "2026-12-14T18:52:52.042Z",
+      "dateUpdated": "2026-12-14T18:52:52.042Z",
+      "affectedVersion": "before 2026.3.2121",
+      "unaffectedFrom": "2026.3.2121",
+      "cwe": "CWE-117",
+      "cvss": {
+        "version": "3.1",
+        "score": 4.3,
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "attackVector": "NETWORK",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentiality": "NONE",
+        "integrity": "LOW",
+        "availability": "NONE"
+      },
+      "references": [
+        {
+          "label": "CVE record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-151787"
+        },
+        {
+          "label": "MITRE CVE JSON",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151787"
+        },
+        {
+          "label": "JetBrains security advisories",
+          "url": "https://www.jetbrains.com/privacy-security/issues-fixed/"
+        },
+        {
+          "label": "Original HackerOne report",
+          "url": "https://hackerone.com/reports/4041499"
+        }
+      ],
+      "icon": "fas fa-shield-halved",
+      "type": "cve",
+      "featured": true
+    },
+    {
       "id": "cve-2026-49368",
       "cveId": "CVE-2026-49368",
       "title": "CVE-2026-49368 — JetBrains YouTrack",
