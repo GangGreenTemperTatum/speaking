@@ -84,7 +84,7 @@ conferenceOrgs.forEach(org => {
   if (org.id === 'owasp' && org.subDirs) {
     org.subDirs.forEach(subDirObj => {
       const subDir = subDirObj.name || subDirObj;
-      
+
       // Handle subPaths for owasp-toronto
       if (subDirObj.subPaths) {
         subDirObj.subPaths.forEach(subPath => {
@@ -277,6 +277,7 @@ conferenceOrgs.forEach(org => {
         description: description,
         ...(org.id === 'antisyphon' && subPath.year === '2026' ? { videoUrl: "https://www.youtube.com/live/66xD4K6eeB0" } : {}),
         ...(org.id === 'defcon' && subPath.year === '2025' ? { videoUrl: "https://www.youtube.com/watch?v=yxqGAtUR8fY" } : {}),
+        ...(org.id === 'defcon' && subPath.path.includes('owasp_village') ? { videoUrl: "https://www.youtube.com/watch?v=4f7jtN8q18E" } : {}),
         ...(org.id === 'blackhat' && subPath.path.includes('briefings') ? { videoUrl: "https://www.youtube.com/watch?v=LZkdihOzfe4" } : {})
       });
     });

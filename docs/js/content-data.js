@@ -426,6 +426,7 @@ const conferences = [
         localPath: "conferences/defcon/2026/august/owasp_village",
         type: "conference",
         date: "2026-08-08",
+        videoUrl: "https://www.youtube.com/watch?v=4f7jtN8q18E",
         featured: true
     },
     {
