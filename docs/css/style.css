@@ -568,7 +568,7 @@
 
 .footer-panel .social-links {
     display: grid;
-    grid-template-columns: repeat(7, 44px);
+    grid-template-columns: repeat(8, 44px);
 }
 
 .footer-panel .social-links a {
