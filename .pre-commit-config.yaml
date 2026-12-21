@@ -40,7 +40,7 @@ repos:
 
   # Block commits that introduce verified secrets.
   - repo: https://github.com/trufflesecurity/trufflehog
-    rev: v3.100.1
+    rev: v3.100.2
     hooks:
       - id: trufflehog
 
