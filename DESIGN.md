@@ -56,6 +56,7 @@ The homepage uses an editorial rhythm borrowed structurally, not visually, from 
 
 - A slim, non-sticky `.site-mast`: wordmark/handle left, mono nav, outlined Connect CTA. Below 721px the nav becomes a compact second row; every link keeps a 44px target.
 - The hero is followed by a full-bleed hairline `Honors & affiliations` strip: eight linked tiles, 8-up at wide screens, 4-up on tablets and 2-up on phones.
+- A `Focus` band on the surface token then frames three practice areas (AI red teaming, security research, talks & media) under a display “What I do” heading, with hairline dividers and direct archive links.
 - `01 / Archive` and `02 / Contact` kickers sit above the main archive and closing band. The Play section is labelled without a number because it is a secondary break, not the primary archive.
 - The archive keeps thick sticker cards but gets a 320px minimum track and a wider 1400px page at ≥1201px, so cards stay readable rather than collapsing into a tight three-up wall. The game/archive split stacks below 1200px.
 - A `.contact-band` closes the page with a display heading and outlined link buttons; the dark `.footer-inner` is a three-column colophon.
