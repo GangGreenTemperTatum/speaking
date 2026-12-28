@@ -412,7 +412,7 @@
     bottom: 8px;
     color: var(--panel-ink);
     height: auto;
-    opacity: 0.16;
+    opacity: 0.2;
     pointer-events: none;
     position: absolute;
     right: 10px;
@@ -843,6 +843,95 @@
     border-top: var(--bw-hair) solid var(--rule);
     max-width: calc(var(--max) + 2 * var(--page-gutter));
     padding-top: clamp(28px, 4vw, 44px);
+    position: relative;
+}
+
+.podcast-band::before,
+.main-container::before,
+.contact-band::before {
+    -webkit-mask-image: url("../img/space-pattern.svg");
+    -webkit-mask-repeat: repeat;
+    -webkit-mask-size: 600px 600px;
+    background-color: var(--teal);
+    content: "";
+    inset: 0;
+    mask-image: url("../img/space-pattern.svg");
+    mask-repeat: repeat;
+    mask-size: 600px 600px;
+    opacity: 0.12;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+}
+
+.main-container::before {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 100vw;
+}
+
+.space-doodle {
+    color: var(--teal);
+    display: block;
+    height: auto;
+    opacity: 0.2;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+}
+
+.space-doodle--planet {
+    left: clamp(0px, 1.2vw, 24px);
+    top: 18%;
+    transform: rotate(-4deg);
+    width: clamp(190px, 20vw, 300px);
+}
+
+.space-doodle--probe {
+    color: var(--orange);
+    left: clamp(0px, 1.2vw, 20px);
+    opacity: 0.18;
+    top: 58%;
+    transform: rotate(3deg);
+    width: clamp(190px, 19vw, 280px);
+}
+
+.space-doodle--podcast {
+    bottom: -28px;
+    opacity: 0.18;
+    right: 1.5%;
+    transform: rotate(3deg);
+    width: clamp(150px, 16vw, 210px);
+}
+
+.space-doodle--contact {
+    bottom: -8px;
+    left: 50%;
+    opacity: 0.16;
+    transform: translateX(-50%) rotate(-4deg);
+    width: clamp(150px, 14vw, 220px);
+}
+
+.game-section {
+    z-index: 1;
+}
+
+.content-section,
+.contact-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-band,
+.podcast-band {
+    overflow: clip;
+    position: relative;
+}
+
+.podcast-inner {
+    position: relative;
+    z-index: 1;
 }
 
 .site-mast {
@@ -1489,6 +1578,11 @@
 }
 
 @media (max-width: 1200px) {
+    .space-doodle--planet,
+    .space-doodle--probe {
+        display: none;
+    }
+
     .main-container {
         grid-template-columns: 1fr;
     }
@@ -1522,6 +1616,13 @@
 @media (max-width: 1399px) {
     .strip-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .space-doodle--podcast,
+    .space-doodle--contact {
+        display: none;
     }
 }
 

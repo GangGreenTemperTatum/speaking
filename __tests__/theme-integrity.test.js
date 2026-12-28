@@ -132,7 +132,7 @@ describe('Theme integrity', () => {
 
         const symbolIds = new Set([...sprite.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map(match => match[1]));
         expect(symbolIds.size).toBeGreaterThan(0);
-        for (const id of ['dino-rex-line', 'dino-longneck-line']) {
+        for (const id of ['dino-rex-line', 'dino-longneck-line', 'space-robot-planet', 'space-robot-orbit']) {
             expect({ id, present: symbolIds.has(id) }).toEqual({ id, present: true });
         }
         expect({ rex: /data-motif="dino-rex"/.test(pattern) }).toEqual({ rex: true });
@@ -155,7 +155,7 @@ describe('Theme integrity', () => {
                     symbol: true
                 });
             }
-            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom|dino|moose)[^"]*"[^>]*>/g)) {
+            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom|dino|moose|space-doodle)[^"]*"[^>]*>/g)) {
                 expect({ page, svg: match[0], decorative: /aria-hidden="true"/.test(match[0]) }).toEqual({
                     page,
                     svg: match[0],
@@ -252,6 +252,15 @@ describe('Theme integrity', () => {
         expect(html).toMatch(/<section class="contact-band" id="contact"/);
         expect(html).toMatch(/class="footer-inner"/);
         expect(html).not.toContain('honor-list');
+    });
+
+    test('the space backdrop is local and wired to the paper field', () => {
+        expect(fs.existsSync(path.join(DOCS, 'img', 'space-pattern.svg'))).toBe(true);
+        const css = cssSource('homepage.css');
+        expect(css).toMatch(/space-pattern\.svg/);
+        expect(css).toMatch(/\.main-container::before/);
+        expect(css).toMatch(/\.podcast-band::before/);
+        expect(css).toMatch(/\.contact-band::before/);
     });
 
     test('the homepage masthead uses the custom moose badge', () => {
