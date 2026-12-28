@@ -28,7 +28,7 @@ The design contract lives in [DESIGN.md](DESIGN.md).
 npm start           # http://127.0.0.1:8081
 ```
 
-Check the mast, honors strip, section kickers, contact band and colophon on the homepage. Then check `cves.html`, a `content-viewer.html` record, `404.html`, and the `podcasts/`, `publications/`, `television/`, `volunteering/` listings. Use the Light/Dark sticker on each page and reload to confirm the choice persists. Then clear `portfolio-theme` and switch the operating system scheme to confirm the automatic fallback. Verify no horizontal scrolling at phone width and that keyboard focus is visible.
+Check the mast, honors strip, focus band, section kickers, contact band and colophon on the homepage. Then check `cves.html`, a `content-viewer.html` record, `404.html`, and the `podcasts/`, `publications/`, `television/`, `volunteering/` listings. Use the Light/Dark sticker on each page and reload to confirm the choice persists. Then clear `portfolio-theme` and switch the operating system scheme to confirm the automatic fallback. Verify no horizontal scrolling at phone width and that keyboard focus is visible.
 
 ## Troubleshooting
 

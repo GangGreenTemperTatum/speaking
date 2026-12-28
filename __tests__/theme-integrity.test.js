@@ -238,6 +238,9 @@ describe('Theme integrity', () => {
         expect(html).toMatch(/<div class="site-mast" id="top">/);
         expect(html).toMatch(/<section class="credential-strip"/);
         expect((html.match(/class="strip-item"/g) || []).length).toBe(8);
+        expect(html).toMatch(/<section class="focus-band" aria-labelledby="focus-title"/);
+        expect((html.match(/class="focus-item"/g) || []).length).toBe(3);
+        expect(html).toMatch(/class="focus-link" href="cves\.html"/);
         expect(html).toContain('href="#archive">Work');
         expect(html).toContain('id="archive"');
         expect(html).toMatch(/<section class="contact-band" id="contact"/);
