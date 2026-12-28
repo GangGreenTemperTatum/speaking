@@ -69,6 +69,11 @@
                 </svg> ADS DAWSON <span class="handle sticker sticker--pink">@0xmoose</span></h1>
                 <p class="hero-lede">Principal Frontier AI Red Team Operator, <a href="https://bt6.gg" target="_blank" rel="noopener noreferrer">BT6</a> <span aria-hidden="true">|</span> AI/ML Security Researcher</p>
                 <p class="hero-podcast">🎙️ Co-Host, <a href="https://www.criticalthinkingpodcast.io/" target="_blank" rel="noopener noreferrer">Critical Thinking - Bug Bounty Podcast</a> <span class="muted">(Oct 2026–Present)</span></p>
+                <a class="hero-proof" href="#recognition">
+                    <span class="hero-proof-icon" aria-hidden="true">★</span>
+                    <span><strong>#1 HackerOne US 2026</strong> · BBP &amp; VDP</span>
+                    <span class="hero-proof-link">All honors ↓</span>
+                </a>
 
 
                 <div class="social-links" role="group" aria-label="Profiles and links">
@@ -101,7 +106,7 @@
         </div>
     </header>
 
-    <section class="credential-strip" aria-labelledby="recognition-title">
+    <section class="credential-strip" id="recognition" aria-labelledby="recognition-title">
         <div class="strip-head">
             <h2 class="strip-title" id="recognition-title"><span class="strip-spark" aria-hidden="true">✦</span> Honors &amp; affiliations</h2>
         </div>
@@ -161,6 +166,21 @@
         </div>
     </section>
 
+    <section class="podcast-band" aria-labelledby="podcast-title">
+        <div class="podcast-inner">
+            <div class="podcast-copy">
+                <span class="section-kicker"><span class="kicker-spark" aria-hidden="true">✦</span> Podcast</span>
+                <h2 class="podcast-title" id="podcast-title">Critical Thinking <span class="podcast-subtitle">Bug Bounty Podcast</span></h2>
+                <p>A by-hackers, for-hackers show on bug bounty technique, AI security and the hacker life. Ads joined as co-host in October 2026.</p>
+            </div>
+            <div class="podcast-links">
+                <a class="podcast-btn" href="https://www.criticalthinkingpodcast.io/" target="_blank" rel="noopener noreferrer">Website</a>
+                <a class="podcast-btn" href="https://podcasts.apple.com/us/podcast/critical-thinking-bug-bounty-podcast/id1663945029" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+                <a class="podcast-btn" href="https://open.spotify.com/show/4GiJnv8f4a4ZR6Jc6TQJ3k" target="_blank" rel="noopener noreferrer">Spotify</a>
+            </div>
+        </div>
+    </section>
+
     <!-- Main -->
     <main class="main-container" id="work" tabindex="-1">
         <section class="game-section" id="play" aria-labelledby="arcade-title">
@@ -191,6 +211,7 @@
                     <span class="section-kicker"><span class="kicker-num" aria-hidden="true">01</span> <span class="kicker-sep" aria-hidden="true">/</span> Archive</span>
                     <h2 id="work-title">Published work</h2>
                 </div>
+                <p id="content-status" class="archive-status" role="status" aria-live="polite"></p>
             </div>
             <div class="content-tabs" role="group" aria-label="Content category">
                 <button class="tab-btn active" data-tab="conferences" type="button" aria-pressed="true" aria-controls="content-grid">
@@ -227,8 +248,6 @@
                     <option value="2023">2023</option>
                 </select>
             </div>
-
-            <p id="content-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
             <div id="content-grid" class="content-grid">
                 <!-- Content loaded by JavaScript -->
@@ -352,7 +371,7 @@
 
             if (contentStatus) {
                 contentStatus.textContent = content.length === 0
-                    ? 'No items found'
+                    ? '0 items shown'
                     : `${content.length} ${content.length === 1 ? 'item' : 'items'} shown`;
             }
 
@@ -366,9 +385,10 @@
                 return;
             }
 
-            content.forEach(item => {
+            content.forEach((item, index) => {
+                const isLead = !search && year === 'all' && index === 0;
                 const card = document.createElement('a');
-                card.className = 'content-card';
+                card.className = isLead ? 'content-card content-card--lead' : 'content-card';
                 card.style.setProperty('--card-accent', getColorForType(item.type));
                 let url;
                 if (item.type === 'cve') {
@@ -386,6 +406,7 @@
                 card.href = url;
 
                 const title = item.displayName || item.title || item.name || item.organization;
+                const leadTitle = isLead ? title.replace(/ - /g, '\u00A0- ') : title;
                 const icon = item.icon || 'fas fa-star';
 
                 card.innerHTML = `
@@ -395,11 +416,14 @@
                         </div>
                         <span class="content-card-year">${escapeHtml(item.year)}</span>
                     </div>
-                    <h3>${escapeHtml(title)}</h3>
-                    <p>${escapeHtml(item.description)}</p>
-                    <div class="content-card-meta">
-                        ${item.publisher ? `<span class="content-card-tag">${escapeHtml(item.publisher)}</span>` : ''}
-                        ${item.type ? `<span class="content-card-tag">${escapeHtml(item.type)}</span>` : ''}
+                    <h3>${escapeHtml(leadTitle)}</h3>
+                    <div class="content-card-body">
+                        <p>${escapeHtml(item.description)}</p>
+                        <div class="content-card-meta">
+                            ${isLead ? '<span class="content-card-tag content-card-tag--lead">Latest</span>' : ''}
+                            ${item.publisher ? `<span class="content-card-tag">${escapeHtml(item.publisher)}</span>` : ''}
+                            ${item.type ? `<span class="content-card-tag">${escapeHtml(item.type)}</span>` : ''}
+                        </div>
                     </div>
                 `;
 

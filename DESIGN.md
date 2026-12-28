@@ -55,10 +55,10 @@ Rules:
 The homepage uses an editorial rhythm borrowed structurally, not visually, from long-form personal sites:
 
 - A slim, non-sticky `.site-mast`: wordmark/handle left, mono nav, outlined Connect CTA. Below 721px the nav becomes a compact second row; every link keeps a 44px target.
-- The hero is followed by a full-bleed hairline `Honors & affiliations` strip: eight linked tiles, 8-up at wide screens, 4-up on tablets and 2-up on phones.
-- A `Focus` band on the surface token then frames three practice areas (AI red teaming, security research, talks & media) under a display “What I do” heading, with hairline dividers and direct archive links.
+- A compact `.hero-proof` box under the podcast line surfaces the #1 HackerOne BBP/VDP result above the fold and links to the full strip. The hero is followed by a full-bleed hairline `Honors & affiliations` strip: eight linked tiles, 8-up at wide screens, 4-up on tablets and 2-up on phones.
+- A `Focus` band on the surface token then frames three practice areas (AI red teaming, security research, talks & media) under a display “What I do” heading, with hairline dividers and direct archive links. A compact podcast band follows with three outlined platform boxes (Website, Apple Podcasts, Spotify).
 - `01 / Archive` and `02 / Contact` kickers sit above the main archive and closing band. The Play section is labelled without a number because it is a secondary break, not the primary archive.
-- The archive keeps thick sticker cards but gets a 320px minimum track and a wider 1400px page at ≥1201px, so cards stay readable rather than collapsing into a tight three-up wall. The game/archive split stacks below 1200px.
+- The archive keeps thick sticker cards but gets a 320px minimum track and a wider 1400px page at ≥1201px, so cards stay readable rather than collapsing into a tight three-up wall. The game/archive split stacks below 1200px. The newest archive item spans the full grid as an editorial lead with a Latest tag; the visible result count sits beside the Published work heading.
 - A `.contact-band` closes the page with a display heading and outlined link buttons; the dark `.footer-inner` is a three-column colophon.
 - Hairline = structure (mast, section boundaries, strip grid, closing band, colophon). Thick borders, radii and hard shadows = sticker objects (cards, tabs, buttons, Doom). Tokens: `--rule`, `--page-gutter`, `--bw-hair`, `--shadow-sm`, `--radius-xs`.
 

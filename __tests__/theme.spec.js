@@ -478,6 +478,11 @@ test.describe('Interaction details', () => {
             expect(await page.locator(`#${control}`).count()).toBe(1);
         }
 
+        await expect(page.locator('.content-card').first()).toHaveClass(/content-card--lead/);
+        const leadTag = page.locator('.content-card-tag--lead');
+        await expect(leadTag).toHaveCount(1);
+        await expect.poll(() => leadTag.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(244, 112, 53)');
+
         await page.locator('[data-tab="podcasts"]').click();
         await expect(page.locator('[data-tab="podcasts"]')).toHaveAttribute('aria-pressed', 'true');
         await expect(page.locator('[data-tab="conferences"]')).toHaveAttribute('aria-pressed', 'false');
@@ -488,7 +493,8 @@ test.describe('Interaction details', () => {
         await expect(page.locator('[data-tab="publications"]')).toHaveAttribute('aria-pressed', 'true');
 
         await page.fill('#search-input', 'zzzzzz');
-        await expect(page.locator('#content-status')).toHaveText('No items found');
+        await expect(page.locator('#content-status')).toHaveText('0 items shown');
+        await expect(page.locator('.content-card--lead')).toHaveCount(0);
     });
 
     test('focus rings stay visible on tinted surfaces', async ({ page }) => {
