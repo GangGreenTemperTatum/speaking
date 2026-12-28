@@ -233,6 +233,18 @@ describe('Theme integrity', () => {
         }
     });
 
+    test('the homepage keeps its editorial layout landmarks', () => {
+        const html = read('index.html');
+        expect(html).toMatch(/<div class="site-mast" id="top">/);
+        expect(html).toMatch(/<section class="credential-strip"/);
+        expect((html.match(/class="strip-item"/g) || []).length).toBe(8);
+        expect(html).toContain('href="#archive">Work');
+        expect(html).toContain('id="archive"');
+        expect(html).toMatch(/<section class="contact-band" id="contact"/);
+        expect(html).toMatch(/class="footer-inner"/);
+        expect(html).not.toContain('honor-list');
+    });
+
     test('the homepage masthead uses the custom moose badge', () => {
         const html = read('index.html');
         const heading = html.match(/<h1>([\s\S]*?)<\/h1>/);
