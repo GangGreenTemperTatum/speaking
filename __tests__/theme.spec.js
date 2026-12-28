@@ -415,6 +415,16 @@ test.describe('Interaction details', () => {
         expect({ heights: home.dinos.every(dino => dino.height >= 120 && dino.width >= 180) }).toEqual({ heights: true });
         expect({ pointer: home.dinos.every(dino => dino.pointer === 'none') }).toEqual({ pointer: true });
         expect({ hidden: home.dinos.every(dino => dino.hidden === 'true') }).toEqual({ hidden: true });
+        const doodles = await page.locator('.space-doodle').evaluateAll(nodes => nodes.map(node => {
+            const box = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            return { width: Math.round(box.width), pointer: style.pointerEvents, opacity: Number(style.opacity), hidden: node.getAttribute('aria-hidden') };
+        }));
+        expect({ count: doodles.length }).toEqual({ count: 4 });
+        expect({ widths: doodles.every(doodle => doodle.width >= 150) }).toEqual({ widths: true });
+        expect({ pointer: doodles.every(doodle => doodle.pointer === 'none') }).toEqual({ pointer: true });
+        expect({ opacity: doodles.every(doodle => doodle.opacity <= 0.2) }).toEqual({ opacity: true });
+        expect({ hidden: doodles.every(doodle => doodle.hidden === 'true') }).toEqual({ hidden: true });
         expect({ mask: home.mask }).toEqual({ mask: true });
         expect({ pointerEvents: home.pointer }).toEqual({ pointerEvents: 'none' });
         expect({ width: home.moose.width >= 100, height: home.moose.height >= 100 }).toEqual({ width: true, height: true });
@@ -424,6 +434,8 @@ test.describe('Interaction details', () => {
 
         await page.setViewportSize({ width: 1024, height: 800 });
         await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.hero-dino')].every(dino => getComputedStyle(dino).display === 'none'))).toBe(true);
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.space-doodle--planet,.space-doodle--probe')].every(doodle => getComputedStyle(doodle).display === 'none'))).toBe(true);
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.space-doodle--podcast,.space-doodle--contact')].every(doodle => getComputedStyle(doodle).display !== 'none'))).toBe(true);
 
         await open(page, 'publications/index.html');
         const category = await page.evaluate(() => {

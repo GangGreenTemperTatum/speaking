@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <circle cx="118" cy="132" r="52"/>
+        <ellipse cx="118" cy="132" rx="82" ry="17" transform="rotate(-15 118 132)"/>
+        <path d="M80 120c8-5 16-5 24 0M142 152c6-4 12-4 18 0"/>
+        <circle cx="86" cy="96" r="5"/>
+
+        <rect x="386" y="86" width="48" height="38" rx="5"/>
+        <circle cx="400" cy="101" r="3" fill="#fff"/>
+        <circle cx="420" cy="101" r="3" fill="#fff"/>
+        <path d="M410 124h20M410 86V68M404 68h12"/>
+        <rect x="342" y="96" width="34" height="16" rx="2"/>
+        <rect x="444" y="96" width="34" height="16" rx="2"/>
+        <path d="M376 104h10M434 104h10M410 68l28-18M410 68l-26-14"/>
+
+        <ellipse cx="300" cy="330" rx="232" ry="68" stroke-dasharray="7 10"/>
+        <path d="M74 320c34-46 92-74 160-78M500 346c-28 36-72 58-124 62" stroke-dasharray="5 9"/>
+
+        <circle cx="96" cy="470" r="34"/>
+        <ellipse cx="96" cy="470" rx="52" ry="12" transform="rotate(-10 96 470)"/>
+        <path d="M70 460c6-4 12-4 18 0M110 486c5-3 10-3 15 0"/>
+
+        <rect x="250" y="408" width="38" height="30" rx="4"/>
+        <circle cx="260" cy="420" r="3" fill="#fff"/>
+        <circle cx="276" cy="420" r="3" fill="#fff"/>
+        <path d="M260 430h16M269 408v-14M264 394h10M250 418h-12M288 418h12M260 438v14M278 438v14"/>
+        <path d="M310 437v-30M310 410l20 8-20 8"/>
+
+        <circle cx="478" cy="478" r="38"/>
+        <ellipse cx="478" cy="478" rx="58" ry="13" transform="rotate(12 478 478)"/>
+        <path d="M452 468c6-4 12-4 18 0M500 496c5-3 10-3 15 0"/>
+        <circle cx="530" cy="438" r="7"/>
+
+        <rect x="362" y="278" width="34" height="28" rx="4"/>
+        <circle cx="373" cy="290" r="3" fill="#fff"/>
+        <circle cx="387" cy="290" r="3" fill="#fff"/>
+        <path d="M370 300h18M379 278v-12M374 266h10M362 286h-10M396 286h10"/>
+
+        <path d="M70 70h14M77 63v14M540 70h14M547 63v14M520 200h12M526 194v12M40 220h12M46 214v12M180 60h10M185 55v10M560 320h10M565 315v10M220 520h14M227 513v14M520 560h12"/>
+        <circle cx="190" cy="240" r="3" fill="#fff"/>
+        <circle cx="440" cy="210" r="3" fill="#fff"/>
+        <circle cx="330" cy="520" r="3" fill="#fff"/>
+        <circle cx="60" cy="360" r="3" fill="#fff"/>
+        <circle cx="540" cy="120" r="3" fill="#fff"/>
+    </g>
+</svg>
