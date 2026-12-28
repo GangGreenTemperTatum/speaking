@@ -241,8 +241,14 @@ describe('Theme integrity', () => {
         expect(html).toMatch(/<section class="focus-band" aria-labelledby="focus-title"/);
         expect((html.match(/class="focus-item"/g) || []).length).toBe(3);
         expect(html).toMatch(/class="focus-link" href="cves\.html"/);
+        expect(html).toMatch(/<section class="podcast-band" aria-labelledby="podcast-title"/);
+        expect(html).toContain('podcasts.apple.com/us/podcast/critical-thinking-bug-bounty-podcast/id1663945029');
+        expect(html).toContain('open.spotify.com/show/4GiJnv8f4a4ZR6Jc6TQJ3k');
+        expect(html).toContain('criticalthinkingpodcast.io');
         expect(html).toContain('href="#archive">Work');
         expect(html).toContain('id="archive"');
+        expect(html).toMatch(/class="hero-proof" href="#recognition"/);
+        expect(html).toContain('id="recognition"');
         expect(html).toMatch(/<section class="contact-band" id="contact"/);
         expect(html).toMatch(/class="footer-inner"/);
         expect(html).not.toContain('honor-list');
