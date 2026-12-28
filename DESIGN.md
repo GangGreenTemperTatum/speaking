@@ -50,6 +50,17 @@ Rules:
 - Buttons: 44px minimum target, ink outline, hard shadow, translate on hover, visible `:focus-visible` ring. Focus colour flips to `--on-inverse` on footers and `--panel-ink` on saturated panels.
 - Pages own their component class names (`tab-btn`, `content-card`, `cve-entry`, `btn-read`, `comic-panel`); `theme.css` supplies the shared look.
 
+## Homepage layout
+
+The homepage uses an editorial rhythm borrowed structurally, not visually, from long-form personal sites:
+
+- A slim, non-sticky `.site-mast`: wordmark/handle left, mono nav, outlined Connect CTA. Below 721px the nav becomes a compact second row; every link keeps a 44px target.
+- The hero is followed by a full-bleed hairline `Honors & affiliations` strip: eight linked tiles, 8-up at wide screens, 4-up on tablets and 2-up on phones.
+- `01 / Archive` and `02 / Contact` kickers sit above the main archive and closing band. The Play section is labelled without a number because it is a secondary break, not the primary archive.
+- The archive keeps thick sticker cards but gets a 320px minimum track and a wider 1400px page at ≥1201px, so cards stay readable rather than collapsing into a tight three-up wall. The game/archive split stacks below 1200px.
+- A `.contact-band` closes the page with a display heading and outlined link buttons; the dark `.footer-inner` is a three-column colophon.
+- Hairline = structure (mast, section boundaries, strip grid, closing band, colophon). Thick borders, radii and hard shadows = sticker objects (cards, tabs, buttons, Doom). Tokens: `--rule`, `--page-gutter`, `--bw-hair`, `--shadow-sm`, `--radius-xs`.
+
 ## Skeleton motifs
 
 Original line art ships in `docs/img/skeletons.svg` (`skull-sticker`, `skull-line`, `bones-line`, `skeleton-line`, `dino-rex-line`, `dino-longneck-line`) and `docs/img/skeleton-pattern.svg` (a mask tile that mixes skulls, bones and the two dinosaur outlines).
