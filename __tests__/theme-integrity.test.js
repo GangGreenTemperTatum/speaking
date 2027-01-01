@@ -6,6 +6,7 @@ const DOCS = path.join(__dirname, '..', 'docs');
 const SITE_PAGES = [
     'index.html',
     'hackerone-2026.html',
+    'leaderboards.html',
     'cves.html',
     'content-viewer.html',
     '404.html',
@@ -15,7 +16,7 @@ const SITE_PAGES = [
     'volunteering/index.html'
 ];
 
-const LIVE_CSS = ['theme.css', 'style.css', 'homepage.css', 'cves.css', 'content-viewer.css', 'achievement.css'];
+const LIVE_CSS = ['theme.css', 'style.css', 'homepage.css', 'cves.css', 'content-viewer.css', 'achievement.css', 'leaderboards.css'];
 
 const LEGACY_FONT_PATTERNS = [
     /Bangers/i,
@@ -91,7 +92,7 @@ describe('Theme integrity', () => {
             expect(themeIndex).toBeGreaterThanOrEqual(0);
             expect(hrefs.filter(href => /(^|\/)theme\.css$/.test(href))).toHaveLength(1);
 
-            const pageSheets = hrefs.filter(href => /(^|\/)(style|homepage|cves|content-viewer|achievement)\.css$/.test(href));
+            const pageSheets = hrefs.filter(href => /(^|\/)(style|homepage|cves|content-viewer|achievement|leaderboards)\.css$/.test(href));
             expect(pageSheets.length).toBeGreaterThan(0);
             for (const sheet of pageSheets) {
                 expect(hrefs.indexOf(sheet)).toBeGreaterThan(themeIndex);
@@ -313,7 +314,7 @@ describe('Theme integrity', () => {
     });
 
     test('page stylesheets do not hardcode colours', () => {
-        for (const sheet of ['style.css', 'homepage.css', 'cves.css', 'content-viewer.css', 'achievement.css']) {
+        for (const sheet of ['style.css', 'homepage.css', 'cves.css', 'content-viewer.css', 'achievement.css', 'leaderboards.css']) {
             const source = cssSource(sheet).replace(/\/\*[\s\S]*?\*\//g, '');
             const hardcoded = source.match(/#[0-9a-f]{3,8}\b|rgba?\(/i);
             expect({ sheet, hardcoded: hardcoded ? hardcoded[0] : null }).toEqual({ sheet, hardcoded: null });

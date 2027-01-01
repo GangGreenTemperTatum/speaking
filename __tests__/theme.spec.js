@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const PAGES = [
     { path: 'index.html', name: 'home' },
     { path: 'hackerone-2026.html', name: 'HackerOne #1' },
+    { path: 'leaderboards.html', name: 'Event leaderboards' },
     { path: 'cves.html?id=cve-2026-86490', name: 'cve case file' },
     { path: 'content-viewer.html?type=conference&id=blackhat-2026', name: 'conference case file' },
     { path: 'content-viewer.html?type=television&id=bbc-2026', name: 'television case file' },
@@ -713,5 +714,16 @@ test.describe('Reduced motion', () => {
         });
         expect(panels.animation).toBe('none');
         expect(panels.transition).toBeLessThanOrEqual(0.002);
+
+        await open(page, 'leaderboards.html');
+        const board = await page.evaluate(() => {
+            const badge = document.querySelector('.lb-rank-badge');
+            return {
+                animation: getComputedStyle(badge).animationName,
+                transform: getComputedStyle(badge).transform
+            };
+        });
+        expect(board.animation).toBe('none');
+        expect(board.transform).not.toBe('none');
     });
 });
