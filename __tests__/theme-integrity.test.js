@@ -282,18 +282,21 @@ describe('Theme integrity', () => {
         expect(css).toMatch(/\.contact-band::before/);
     });
 
-    test('the homepage masthead uses the custom moose badge', () => {
+    test('the homepage masthead uses the high-resolution avatar badge', () => {
         const html = read('index.html');
         const heading = html.match(/<h1>([\s\S]*?)<\/h1>/);
         expect(heading).not.toBeNull();
         expect(heading[1]).toContain('class="moose-mark"');
+        expect(heading[1]).toContain('src="img/hackerone-avatar-0xmoose.png"');
+        expect(heading[1]).toContain('width="1024" height="1024"');
         expect(heading[1]).toContain('aria-hidden="true"');
         expect(heading[1]).toContain('ADS DAWSON');
         expect(heading[1]).toContain('@0xmoose');
         expect(heading[1]).not.toContain('🫎');
         expect(cssSource('homepage.css')).toMatch(/\.moose-mark\s*\{/);
-        expect(cssSource('homepage.css')).toMatch(/\.moose-antler-fill\s*\{/);
-        expect(cssSource('homepage.css')).toMatch(/\.moose-fur\s*\{/);
+        expect(cssSource('homepage.css')).toMatch(/border-radius:\s*50%/);
+        expect(cssSource('homepage.css')).toMatch(/object-fit:\s*cover/);
+        expect(fs.existsSync(path.join(DOCS, 'img', 'hackerone-avatar-0xmoose.png'))).toBe(true);
     });
 
     test('the theme fonts are self-hosted and present', () => {
