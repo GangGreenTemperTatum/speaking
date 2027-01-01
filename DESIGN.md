@@ -50,13 +50,25 @@ Rules:
 - Buttons: 44px minimum target, ink outline, hard shadow, translate on hover, visible `:focus-visible` ring. Focus colour flips to `--on-inverse` on footers and `--panel-ink` on saturated panels.
 - Pages own their component class names (`tab-btn`, `content-card`, `cve-entry`, `btn-read`, `comic-panel`); `theme.css` supplies the shared look.
 
+## Homepage layout
+
+The homepage uses an editorial rhythm borrowed structurally, not visually, from long-form personal sites:
+
+- A slim, non-sticky `.site-mast`: wordmark/handle left, mono nav, outlined Connect CTA. Below 721px the nav becomes a compact second row; every link keeps a 44px target.
+- A compact `.hero-proof` box under the podcast line surfaces the #1 HackerOne BBP result above the fold and links to the full strip. Below the hero, a full-width `.story-callout` banner links to `hackerone-2026.html`; it is followed by a full-bleed hairline `Honors & affiliations` strip: eight linked tiles, 8-up at wide screens, 4-up on tablets and 2-up on phones, plus a `.strip-more` bar linking to `leaderboards.html`.
+- A `Focus` band on the surface token then frames three practice areas (AI red teaming, security research, talks & media) under a display “What I do” heading, with hairline dividers and direct archive links. A compact podcast band follows with three outlined platform boxes (Website, Apple Podcasts, Spotify).
+- `01 / Archive` and `02 / Contact` kickers sit above the main archive and closing band. The Play section is labelled without a number because it is a secondary break, not the primary archive.
+- The archive keeps thick sticker cards but gets a 320px minimum track and a wider 1400px page at ≥1201px, so cards stay readable rather than collapsing into a tight three-up wall. The game/archive split stacks below 1200px. The newest archive item spans the full grid as an editorial lead with a Latest tag; the visible result count sits beside the Published work heading.
+- A `.contact-band` closes the page with a display heading and outlined link buttons; the dark `.footer-inner` is a three-column colophon.
+- Hairline = structure (mast, section boundaries, strip grid, closing band, colophon). Thick borders, radii and hard shadows = sticker objects (cards, tabs, buttons, Doom). Tokens: `--rule`, `--page-gutter`, `--bw-hair`, `--shadow-sm`, `--radius-xs`.
+
 ## Skeleton motifs
 
 Original line art ships in `docs/img/skeletons.svg` (`skull-sticker`, `skull-line`, `bones-line`, `skeleton-line`, `dino-rex-line`, `dino-longneck-line`) and `docs/img/skeleton-pattern.svg` (a mask tile that mixes skulls, bones and the two dinosaur outlines).
 
 - Stickers use `.skull-sticker`: fixed cream/ink artwork, `pointer-events: none`, positioned per page.
 - The masthead logo is an inline `.moose-mark`: a custom sticker badge with plush brown fur, an oversized tan muzzle, broad two-lobed brown antlers, dark ear insets, and a hard ink shadow. It replaces the system emoji, uses fixed mascot tokens plus the light/dark ink outline, is `aria-hidden` and pointer-transparent, and scales from 56px to 126px.
-- The homepage adds two large line-art dinosaurs, `.hero-dino--rex` (orange) and `.hero-dino--longneck` (teal), above the skeleton at 16% opacity. They are decorative, pointer-transparent and hidden below 1240px where the hero copy needs the width.
+- The paper field below the podcast band carries four faint space sketches (a robot on a ringed planet and an orbiting probe in the archive rail, plus podcast and contact probes), all decorative and pointer-transparent, hidden below 1200px. The homepage also adds two large line-art dinosaurs, `.hero-dino--rex` (orange) and `.hero-dino--longneck` (teal), above the skeleton at 16% opacity. They are decorative, pointer-transparent and hidden below 1240px where the hero copy needs the width.
 - Background texture uses `.skeleton-band` (bottom strip), `.skeleton-band--top` (footer strip) or `.skeleton-patterned` (full overlay). The pattern is a CSS mask coloured by `--pattern-ink`, so the skulls, bones and dinos follow the light/dark tokens.
 - Every decorative SVG is `aria-hidden="true"` and carries no meaning. Assets are local; `<use>` references must resolve to a symbol in the sprite.
 

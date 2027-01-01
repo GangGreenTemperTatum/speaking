@@ -97,4 +97,46 @@
             <path d="M130 204h18M160 204h18M188 204h18M112 202h18"/>
         </g>
     </symbol>
+
+    <symbol id="space-robot-planet" viewBox="0 0 320 320">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+            <ellipse cx="160" cy="244" rx="140" ry="34" stroke-dasharray="7 10"/>
+            <circle cx="160" cy="244" r="66"/>
+            <ellipse cx="160" cy="244" rx="100" ry="22" transform="rotate(-12 160 244)"/>
+            <path d="M104 232c8-5 16-5 24 0M196 262c8-5 16-5 24 0M128 272c6-4 12-4 18 0"/>
+            <circle cx="264" cy="210" r="10"/>
+            <rect x="132" y="60" width="56" height="40" rx="6"/>
+            <path d="M160 60V40M150 40h20M142 46h36"/>
+            <path d="M132 72h-14v16h14M188 72h14v16h-14"/>
+            <circle cx="146" cy="80" r="4" fill="currentColor"/>
+            <circle cx="174" cy="80" r="4" fill="currentColor"/>
+            <path d="M150 92h20"/>
+            <rect x="140" y="110" width="40" height="36" rx="4"/>
+            <path d="M140 118l-18 12M180 118l18 12M150 146v30M170 146v30M142 176h16M162 176h16"/>
+            <path d="M210 178V70M210 72l28 10-28 10"/>
+            <path d="M48 70h16M56 62v16M270 120h14M277 113v14M94 36h12M100 30v12M290 250h24M302 238v24M24 190h12"/>
+            <circle cx="230" cy="40" r="3" fill="currentColor"/>
+            <circle cx="64" cy="150" r="3" fill="currentColor"/>
+        </g>
+    </symbol>
+
+    <symbol id="space-robot-orbit" viewBox="0 0 360 260">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+            <circle cx="100" cy="155" r="58"/>
+            <ellipse cx="100" cy="155" rx="92" ry="22" transform="rotate(-14 100 155)"/>
+            <path d="M72 140c8-5 16-5 24 0M112 182c6-4 12-4 18 0"/>
+            <circle cx="72" cy="92" r="8"/>
+            <circle cx="320" cy="70" r="6"/>
+            <path d="M20 210C80 90 230 40 330 115" stroke-dasharray="7 10"/>
+            <rect x="238" y="96" width="46" height="38" rx="5"/>
+            <circle cx="250" cy="111" r="4" fill="currentColor"/>
+            <circle cx="272" cy="111" r="4" fill="currentColor"/>
+            <path d="M250 121h22M261 96V78M255 78h12"/>
+            <rect x="190" y="106" width="36" height="16" rx="2"/>
+            <rect x="296" y="106" width="36" height="16" rx="2"/>
+            <path d="M226 114h12M284 114h12M261 134v18M248 152h26"/>
+            <path d="M306 36h14M313 29v14M42 62h10M47 57v10M330 190h18M339 181v18M150 30h12M156 24v12"/>
+            <path d="M70 70c10-6 22-8 32-6M180 200c8-4 16-4 24 0"/>
+        </g>
+    </symbol>
 </svg>

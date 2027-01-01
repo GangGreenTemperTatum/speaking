@@ -72,6 +72,7 @@
     --moose-muzzle: #eab77c;
     --moose-antler: #754b30;
     --moose-ear: #4e3020;
+    --rule: color-mix(in srgb, var(--ink) 22%, transparent);
     --dot: color-mix(in srgb, var(--on-accent) 55%, transparent);
 
     /* Sticker colours */
@@ -112,6 +113,7 @@
     --space-8: 64px;
     --measure: 72ch;
     --max: 1200px;
+    --page-gutter: clamp(20px, 4.6vw, 66px);
 
     /* Motion */
     --dur: 160ms;

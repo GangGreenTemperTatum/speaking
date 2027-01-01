@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+    <!-- Mask tile: white bug shapes on transparent, coloured by the page via CSS. -->
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <!-- beetle, top left -->
+        <g transform="translate(22 22) rotate(-18 45 45)">
+            <ellipse cx="45" cy="50" rx="17" ry="23"/>
+            <path d="M45 27v46"/>
+            <circle cx="45" cy="22" r="6"/>
+            <path d="M41 16l-5-8M49 16l5-8"/>
+            <path d="M28 40l-14-5M27 50l-16 2M29 61l-14 10M62 40l14-5M63 50l16 2M61 61l14 10"/>
+        </g>
+        <!-- ant, top right -->
+        <g transform="translate(142 22) rotate(24 40 40)">
+            <ellipse cx="40" cy="26" rx="8" ry="7"/>
+            <ellipse cx="40" cy="42" rx="9" ry="8"/>
+            <ellipse cx="40" cy="62" rx="11" ry="13"/>
+            <path d="M40 33v4M40 50v2M34 22l-7-9M46 22l7-9M31 39l-13-3M30 45l-14 4M31 55l-11 7M49 39l13-3M50 45l14 4M49 55l11 7"/>
+        </g>
+        <!-- moth, centre -->
+        <g transform="translate(105 104) rotate(8 40 40)">
+            <ellipse cx="40" cy="42" rx="6" ry="13"/>
+            <path d="M36 34c-14-13-30-9-30 6 0 10 9 15 26 11M44 34c14-13 30-9 30 6 0 10-9 15-26 11M36 48c-10 4-20 11-17 19 2 6 11 5 19-2M44 48c10 4 20 11 17 19-2 6-11 5-19-2"/>
+            <path d="M38 29l-6-10M42 29l6-10"/>
+        </g>
+        <!-- caterpillar, bottom left -->
+        <g transform="translate(16 142) rotate(-8 45 35)">
+            <circle cx="18" cy="32" r="9"/>
+            <circle cx="34" cy="32" r="9"/>
+            <circle cx="50" cy="32" r="9"/>
+            <circle cx="66" cy="32" r="9"/>
+            <circle cx="82" cy="28" r="10"/>
+            <path d="M88 20l7-8M92 26l10-2M18 42l-4 8M34 42l-4 8M50 42l-4 8M66 42l-4 8M82 39l-4 8"/>
+        </g>
+        <!-- ladybird, bottom right -->
+        <g transform="translate(150 150) rotate(14 40 40)">
+            <circle cx="40" cy="44" r="19"/>
+            <path d="M40 25v38"/>
+            <circle cx="40" cy="20" r="7"/>
+            <path d="M35 14l-4-7M45 14l4-7M22 38l-10-4M21 48l-11 1M23 58l-9 8M58 38l10-4M59 48l11 1M57 58l9 8"/>
+        </g>
+    </g>
+</svg>

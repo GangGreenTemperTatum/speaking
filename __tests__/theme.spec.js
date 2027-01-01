@@ -2,6 +2,8 @@ const { test, expect } = require('@playwright/test');
 
 const PAGES = [
     { path: 'index.html', name: 'home' },
+    { path: 'hackerone-2026.html', name: 'HackerOne #1' },
+    { path: 'leaderboards.html', name: 'Event leaderboards' },
     { path: 'cves.html?id=cve-2026-86490', name: 'cve case file' },
     { path: 'content-viewer.html?type=conference&id=blackhat-2026', name: 'conference case file' },
     { path: 'content-viewer.html?type=television&id=bbc-2026', name: 'television case file' },
@@ -415,6 +417,16 @@ test.describe('Interaction details', () => {
         expect({ heights: home.dinos.every(dino => dino.height >= 120 && dino.width >= 180) }).toEqual({ heights: true });
         expect({ pointer: home.dinos.every(dino => dino.pointer === 'none') }).toEqual({ pointer: true });
         expect({ hidden: home.dinos.every(dino => dino.hidden === 'true') }).toEqual({ hidden: true });
+        const doodles = await page.locator('.space-doodle').evaluateAll(nodes => nodes.map(node => {
+            const box = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            return { width: Math.round(box.width), pointer: style.pointerEvents, opacity: Number(style.opacity), hidden: node.getAttribute('aria-hidden') };
+        }));
+        expect({ count: doodles.length }).toEqual({ count: 4 });
+        expect({ widths: doodles.every(doodle => doodle.width >= 150) }).toEqual({ widths: true });
+        expect({ pointer: doodles.every(doodle => doodle.pointer === 'none') }).toEqual({ pointer: true });
+        expect({ opacity: doodles.every(doodle => doodle.opacity <= 0.2) }).toEqual({ opacity: true });
+        expect({ hidden: doodles.every(doodle => doodle.hidden === 'true') }).toEqual({ hidden: true });
         expect({ mask: home.mask }).toEqual({ mask: true });
         expect({ pointerEvents: home.pointer }).toEqual({ pointerEvents: 'none' });
         expect({ width: home.moose.width >= 100, height: home.moose.height >= 100 }).toEqual({ width: true, height: true });
@@ -424,6 +436,8 @@ test.describe('Interaction details', () => {
 
         await page.setViewportSize({ width: 1024, height: 800 });
         await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.hero-dino')].every(dino => getComputedStyle(dino).display === 'none'))).toBe(true);
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.space-doodle--planet,.space-doodle--probe')].every(doodle => getComputedStyle(doodle).display === 'none'))).toBe(true);
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.space-doodle--podcast,.space-doodle--contact')].every(doodle => getComputedStyle(doodle).display !== 'none'))).toBe(true);
 
         await open(page, 'publications/index.html');
         const category = await page.evaluate(() => {
@@ -478,6 +492,11 @@ test.describe('Interaction details', () => {
             expect(await page.locator(`#${control}`).count()).toBe(1);
         }
 
+        await expect(page.locator('.content-card').first()).toHaveClass(/content-card--lead/);
+        const leadTag = page.locator('.content-card-tag--lead');
+        await expect(leadTag).toHaveCount(1);
+        await expect.poll(() => leadTag.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(244, 112, 53)');
+
         await page.locator('[data-tab="podcasts"]').click();
         await expect(page.locator('[data-tab="podcasts"]')).toHaveAttribute('aria-pressed', 'true');
         await expect(page.locator('[data-tab="conferences"]')).toHaveAttribute('aria-pressed', 'false');
@@ -488,7 +507,8 @@ test.describe('Interaction details', () => {
         await expect(page.locator('[data-tab="publications"]')).toHaveAttribute('aria-pressed', 'true');
 
         await page.fill('#search-input', 'zzzzzz');
-        await expect(page.locator('#content-status')).toHaveText('No items found');
+        await expect(page.locator('#content-status')).toHaveText('0 items shown');
+        await expect(page.locator('.content-card--lead')).toHaveCount(0);
     });
 
     test('focus rings stay visible on tinted surfaces', async ({ page }) => {
@@ -511,6 +531,24 @@ test.describe('Interaction details', () => {
         });
         expect(panel.style).toBe('solid');
         expect(panel.colour).toBe('rgb(20, 20, 20)');
+
+        await open(page, 'hackerone-2026.html');
+        const cta = await page.evaluate(() => {
+            const button = document.querySelector('.ach-cta .ach-btn');
+            button.focus();
+            const style = getComputedStyle(button);
+            return { colour: style.outlineColor, style: style.outlineStyle };
+        });
+        expect(cta.style).toBe('solid');
+        expect(cta.colour).toBe('rgb(20, 20, 20)');
+
+        const figure = await page.evaluate(() => {
+            const link = document.querySelector('.ach-figure a');
+            link.focus();
+            const style = getComputedStyle(link);
+            return { focusVisible: link.matches(':focus-visible'), offset: style.outlineOffset, style: style.outlineStyle, colour: style.outlineColor };
+        });
+        expect(figure).toEqual({ focusVisible: true, offset: '-5px', style: 'solid', colour: 'rgb(20, 20, 20)' });
     });
 });
 
@@ -676,5 +714,16 @@ test.describe('Reduced motion', () => {
         });
         expect(panels.animation).toBe('none');
         expect(panels.transition).toBeLessThanOrEqual(0.002);
+
+        await open(page, 'leaderboards.html');
+        const board = await page.evaluate(() => {
+            const badge = document.querySelector('.lb-rank-badge');
+            return {
+                animation: getComputedStyle(badge).animationName,
+                transform: getComputedStyle(badge).transform
+            };
+        });
+        expect(board.animation).toBe('none');
+        expect(board.transform).not.toBe('none');
     });
 });

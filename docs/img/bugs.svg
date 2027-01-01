@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <!-- Original bug motifs, drawn for the HackerOne achievement page. -->
+    <symbol id="bug-sticker" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="#f6e1c6" stroke="#141414" stroke-width="6"/>
+        <g stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="60" cy="64" rx="24" ry="28" fill="#f68097" stroke-width="5"/>
+            <path d="M60 37v51" fill="none" stroke-width="5"/>
+            <circle cx="60" cy="34" r="9" fill="#141414" stroke-width="5"/>
+            <path d="M56 27l-6-11M64 27l6-11" fill="none" stroke-width="5"/>
+            <path d="M38 45l-13-6M37 59l-15 2M39 73l-13 10M82 45l13-6M83 59l15 2M81 73l13 10" fill="none" stroke-width="5"/>
+            <g fill="#141414" stroke="none">
+                <circle cx="50" cy="58" r="4"/>
+                <circle cx="70" cy="58" r="4"/>
+                <circle cx="48" cy="74" r="4"/>
+                <circle cx="72" cy="74" r="4"/>
+            </g>
+        </g>
+    </symbol>
+
+    <symbol id="bug-line" viewBox="0 0 80 80">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+            <ellipse cx="40" cy="48" rx="13" ry="17"/>
+            <circle cx="40" cy="24" r="7"/>
+            <path d="M40 31v28M40 20l-7-9M40 20l7-9"/>
+            <path d="M28 40l-13-4M27 50l-14 1M29 60l-12 9M52 40l13-4M53 50l14 1M51 60l12 9"/>
+        </g>
+    </symbol>
+</svg>
