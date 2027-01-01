@@ -2460,26 +2460,26 @@ const achievements = [
         id: "hackerone-us-leaderboard-2026",
         title: "HackerOne US BBP Leaderboard 2026 - #1",
         organization: "HackerOne",
-        description: "Ranked #1 on the HackerOne US Country Leaderboard for 2026 (as of October 2026) in Bug Bounty Programs, Individuals category for Web Application assets — up from #3 in July 2026.",
+        description: "Ranked #1 on the HackerOne US Country Leaderboard for 2026 in Bug Bounty Programs, Individuals category for Web Application assets — 14,636 reputation, 6.70 signal, 17.99 impact. Joined the US board in May after moving from Canada; climbed #5 → #4 (June) → #3 (July) → #1 (October). Also #8 Highest Reputation and #25 Highest Critical Reputation across all countries for 2026.",
         icon: "fas fa-trophy",
         year: "2026",
-        date: "2026-10-31",
+        date: "2027-01-01",
         type: "achievement",
         url: "https://hackerone.com/leaderboard/country?year=2026&country=US&assetType=WEB_APP&tab=bbp&userTypeTab=individual",
-        localPath: "achievements/hackerone",
+        localPath: "achievements/hackerone/2026-bbp",
         featured: true
     },
     {
         id: "hackerone-us-vdp-2026",
         title: "HackerOne US VDP Response Leaderboard 2026 - #1",
         organization: "HackerOne",
-        description: "Ranked #1 on the HackerOne US VDP Response Leaderboard for all of 2026, Individuals category.",
+        description: "Reached #1 on the HackerOne US VDP Response Leaderboard in 2026, Individuals category (June–July 2026 captures; #2 at the 1 January 2027 final 2026 capture).",
         icon: "fas fa-crown",
         year: "2026",
         date: "2026-06-30",
         type: "achievement",
         url: "https://hackerone.com/leaderboard/country?year=2026&country=US&tab=vdp&userTypeTab=individual",
-        localPath: "achievements/hackerone",
+        localPath: "achievements/hackerone/2026-vdp",
         featured: true
     }
 ];

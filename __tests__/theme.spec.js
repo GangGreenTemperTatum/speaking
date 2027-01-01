@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const PAGES = [
     { path: 'index.html', name: 'home' },
+    { path: 'hackerone-2026.html', name: 'HackerOne #1' },
     { path: 'cves.html?id=cve-2026-86490', name: 'cve case file' },
     { path: 'content-viewer.html?type=conference&id=blackhat-2026', name: 'conference case file' },
     { path: 'content-viewer.html?type=television&id=bbc-2026', name: 'television case file' },
@@ -529,6 +530,24 @@ test.describe('Interaction details', () => {
         });
         expect(panel.style).toBe('solid');
         expect(panel.colour).toBe('rgb(20, 20, 20)');
+
+        await open(page, 'hackerone-2026.html');
+        const cta = await page.evaluate(() => {
+            const button = document.querySelector('.ach-cta .ach-btn');
+            button.focus();
+            const style = getComputedStyle(button);
+            return { colour: style.outlineColor, style: style.outlineStyle };
+        });
+        expect(cta.style).toBe('solid');
+        expect(cta.colour).toBe('rgb(20, 20, 20)');
+
+        const figure = await page.evaluate(() => {
+            const link = document.querySelector('.ach-figure a');
+            link.focus();
+            const style = getComputedStyle(link);
+            return { focusVisible: link.matches(':focus-visible'), offset: style.outlineOffset, style: style.outlineStyle, colour: style.outlineColor };
+        });
+        expect(figure).toEqual({ focusVisible: true, offset: '-5px', style: 'solid', colour: 'rgb(20, 20, 20)' });
     });
 });
 
