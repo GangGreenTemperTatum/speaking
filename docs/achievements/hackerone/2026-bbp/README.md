@@ -25,8 +25,8 @@
 - `h1-bbp-2026-highest-critical-reputation-no25.png` - Highest Critical Reputation leaderboard row screenshot (#25, all countries, 1 January 2027)
 - `h1-bbp-2026-highest-critical-reputation-no25-card.png` - Cropped #25 row for the feature page
 - `h1-bbp-2026-highest-critical-reputation-no25-page.png` - Highest Critical Reputation leaderboard top capture (1 January 2027)
-- `h1-profile-2026-0xmoose.png` - HackerOne profile screenshot crop (1 January 2027)
-- `h1-profile-2026-0xmoose-page.png` - Full profile page capture with navigation (1 January 2027)
+- `h1-profile-2026-0xmoose.png` - HackerOne profile screenshot crop, Stats set to Past Year (1 January 2027)
+- `h1-profile-2026-0xmoose-page.png` - Full profile page capture, Stats set to Past Year (1 January 2027)
 
 ## Time-archived captures
 
