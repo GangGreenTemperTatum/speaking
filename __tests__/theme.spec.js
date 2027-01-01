@@ -407,6 +407,7 @@ test.describe('Interaction details', () => {
                     width: mooseBox ? Math.round(mooseBox.width) : 0,
                     pointer: moose ? getComputedStyle(moose).pointerEvents : '',
                     hidden: moose?.getAttribute('aria-hidden'),
+                    naturalWidth: moose?.naturalWidth || 0,
                     heading: document.querySelector('h1')?.innerText.trim()
                 },
                 dinos,
@@ -433,6 +434,7 @@ test.describe('Interaction details', () => {
         expect({ mask: home.mask }).toEqual({ mask: true });
         expect({ pointerEvents: home.pointer }).toEqual({ pointerEvents: 'none' });
         expect({ width: home.moose.width >= 100, height: home.moose.height >= 100 }).toEqual({ width: true, height: true });
+        expect({ naturalWidth: home.moose.naturalWidth >= 1024 }).toEqual({ naturalWidth: true });
         expect({ pointer: home.moose.pointer }).toEqual({ pointer: 'none' });
         expect({ hidden: home.moose.hidden }).toEqual({ hidden: 'true' });
         expect({ heading: home.moose.heading }).toEqual({ heading: 'ADS DAWSON @0xmoose' });
