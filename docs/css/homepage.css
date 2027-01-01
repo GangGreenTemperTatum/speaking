@@ -4,6 +4,7 @@
     --max: 1400px;
     background: var(--paper);
     color: var(--ink);
+    font-size: 1.0625rem;
 }
 
 /* ---------- hero ---------- */
@@ -176,7 +177,7 @@
     display: inline-flex;
     flex-wrap: wrap;
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.72rem;
     font-weight: 700;
     gap: 8px 10px;
     letter-spacing: 0.06em;
@@ -1029,6 +1030,101 @@
     font-size: 0.8em;
 }
 
+.story-callout {
+    margin: 0 auto;
+    max-width: calc(var(--max) + 2 * var(--page-gutter));
+    padding: clamp(24px, 3.2vw, 38px) var(--page-gutter) 0;
+}
+
+.story-callout-card {
+    align-items: center;
+    background: var(--pink);
+    border: var(--bw) solid var(--panel-ink);
+    border-radius: var(--radius);
+    box-shadow: 10px 10px 0 var(--panel-ink);
+    color: var(--on-accent);
+    display: grid;
+    gap: clamp(14px, 2vw, 22px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: clamp(16px, 2.2vw, 24px) clamp(18px, 2.6vw, 28px);
+    text-decoration: none;
+    transform: rotate(-0.35deg);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.story-callout-card:hover {
+    box-shadow: 13px 13px 0 var(--panel-ink);
+    transform: translate(-3px, -3px) rotate(-0.35deg);
+}
+
+.story-callout-avatar {
+    background: var(--surface);
+    border: var(--bw) solid var(--panel-ink);
+    border-radius: 50%;
+    display: block;
+    height: clamp(56px, 7vw, 78px);
+    object-fit: cover;
+    width: clamp(56px, 7vw, 78px);
+}
+
+.story-callout-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.story-callout-kicker {
+    color: var(--panel-ink);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+}
+
+.story-callout-title {
+    color: var(--panel-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+}
+
+.story-callout-meta {
+    color: var(--on-accent);
+    font-size: 0.85rem;
+    line-height: 1.35;
+}
+
+.story-callout-cta {
+    align-items: center;
+    background: var(--panel-ink);
+    border: var(--bw-thin) solid var(--panel-ink);
+    border-radius: var(--radius-pill);
+    box-shadow: 3px 3px 0 var(--panel-ink);
+    color: var(--panel-paper);
+    display: inline-flex;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    gap: 0.5em;
+    justify-content: center;
+    letter-spacing: 0.06em;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.55em 1em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.story-callout-card:hover .story-callout-cta {
+    background: var(--yellow);
+    color: var(--on-accent);
+}
+
 .credential-strip {
     border-top: var(--bw-hair) solid var(--rule);
     margin: 0 auto;
@@ -1049,7 +1145,7 @@
     color: var(--ink-2);
     display: flex;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 700;
     gap: 9px;
     letter-spacing: 0.12em;
@@ -1075,12 +1171,12 @@
     color: var(--ink);
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
     justify-content: center;
-    min-height: 72px;
+    min-height: 80px;
     min-width: 0;
     overflow-wrap: anywhere;
-    padding: 10px 12px;
+    padding: 12px 14px;
     text-decoration: none;
     transition: background var(--dur) var(--ease);
 }
@@ -1092,16 +1188,16 @@
 .strip-item span {
     color: var(--ink-2);
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.66rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .strip-item strong {
     font-family: var(--font-body);
-    font-size: 0.84rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
 .focus-band {
@@ -1654,6 +1750,15 @@
 }
 
 @media (max-width: 720px) {
+    .story-callout-card {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .story-callout-cta {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
     .mast-brand {
         order: 1;
     }
@@ -1684,7 +1789,7 @@
     }
 
     .strip-item {
-        min-height: 64px;
+        min-height: 72px;
     }
 
     .contact-inner {

@@ -308,7 +308,9 @@ test.describe('Content Viewer E2E Tests', () => {
             ['podcast', 'critical-thinking-bbp-ep188-2026', 'Critical Thinking'],
             ['television', 'bbc-2026', 'BBC World Service'],
             ['publication', 'meta-fbdl-goes-agentic-2026', 'FBDL Goes Agentic'],
-            ['volunteering', 'hackerone-us-south-ambassador', 'Brand Ambassador']
+            ['volunteering', 'hackerone-us-south-ambassador', 'Brand Ambassador'],
+            ['achievement', 'hackerone-us-leaderboard-2026', 'HackerOne US BBP'],
+            ['achievement', 'hackerone-us-vdp-2026', 'HackerOne US VDP']
         ];
 
         for (const [type, id, title] of records) {

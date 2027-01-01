@@ -5,6 +5,7 @@ const DOCS = path.join(__dirname, '..', 'docs');
 
 const SITE_PAGES = [
     'index.html',
+    'hackerone-2026.html',
     'cves.html',
     'content-viewer.html',
     '404.html',
@@ -14,7 +15,7 @@ const SITE_PAGES = [
     'volunteering/index.html'
 ];
 
-const LIVE_CSS = ['theme.css', 'style.css', 'homepage.css', 'cves.css', 'content-viewer.css'];
+const LIVE_CSS = ['theme.css', 'style.css', 'homepage.css', 'cves.css', 'content-viewer.css', 'achievement.css'];
 
 const LEGACY_FONT_PATTERNS = [
     /Bangers/i,
@@ -90,7 +91,7 @@ describe('Theme integrity', () => {
             expect(themeIndex).toBeGreaterThanOrEqual(0);
             expect(hrefs.filter(href => /(^|\/)theme\.css$/.test(href))).toHaveLength(1);
 
-            const pageSheets = hrefs.filter(href => /(^|\/)(style|homepage|cves|content-viewer)\.css$/.test(href));
+            const pageSheets = hrefs.filter(href => /(^|\/)(style|homepage|cves|content-viewer|achievement)\.css$/.test(href));
             expect(pageSheets.length).toBeGreaterThan(0);
             for (const sheet of pageSheets) {
                 expect(hrefs.indexOf(sheet)).toBeGreaterThan(themeIndex);
@@ -127,35 +128,50 @@ describe('Theme integrity', () => {
     test('skeleton motifs are local, resolvable and decorative', () => {
         const sprite = read('img/skeletons.svg');
         const pattern = read('img/skeleton-pattern.svg');
-        expect(sprite).not.toMatch(/<script|(?:href|src)=["']https?:|url\(["']?https?:/i);
-        expect(pattern).not.toMatch(/<script|(?:href|src)=["']https?:|url\(["']?https?:/i);
+        const bugSprite = read('img/bugs.svg');
+        const bugPattern = read('img/bug-pattern.svg');
+        for (const [name, source] of [['skeletons.svg', sprite], ['skeleton-pattern.svg', pattern], ['bugs.svg', bugSprite], ['bug-pattern.svg', bugPattern]]) {
+            expect({ name, inline: /<script|(?:href|src)=["']https?:|url\(["']?https?:/i.test(source) }).toEqual({ name, inline: false });
+        }
 
         const symbolIds = new Set([...sprite.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map(match => match[1]));
         expect(symbolIds.size).toBeGreaterThan(0);
         for (const id of ['dino-rex-line', 'dino-longneck-line', 'space-robot-planet', 'space-robot-orbit']) {
             expect({ id, present: symbolIds.has(id) }).toEqual({ id, present: true });
         }
+        const bugSymbolIds = new Set([...bugSprite.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map(match => match[1]));
+        for (const id of ['bug-sticker', 'bug-line']) {
+            expect({ id, present: bugSymbolIds.has(id) }).toEqual({ id, present: true });
+        }
         expect({ rex: /data-motif="dino-rex"/.test(pattern) }).toEqual({ rex: true });
         expect({ longneck: /data-motif="dino-longneck"/.test(pattern) }).toEqual({ longneck: true });
         expect(cssSource('theme.css')).toMatch(/skeleton-pattern\.svg/);
+        expect(cssSource('achievement.css')).toMatch(/bug-pattern\.svg/);
 
+        const symbolSets = new Map();
         for (const page of SITE_PAGES) {
             const html = read(page);
             const base = path.dirname(path.join(DOCS, page));
             for (const match of html.matchAll(/<use\s+href="([^"]+)"/g)) {
                 const [asset, fragment] = match[1].split('#');
-                expect({ page, asset, exists: fs.existsSync(path.resolve(base, asset)) }).toEqual({
+                const resolved = path.resolve(base, asset);
+                expect({ page, asset, exists: fs.existsSync(resolved) }).toEqual({
                     page,
                     asset,
                     exists: true
                 });
-                expect({ page, fragment, symbol: symbolIds.has(fragment) }).toEqual({
+                const assetKey = path.relative(DOCS, resolved);
+                if (!symbolSets.has(assetKey)) {
+                    const source = read(assetKey);
+                    symbolSets.set(assetKey, new Set([...source.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map(m => m[1])));
+                }
+                expect({ page, fragment, symbol: symbolSets.get(assetKey).has(fragment) }).toEqual({
                     page,
                     fragment,
                     symbol: true
                 });
             }
-            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom|dino|moose|space-doodle)[^"]*"[^>]*>/g)) {
+            for (const match of html.matchAll(/<svg[^>]*class="[^"]*(?:skull|skeleton|doom|dino|moose|space-doodle|bug)[^"]*"[^>]*>/g)) {
                 expect({ page, svg: match[0], decorative: /aria-hidden="true"/.test(match[0]) }).toEqual({
                     page,
                     svg: match[0],
@@ -297,7 +313,7 @@ describe('Theme integrity', () => {
     });
 
     test('page stylesheets do not hardcode colours', () => {
-        for (const sheet of ['style.css', 'homepage.css', 'cves.css', 'content-viewer.css']) {
+        for (const sheet of ['style.css', 'homepage.css', 'cves.css', 'content-viewer.css', 'achievement.css']) {
             const source = cssSource(sheet).replace(/\/\*[\s\S]*?\*\//g, '');
             const hardcoded = source.match(/#[0-9a-f]{3,8}\b|rgba?\(/i);
             expect({ sheet, hardcoded: hardcoded ? hardcoded[0] : null }).toEqual({ sheet, hardcoded: null });
