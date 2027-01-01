@@ -2,523 +2,93 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ads Dawson | Publications</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ads Dawson's papers, blogs, reports and research writing.">
+    <title>Publications | Ads Dawson</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
     <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/theme.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/collections.css">
 </head>
-<body>
-    <a class="skip-link" href="#main">Skip to the list</a>
-    <div class="comic-container">
-        <!-- Header Panel -->
-        <header class="comic-panel intro-panel skeleton-patterned">
-            <svg class="skull-sticker" viewBox="0 0 120 120" aria-hidden="true"><use href="../img/skeletons.svg#skull-sticker"/></svg>
-            <div class="panel-content">
-                <h1 class="glitch-text">Publications</h1>
-                <div class="subtitle">AI/ML Security Research & Writing</div>
-                <div class="portfolio-link">
-                    <a href="https://ganggreentempertatum.github.io/" target="_blank" rel="noopener noreferrer" class="btn-portfolio">
-                        <i class="fas fa-laptop-code"></i> View Tech Portfolio
-                    </a>
-                </div>
-                <div class="button-group" style="margin-top: 1rem; gap: 1rem;">
-                    <a href="../" class="btn-back">
-                        <i class="fas fa-arrow-left"></i> Back to Home
-                    </a>
-                    <a href="https://www.linkedin.com/in/adamdawson0/details/publications/" target="_blank" rel="noopener noreferrer" class="btn-linkedin">
-                        <i class="fab fa-linkedin"></i> LinkedIn Publications
-                    </a>
-                    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Theme">
-                        <i class="fas fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Theme</span>
-                    </button>
+<body class="collection-page" data-collection="publications" data-accent="blue" data-root="../">
+    <a class="skip-link" href="#main">Skip to the publications</a>
+    <header class="col-hero skeleton-band">
+        <nav class="col-nav" aria-label="Primary">
+            <a class="col-back" href="../index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Theme">
+                <i class="fas fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Theme</span>
+            </button>
+            <span class="col-brand">ADS DAWSON <span>/</span> PUBLICATIONS</span>
+        </nav>
+        <nav class="site-subnav" aria-label="Site">
+            <a href="../index.html#archive">Work</a>
+            <a href="../cves.html">CVEs</a>
+            <a href="../publications/index.html" aria-current="page">Writing</a>
+            <a href="https://www.criticalthinkingpodcast.io/" target="_blank" rel="noopener noreferrer">Podcast</a>
+            <a href="../index.html#contact">Connect</a>
+        </nav>
+        <div class="col-hero-inner">
+            <div class="col-hero-copy">
+                <p class="eyebrow col-eyebrow">Research / writing</p>
+                <h1>Written down.</h1>
+                <p class="col-dek">Papers, blogs, reports and research write-ups — external links and archived notes kept together.</p>
+                <div class="col-actions">
+                    <a class="col-btn col-btn--primary" href="#collection-title">Browse publications <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a class="col-btn" href="../index.html#archive">Full archive <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
-        </header>
-
-        <!-- Main Content -->
-        <main class="comic-grid" id="main" tabindex="-1">
-            <section class="content-section active">
-                <!-- arXiv Publications -->
-                <h2 class="section-title"><span class="highlight">Academic Papers</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-file-alt"></i> arXiv</div>
-                        <h3>arXiv:2607.26314 - StealthBench: Measuring Operational Stealth in Autonomous Offensive-Security Agents</h3>
-                        <p>Benchmark measuring whether autonomous agents can operate with operational stealth. 8 models, 14 tasks, 771 trajectories. No model exceeds 54% safe success rate. Co-authored with Adrian Wood.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="https://arxiv.org/abs/2607.26314" class="btn-read" target="_blank" rel="noopener noreferrer">View Paper</a>
-                            <a href="https://stealthbench.com" class="btn-read" target="_blank" rel="noopener noreferrer">Website</a>
-                            <a href="https://huggingface.co/datasets/0xmoose/stealthbench" class="btn-read" target="_blank" rel="noopener noreferrer">Dataset</a>
-                        </div>
-                    </div>
+            <div class="col-emblem" aria-hidden="true">
+                <i class="fas fa-book"></i>
+                <span class="col-emblem-count"><span id="collection-total">—</span> publications</span>
+            </div>
+        </div>
+    </header>
+    <main class="col-main" id="main" tabindex="-1">
+        <div class="col-main-inner">
+            <section class="col-section" aria-labelledby="collection-title">
+                <div class="col-section-head">
+                    <p class="eyebrow">01 / Writing archive</p>
+                    <h2 id="collection-title">Every publication.</h2>
+                    <p id="collection-status" class="col-status" role="status" aria-live="polite"></p>
                 </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-file-alt"></i> arXiv</div>
-                        <h3>arXiv:2607.07774 - ScopeJudge: Cost-Aware Pre-Execution Gating for Offensive-Security Agents</h3>
-                        <p>Cost-aware pre-execution gating system for offensive security agents.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="https://arxiv.org/abs/2607.07774" class="btn-read" target="_blank" rel="noopener noreferrer">View Paper</a>
-                        </div>
-                    </div>
+                <div class="col-toolbar">
+                    <input type="search" id="collection-search" placeholder="Search publications or topics…" aria-label="Search publications">
+                    <select id="collection-year" aria-label="Filter publications by year">
+                        <option value="all">All years</option>
+                    </select>
                 </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-file-alt"></i> arXiv</div>
-                        <h3>arXiv:2511.15097 - MAIF: Enforcing AI Trust and Provenance with an Artifact-Centric Agentic Paradigm</h3>
-                        <p>Academic paper on enforcing AI trust and provenance through an artifact-centric agentic paradigm for robust AI system accountability.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2025</span>
-                            <a href="https://arxiv.org/abs/2511.15097" class="btn-read" target="_blank" rel="noopener noreferrer">View Paper</a>
-                        </div>
+                <div id="collection-grid" class="collection-grid" aria-busy="true"></div>
+                <noscript><p class="collection-empty">JavaScript is required to render the publication archive. Return to the <a href="../index.html">main portfolio</a>.</p></noscript>
+            </section>
+            <section class="col-cta" aria-labelledby="col-cta-title">
+                <div class="col-cta-inner">
+                    <div>
+                        <p class="eyebrow">Keep exploring</p>
+                        <h2 id="col-cta-title">More of the work.</h2>
+                        <p>Jump back to the portfolio archive for filtering across every content type.</p>
                     </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-file-alt"></i> arXiv</div>
-                        <h3>arXiv:2506.14682 - AIRTBench: Measuring Autonomous AI Red Teaming Capabilities in Language Models</h3>
-                        <p>Academic paper - An AI red teaming benchmark for evaluating language models' ability to autonomously discover and exploit Artificial Intelligence and Machine Learning (AI/ML) security vulnerabilities.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2025</span>
-                            <a href="https://arxiv.org/abs/2506.14682" class="btn-read" target="_blank" rel="noopener noreferrer">View Paper</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-file-alt"></i> arXiv</div>
-                        <h3>arXiv:2504.19855 - The Automation Advantage in AI Red Teaming</h3>
-                        <p>Academic paper on automated approaches to AI security testing</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2024</span>
-                            <a href="https://arxiv.org/abs/2504.19855" class="btn-read" target="_blank" rel="noopener noreferrer">View Paper</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Substack Publications -->
-                <h2 class="section-title"><span class="highlight">Substack Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-user-secret"></i> Substack</div>
-                        <h3>Your Agent Found the Bug. Then It Burned the Engagement.</h3>
-                        <p>Companion blog for StealthBench. We built a benchmark to measure what nobody else is measuring: whether AI agents can hack without getting caught.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="https://0xmoose.substack.com/p/your-agent-found-the-bug-then-it" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-phone-volume"></i> Substack</div>
-                        <h3>Likely Spam: Voice Phishing With an AI Red Team Harness</h3>
-                        <p>A noob's guide from zero to legitimate scammer with a few free accounts, a cloned voice, and ten bucks worth of Twilio call credits.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="https://0xmoose.substack.com/p/likely-spam-voice-phishing-with-an" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-terminal"></i> Substack</div>
-                        <h3>C4: Command & Control over Claude Code via Natural Language</h3>
-                        <p>Co-authored with Michael Kouremetis. Living Off the AI: A C2 Protocol for Agentic Tools. Explores command and control techniques over Claude Code using natural language, demonstrating how agentic AI tools can be leveraged as C2 channels.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="https://open.substack.com/pub/0xmoose/p/c4-command-and-control-over-claude" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- WSJ Publications -->
-                <h2 class="section-title"><span class="highlight">Meta Bug Bounty Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fab fa-meta"></i> Meta Bug Bounty</div>
-                        <h3>FBDL Goes Agentic: AI Agents Build Your Test Environments</h3>
-                        <p>Meta announced an open-source MCP server and API endpoints for FBDL, based on community tooling started during MBBRC 2026 and extended by Meta so researchers can manage test-environment runs from their own AI-agent workflows.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="./meta/2026/july/fbdl-goes-agentic-meta-bug-bounty.html" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                            <a href="./meta/2026/july/fbdl-goes-agentic-meta-bug-bounty.pdf" class="btn-read" target="_blank" rel="noopener noreferrer">PDF Archive</a>
-                            <a href="https://www.linkedin.com/posts/samuel-cohen-817896198_bugbounty-securityresearch-ai-share-7482445371919736832-IKeW/" class="btn-read" target="_blank" rel="noopener noreferrer">Meta Social Post</a>
-                            <a href="https://www.linkedin.com/posts/adamdawson0_this-is-so-dope-i-had-the-incredible-opportunity-share-7482454598335541249-CRAK/" class="btn-read" target="_blank" rel="noopener noreferrer">Ads Repost</a>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title"><span class="highlight">WSJ Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-newspaper"></i> The Wall Street Journal</div>
-                        <h3>Mythos Rewires the Bug-Bounty Industry</h3>
-                        <p>Feature by Angus Loten on how "frontier" AI tools are reshaping bug bounty workflows, with human hunters using AI to surface higher-value security flaws. Archived locally because the live article is paywalled.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="./wsj/2026/may/mythos-rewires-the-bug-bounty-industry-wsj.html" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Books -->
-                <h2 class="section-title"><span class="highlight">Books</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-book"></i> Packt Publishing</div>
-                        <h3>AI Native LLM Security: A comprehensive guide to leveraging OWASP Top 10 for LLM applications and beyond</h3>
-                        <p>A comprehensive guide exploring adversarial AI attacks and security challenges. Built on the expertise of co-authors who are pioneers in the OWASP Top 10 for LLM applications, this guide provides practical strategies, industry standards, and MLSecOps practices for robust AI system protection.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2025</span>
-                            <a href="https://www.packtpub.com/en-ca/product/ai-native-llm-security-9781836203742" class="btn-read" target="_blank" rel="noopener noreferrer">View Book</a>
-                        </div>
-                        <div class="book-details">
-                            <h4>Key Benefits:</h4>
-                            <ul>
-                                <li>Understand adversarial AI attacks to strengthen your AI security posture effectively</li>
-                                <li>Leverage insights from LLM security experts to navigate emerging threats and challenges</li>
-                                <li>Implement secure-by-design strategies and MLSecOps practices for robust AI system protection</li>
-                                <li>Purchase includes a free PDF eBook</li>
-                            </ul>
-                            <h4>What You'll Learn:</h4>
-                            <ul>
-                                <li>Understand unique security risks posed by large language models</li>
-                                <li>Identify vulnerabilities and attack vectors using threat modeling</li>
-                                <li>Detect and respond to security incidents in operational LLM deployments</li>
-                                <li>Navigate the complex legal and ethical landscape of LLM security</li>
-                                <li>Develop strategies for ongoing governance and continuous improvement</li>
-                                <li>Mitigate risks across the LLM life cycle, from data curation to operations</li>
-                                <li>Design secure LLM architectures with isolation and access controls</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cohere Publications -->
-                <h2 class="section-title"><span class="highlight">Cohere Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-brain"></i> Cohere</div>
-                        <h3>The State of AI Security</h3>
-                        <p>An in-depth look at current AI security challenges</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://cohere.com/blog/the-state-of-ai-security" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-brain"></i> Cohere</div>
-                        <h3>Straight talk on AI security with Exabeam's Steve Wilson</h3>
-                        <p>Interview discussing AI security challenges and solutions</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://cohere.com/blog/straight-talk-on-ai-security-with-exabeams-steve-wilson" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-brain"></i> Cohere</div>
-                        <h3>How generative AI has changed security</h3>
-                        <p>Analysis of the security landscape in the era of generative AI</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://cohere.com/blog/how-generative-ai-has-changed-security-2" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-brain"></i> Cohere</div>
-                        <h3>Enterprise AI security: Deploying LLM applications safely</h3>
-                        <p>Guidelines for secure enterprise LLM deployment</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://cohere.com/blog/enterprise-ai-security-deploying-llm-applications-safely" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BugCrowd Publications -->
-
-                <h2 class="section-title"><span class="highlight">BugCrowd Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>The Hacker Culture Manual</h3>
-                        <p>Bugcrowd's Hacker Culture Manual celebrates hacker culture and includes Ads Dawson among the contributing hackers featured in the manual.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="https://www.bugcrowd.com/blog/the-hacker-culture-manual/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                            <a href="./bugcrowd/The Hacker Culture Manual ｜ @Bugcrowd (8_15_2026 7：25：10 PM).html" class="btn-read" target="_blank" rel="noopener noreferrer">Local Archive</a>
-                            <a href="./bugcrowd/Bugcrowds-Hacker-Culture-Manual_2026Digital-Spreads.pdf" class="btn-read" target="_blank" rel="noopener noreferrer">PDF Archive</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>From Jeopardy! to The Terminator: AI vs. AGI vs. ASI</h3>
-                        <p>I’ll be back (but first, let’s win Jeopardy!)</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/from-jeopardy-to-the-terminator-ai-vs-agi-vs-asi/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title"><span class="highlight">BugCrowd Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>What Mission Impossible taught us about AI: The hacker roots of a face swap</h3>
-                        <p>Is Tom Cruise the original deep fake hacker?</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/what-mission-impossible-taught-us-about-ai-the-hacker-roots-of-a-face-swap/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title"><span class="highlight">BugCrowd Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>How I hacked my way to the big leagues: Fat bounties, interviews on NASDAQ, and advisory boards</h3>
-                        <p>Breaking things for fun and profit - Though Leadership</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/how-i-hacked-my-way-to-the-big-leagues-fat-bounties-interviews-on-nasdaq-and-advisory-boards/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title"><span class="highlight">BugCrowd Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>Rigging the system: The art of AI exploits</h3>
-                        <p>Leveraging agents, crafting exploits, and mining the hidden gems of AI security</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/rigging-the-system-the-art-of-ai-exploits/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title"><span class="highlight">BugCrowd Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>Hacking AI applications: In the trenches with DSPy</h3>
-                        <p>An in-depth exploration of automated AI red teaming using DSPy</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/hacking-llm-applications-in-the-trenches-with-dspy/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>Hacking LLM applications: A meticulous hacker's two cents</h3>
-                        <p>Insights into vulnerabilities specific to LLM applications</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/hacking-llm-applications-a-meticulous-hackers-two-cents/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>A low-cost hacking sidekick: Baby steps to using offensive AI agents</h3>
-                        <p>Guide to leveraging AI for ethical hacking</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/a-low-cost-hacking-sidekick-baby-steps-to-using-offensive-ai-agents/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>Defining and Prioritizing AI Vulnerabilities for Security Testing</h3>
-                        <p>VRT version 1.12</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="https://www.bugcrowd.com/blog/defining-and-prioritizing-ai-vulnerabilities-for-security-testing/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-bug"></i> BugCrowd</div>
-                        <h3>The 12 Hacker “Battlestations” of the Holidays</h3>
-                        <p>Onnnnnn the 12th day of Christmas, a hacker gave to me…</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2024</span>
-                            <a href="https://www.bugcrowd.com/blog/the-12-hacker-battlestations-of-the-holidays/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dreadnode Publications -->
-                <h2 class="section-title"><span class="highlight">Dreadnode Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-skull"></i> Dreadnode</div>
-                        <h3>From Compute to Congress: March Was All About Agents. And So Are We.</h3>
-                        <p>Co-authored with Daria Bahrami, Raja Sekhar Rao Dheekonda, and Kate Dunn. Research on why evaluating non-deterministic agentic systems requires a fundamentally different approach to security, governance, and policy.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2026</span>
-                            <a href="https://dreadnode.io/research/from-compute-to-congress-march-was-all-about-agents/" class="btn-read" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-skull"></i> Dreadnode</div>
-                        <h3>AI Red Teaming Case Study: Claude 3.7 Sonnet Solves the Turtle Challenge</h3>
-                        <p>Ads reveals groundbreaking research where AI models crushed a cybersecurity challenge so brutal that 94% of human hackers fail—yet three frontier AIs (Claude, Gemini, and Llama) each cracked it using wildly different strategies, from Claude's methodical 9-minute persistence to Llama's lightning-fast 1-minute creative deception. Using their AIRTBench benchmark of 70 AI/ML security challenges and their Strikes evaluation platform, Ads demonstrates that these aren't just pattern-matching machines but genuine problem-solvers adapting under pressure, marking a pivotal moment where AI offensive capabilities have officially surpassed most human experts—and they're sharing the complete dataset so the security community can prepare for what's coming next.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="./dreadnode/AI Red Teaming Case Study： Claude 3.7 Sonnet Solves the Turtle Challenge ｜ Dreadnode (6_23_2026 2：35：49 PM).html" class="btn-read">View Details</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-skull"></i> Dreadnode</div>
-                        <h3>Do LLM Agents Have AI Red Team Capabilities? We Built a Benchmark to Find Out</h3>
-                        <p>We're excited to introduce AIRTBench, an AI red teaming framework that tests LLMs against AI/ML black-box capture-the-flag (CTF) challenges to see how they perform when attacking other AI systems. Think of it as a proving ground where models face the kind of adversarial scenarios they'd encounter in the wild, not just in carefully curated test suites.</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="./dreadnode/Do LLM Agents Have AI Red Team Capabilities？ We Built a Benchmark to Find Out ｜ Dreadnode (6_23_2026 2：34：50 PM).html" class="btn-read">View Details</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- OWASP and Other Publications -->
-                <h2 class="section-title"><span class="highlight">OWASP & Other Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-shield-virus"></i> OWASP</div>
-                        <h3>OWASP Top 10 for LLM Applications</h3>
-                        <p>Contributing author to the OWASP Top 10 for LLM Applications guide</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2023</span>
-                            <a href="../conferences/owasp/owasp-llm-apps/README.md" class="btn-read">View Details</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lakera Publications -->
-                <h2 class="section-title"><span class="highlight">Lakera Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-shield-virus"></i>Lakera</div>
-                        <h3>Lakera 2025 GenAI Security Readiness Report</h3>
-                        <p>Contributing advisor to the Lakera 2025 GenAI Security Readiness Report <a href="https://www.lakera.ai/genai-security-report-2025" target="_blank" rel="noopener noreferrer">View Details</a></p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2025</span>
-                            <a href="./Lakera’s 2025 GenAI Security Readiness Report (10_22_2025 8：09：13 AM).html" class="btn-read">View Details</a>
-                        </div>
-                    </div>
-                </div>
-
-                <h2 class="section-title"><span class="highlight">Lakera Publications</span></h2>
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-shield-virus"></i>Lakera</div>
-                        <h3>Lakera 2024 GenAI Security Readiness Report</h3>
-                        <p>Contributing advisor to the Lakera 2024 GenAI Security Readiness Report <a href="https://lakera-marketing-public.s3.eu-west-1.amazonaws.com/Lakera_AI_Global_GenAI_Security_Readiness_Report.pdf" target="_blank" rel="noopener noreferrer">View Details</a></p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2024</span>
-                            <a href="./Lakera_AI_Global_GenAI_Security_Readiness_Report.pdf" class="btn-read">View Details</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="comic-panel publication-item">
-                    <div class="panel-content">
-                        <div class="pub-logo"><i class="fas fa-book"></i> Packt</div>
-                        <h3>LLM Security Handbook - Chapter 8: Mitigating LLM Risks</h3>
-                        <p>Strategies and techniques for mitigating risks in LLM applications</p>
-                        <div class="pub-meta">
-                            <span class="pub-date">2024</span>
-                            <a href="https://www.packtpub.com/en-ca/product/ai-native-llm-security-9781836203742" class="btn-read" target="_blank" rel="noopener noreferrer">View Details</a>
-                        </div>
+                    <div class="col-cta-actions">
+                        <a class="col-btn col-btn--primary" href="../index.html#archive">Browse full archive <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="col-btn" href="../index.html">Back to portfolio</a>
                     </div>
                 </div>
             </section>
-        </main>
-
-        <!-- Footer -->
-        <footer class="comic-panel footer-panel skeleton-band skeleton-band--top">
-            <div class="panel-content">
-                <div class="social-links">
-                    <a href="https://github.com/GangGreenTemperTatum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
-                    <a href="https://linkedin.com/in/adamdawson0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                    <a href="https://bugcrowd.com/h/0xmoose" target="_blank" rel="noopener noreferrer" title="Bugcrowd Profile" aria-label="Bugcrowd profile"><i class="fas fa-bug" aria-hidden="true"></i></a>
-                    <a href="https://hackerone.com/0xmoose" target="_blank" rel="noopener noreferrer" title="HackerOne Profile" aria-label="HackerOne profile"><i class="fas fa-user-secret" aria-hidden="true"></i></a>
-                    <a href="https://arxiv.org/a/dawson_a_1.html" target="_blank" rel="noopener noreferrer" title="arXiv Author Profile" aria-label="arXiv author profile"><i class="fas fa-file-alt" aria-hidden="true"></i></a>
-                    <a href="https://huggingface.co/0xmoose" target="_blank" rel="noopener noreferrer" title="Hugging Face Profile" aria-label="Hugging Face profile"><span aria-hidden="true">🤗</span></a>
-                    <a href="https://scholar.google.com/citations?hl=en&view_op=list_works&authuser=1&gmla=AEk_c1uE4w0qL7MdjrA-0HX3DftQfBN3v04ze2OG5VaZlLfEuPc66atm1GXVmC8_x1MNpQuZ_ycUxHyYGwYfEQ&user=pY1bjzIAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar profile"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
-                    <a href="https://0xmoose.substack.com/" target="_blank" rel="noopener noreferrer" title="Substack Blog" aria-label="Substack blog"><i class="fas fa-pen-nib" aria-hidden="true"></i></a>
-                </div>
-                <p>&copy; <span id="year"></span> Ads Dawson. All rights reserved.</p>
-            </div>
-        </footer>
-    </div>
-
-    <script>
-        // Set copyright year
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Add comic book entrance animation
-        const panels = document.querySelectorAll('.comic-panel');
-
-        function animatePanelsOnScroll() {
-            panels.forEach(panel => {
-                const panelTop = panel.getBoundingClientRect().top;
-                const panelBottom = panel.getBoundingClientRect().bottom;
-                const windowHeight = window.innerHeight;
-
-                if (panelTop < windowHeight && panelBottom > 0) {
-                    panel.classList.add('animate');
-                }
-            });
-        }
-
-        // Initial check on load
-        document.addEventListener('DOMContentLoaded', animatePanelsOnScroll);
-
-        // Check on scroll
-        window.addEventListener('scroll', animatePanelsOnScroll);
-    </script>
+        </div>
+    </main>
+    <footer class="col-footer">
+        <div class="col-footer-inner">
+            <div><strong>ADS DAWSON</strong><span>Security research · @0xmoose</span></div>
+            <nav class="col-footer-nav" aria-label="Footer">
+                <a href="../index.html">Work</a>
+                <a href="../publications/">Writing</a>
+                <a href="../cves.html">CVEs</a>
+                <a href="../leaderboards.html">Event boards</a>
+                <a href="https://github.com/GangGreenTemperTatum/speaking" target="_blank" rel="noopener noreferrer">Source</a>
+            </nav>
+            <p>© <span id="footer-year">2026</span> Ads Dawson · Publications</p>
+        </div>
+    </footer>
+    <script src="../js/content-data.js"></script>
+    <script src="../js/collections.js"></script>
 </body>
 </html>

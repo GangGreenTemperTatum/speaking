@@ -19,11 +19,13 @@ Visit the [GitHub Pages site](https://ganggreentempertatum.github.io/speaking/) 
 
 ## Contents
 
-- **Conference Talks**: Presentations, slides, and materials from conference appearances
-- **Podcasts**: Co-host role on the [Critical Thinking - Bug Bounty Podcast](https://www.criticalthinkingpodcast.io/) (Oct 2026–Present), plus guest podcast appearances with links to episodes
-- **Publications**: Links to articles, papers, and other publications
-- **Television**: TV and video appearances related to AI/ML security
-- **CVEs**: Published CVE records from coordinated vulnerability disclosures — browse at [cves.html](https://ganggreentempertatum.github.io/speaking/cves.html)
+- **Conference Talks**: Presentations, slides, and materials from conference appearances — section hub at [conferences/index.html](https://ganggreentempertatum.github.io/speaking/conferences/index.html)
+- **Podcasts**: Co-host role on the [Critical Thinking - Bug Bounty Podcast](https://www.criticalthinkingpodcast.io/) (Oct 2026–Present), plus guest podcast appearances with links to episodes — hub at [podcasts/index.html](https://ganggreentempertatum.github.io/speaking/podcasts/index.html)
+- **Publications**: Links to articles, papers, and other publications — hub at [publications/index.html](https://ganggreentempertatum.github.io/speaking/publications/index.html)
+- **Television**: TV and video appearances related to AI/ML security — hub at [television/index.html](https://ganggreentempertatum.github.io/speaking/television/index.html)
+- **Volunteering & Accolades**: Community work, recognition and boards — hubs at [volunteering/index.html](https://ganggreentempertatum.github.io/speaking/volunteering/index.html) and [accolades/index.html](https://ganggreentempertatum.github.io/speaking/accolades/index.html)
+- **CVEs**: Published CVE records from coordinated vulnerability disclosures — browse the hub at [cves.html](https://ganggreentempertatum.github.io/speaking/cves.html) and open individual case files at `cves.html?id=<id>`
+- **Section pages**: All non-CVE collections are data-driven hubs rendered by `js/collections.js` from `js/content-data.js`, with search/year filtering and links to the unified individual viewer (`content-viewer.html?type=…&id=…`). The homepage archive remains the cross-section search utility and links to each hub.
 - **HackerOne #1**: 2026 year-end US Country Leaderboard capture and evidence at [hackerone-2026.html](https://ganggreentempertatum.github.io/speaking/hackerone-2026.html)
 - **Event leaderboards**: HackerOne Live Hacking Events and Meta bug bounty boards at [leaderboards.html](https://ganggreentempertatum.github.io/speaking/leaderboards.html)
 - **Arcade break**: a playable Doom shareware episode embedded in the homepage — opt-in, nothing downloads until you press Play
@@ -61,7 +63,7 @@ Visit the [GitHub Pages site](https://ganggreentempertatum.github.io/speaking/) 
    - [Conference Website]({url})
    - [Recording (if available)]({url})
    ```
-4. Update the `docs/data/content.json` file to include your new talk in the `conferences` array:
+4. Update the `docs/js/content-data.js` file to include your new talk in the `conferences` array:
    ```json
    {
      "id": "org-name-year",
@@ -99,11 +101,11 @@ Visit the [GitHub Pages site](https://ganggreentempertatum.github.io/speaking/) 
 
    Include any relevant show notes or timestamps here.
    ```
-3. Update the `docs/data/content.json` file to include your new podcast in the `podcasts` array
+3. Update the `docs/js/content-data.js` file to include your new podcast in the `podcasts` array
 
 ### Adding a Publication
 
-1. For external publications, simply update the `docs/data/content.json` file to include the new publication in the `publications` array
+1. For external publications, simply update the `docs/js/content-data.js` file to include the new publication in the `publications` array
 2. For published books or book chapters, create a directory under `/docs/books/{publisher}/{book-name}/` and include relevant materials
 
 ### Adding a Television Appearance
@@ -111,7 +113,7 @@ Visit the [GitHub Pages site](https://ganggreentempertatum.github.io/speaking/) 
 1. Create a new directory under `/docs/television/{show-name}/`
 2. Create a README.md file with details about the appearance
 3. Add any screenshots, promotional materials, or links to the recording
-4. Update the `docs/data/content.json` file to include your new TV appearance
+4. Update the `docs/js/content-data.js` file to include your new TV appearance
 
 ### Adding a CVE
 

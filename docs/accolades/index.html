@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ads Dawson's accolades, leaderboard placements and recognition.">
+    <title>Accolades | Ads Dawson</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/collections.css">
+</head>
+<body class="collection-page" data-collection="achievements" data-accent="yellow" data-root="../">
+    <a class="skip-link" href="#main">Skip to the accolades</a>
+    <header class="col-hero skeleton-band">
+        <nav class="col-nav" aria-label="Primary">
+            <a class="col-back" href="../index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Theme">
+                <i class="fas fa-moon" aria-hidden="true"></i><span class="theme-toggle-label">Theme</span>
+            </button>
+            <span class="col-brand">ADS DAWSON <span>/</span> ACCOLADES</span>
+        </nav>
+        <nav class="site-subnav" aria-label="Site">
+            <a href="../index.html#archive">Work</a>
+            <a href="../cves.html">CVEs</a>
+            <a href="../publications/index.html">Writing</a>
+            <a href="https://www.criticalthinkingpodcast.io/" target="_blank" rel="noopener noreferrer">Podcast</a>
+            <a href="../index.html#contact">Connect</a>
+        </nav>
+        <div class="col-hero-inner">
+            <div class="col-hero-copy">
+                <p class="eyebrow col-eyebrow">Recognition / accolades</p>
+                <h1>Honors.</h1>
+                <p class="col-dek">Leaderboards, awards and recognition — with links to the evidence and write-ups.</p>
+                <div class="col-actions">
+                    <a class="col-btn col-btn--primary" href="#collection-title">Browse accolades <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a class="col-btn" href="../leaderboards.html">Event leaderboards <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="col-emblem" aria-hidden="true">
+                <i class="fas fa-trophy"></i>
+                <span class="col-emblem-count"><span id="collection-total">—</span> accolades</span>
+            </div>
+        </div>
+    </header>
+    <main class="col-main" id="main" tabindex="-1">
+        <div class="col-main-inner">
+            <section class="col-section" aria-labelledby="collection-title">
+                <div class="col-section-head">
+                    <p class="eyebrow">01 / Recognition archive</p>
+                    <h2 id="collection-title">The highlights.</h2>
+                    <p id="collection-status" class="col-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="col-toolbar">
+                    <input type="search" id="collection-search" placeholder="Search accolades or organisations…" aria-label="Search accolades">
+                    <select id="collection-year" aria-label="Filter accolades by year">
+                        <option value="all">All years</option>
+                    </select>
+                </div>
+                <div id="collection-grid" class="collection-grid" aria-busy="true"></div>
+                <noscript><p class="collection-empty">JavaScript is required to render the accolades archive. Return to the <a href="../index.html">main portfolio</a>.</p></noscript>
+                <aside class="col-callout" aria-labelledby="boards-callout-title">
+                    <div>
+                        <h2 id="boards-callout-title">Event leaderboards.</h2>
+                        <p>HackerOne Live Hacking Events and Meta bug bounty boards — rankings, reports and archived captures on their own page.</p>
+                    </div>
+                    <a class="col-btn col-btn--primary" href="../leaderboards.html">See the boards <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </aside>
+            </section>
+            <section class="col-cta" aria-labelledby="col-cta-title">
+                <div class="col-cta-inner">
+                    <div>
+                        <p class="eyebrow">Keep exploring</p>
+                        <h2 id="col-cta-title">More of the work.</h2>
+                        <p>Jump back to the portfolio archive for filtering across every content type.</p>
+                    </div>
+                    <div class="col-cta-actions">
+                        <a class="col-btn col-btn--primary" href="../index.html#archive">Browse full archive <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="col-btn" href="../index.html">Back to portfolio</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="col-footer">
+        <div class="col-footer-inner">
+            <div><strong>ADS DAWSON</strong><span>Security research · @0xmoose</span></div>
+            <nav class="col-footer-nav" aria-label="Footer">
+                <a href="../index.html">Work</a>
+                <a href="../publications/">Writing</a>
+                <a href="../cves.html">CVEs</a>
+                <a href="../leaderboards.html">Event boards</a>
+                <a href="https://github.com/GangGreenTemperTatum/speaking" target="_blank" rel="noopener noreferrer">Source</a>
+            </nav>
+            <p>© <span id="footer-year">2026</span> Ads Dawson · Accolades</p>
+        </div>
+    </footer>
+    <script src="../js/content-data.js"></script>
+    <script src="../js/collections.js"></script>
+</body>
+</html>
