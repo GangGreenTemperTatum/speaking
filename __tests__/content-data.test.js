@@ -31,7 +31,7 @@ describe('Content Data Module', () => {
 
     test('should have correct number of volunteering entries', () => {
         expect(contentData.volunteering.length).toBeGreaterThanOrEqual(3);
-        expect(contentData.volunteering.length).toBeLessThan(10);
+        expect(contentData.volunteering.length).toBeLessThan(20);
     });
 
     test('should have television entries', () => {

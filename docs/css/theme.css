@@ -497,6 +497,38 @@ iframe:focus-visible {
     top: 0;
 }
 
+.site-subnav {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    margin: 0 auto;
+    padding: var(--space-2) 0 0;
+    width: min(var(--max), 100%);
+}
+
+.site-subnav a {
+    align-items: center;
+    color: var(--ink);
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    min-height: 44px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.site-subnav a:hover,
+.site-subnav a:focus-visible,
+.site-subnav a[aria-current="page"] {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

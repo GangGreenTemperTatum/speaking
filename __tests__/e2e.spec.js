@@ -334,11 +334,69 @@ test.describe('Content Viewer E2E Tests', () => {
     });
 });
 
+test.describe('Collection Pages E2E Tests', () => {
+    test('should render every section hub with its records', async ({ page }) => {
+        const hubs = [
+            ['conferences/index.html', 'On stage.'],
+            ['podcasts/index.html', 'In conversation.'],
+            ['publications/index.html', 'Written down.'],
+            ['television/index.html', 'On air.'],
+            ['volunteering/index.html', 'Giving back.'],
+            ['accolades/index.html', 'Honors.']
+        ];
+
+        for (const [path, heading] of hubs) {
+            await page.goto(`${BASE_URL}/${path}`);
+            await expect(page.locator('h1')).toHaveText(heading);
+            await expect(page.locator('.collection-card').first()).toBeVisible();
+            await expect(page.locator('#collection-status')).not.toBeEmpty();
+        }
+    });
+
+    test('should filter a section hub and open a record', async ({ page }) => {
+        await page.goto(`${BASE_URL}/conferences/index.html`);
+        await expect(page.locator('.collection-card').first()).toBeVisible();
+        const initialCount = await page.locator('.collection-card').count();
+        expect(initialCount).toBeGreaterThan(1);
+
+        await page.fill('#collection-search', 'OWASP');
+        await expect.poll(() => page.locator('.collection-card').count()).toBeLessThan(initialCount);
+        await expect(page.locator('#collection-search')).toHaveValue('OWASP');
+
+        await page.fill('#collection-search', '');
+        await page.selectOption('#collection-year', '2025');
+        await expect.poll(async () => {
+            const years = await page.locator('.collection-card-year').allTextContents();
+            return years.length > 0 && years.every(year => year === '2025');
+        }).toBe(true);
+
+        await page.locator('.collection-card').first().click();
+        await expect(page).toHaveURL(/content-viewer\.html/);
+        await expect(page.locator('#view-title')).not.toBeEmpty();
+    });
+});
+
 test.describe('CVE Portfolio E2E Tests', () => {
+    test('should browse and filter the CVE hub', async ({ page }) => {
+        await page.goto(`${BASE_URL}/cves.html`);
+        await expect(page.locator('h1')).toHaveText('Published CVE records');
+        await expect(page.locator('.cve-card')).toHaveCount(15);
+        await page.fill('#cve-search', 'JetBrains');
+        await expect.poll(() => page.locator('.cve-card').count()).toBeGreaterThan(0);
+        await page.fill('#cve-search', 'no-such-cve-xyz');
+        await expect(page.locator('#cve-list .empty-state')).toContainText('No CVE records match');
+        await page.fill('#cve-search', '');
+        await page.selectOption('#cve-severity', 'MEDIUM');
+        await expect(page.locator('.cve-card[data-severity="MEDIUM"]').first()).toBeVisible();
+        await page.selectOption('#cve-severity', 'all');
+        await page.locator('.cve-card[href="cves.html?id=cve-2026-86490"]').click();
+        await expect(page).toHaveURL(/cves\.html\?id=cve-2026-86490/);
+    });
+
     test('should display the published CVE case file', async ({ page }) => {
         await page.goto(`${BASE_URL}/cves.html?id=cve-2026-86490`);
-        await expect(page.locator('h1')).toHaveText('Published CVE records');
-        await expect(page.locator('.cve-entry h2')).toHaveText('CVE-2026-86490');
+        await expect(page.locator('h1')).toHaveText('CVE-2026-86490');
+        await expect(page.locator('.cve-entry h2').first()).toContainText('JetBrains YouTrack');
         await expect(page.locator('.badge-severity')).toContainText('MEDIUM / 6.5');
         await expect(page.locator('.cve-entry')).toContainText('CWE-863');
         await expect(page.locator('a[href="https://hackerone.com/reports/3692256"]').first()).toBeVisible();

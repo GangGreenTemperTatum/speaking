@@ -487,6 +487,50 @@
 
 /* ---------- tabs + filters ---------- */
 
+.section-links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin: 0 0 var(--space-4);
+}
+
+.section-links-label {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.section-link {
+    align-items: center;
+    border-bottom: 1px dashed var(--ink-3);
+    color: var(--accent-ink);
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    gap: 0.4em;
+    letter-spacing: 0.05em;
+    min-height: 44px;
+    padding: 0.1em 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.section-link i {
+    font-size: 0.9em;
+}
+
+.section-link:hover,
+.section-link:focus-visible {
+    border-bottom-color: var(--ink);
+    color: var(--ink);
+}
+
 .content-tabs {
     display: flex;
     flex-wrap: wrap;

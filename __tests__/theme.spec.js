@@ -4,15 +4,18 @@ const PAGES = [
     { path: 'index.html', name: 'home' },
     { path: 'hackerone-2026.html', name: 'HackerOne #1' },
     { path: 'leaderboards.html', name: 'Event leaderboards' },
+    { path: 'cves.html', name: 'cve hub' },
     { path: 'cves.html?id=cve-2026-86490', name: 'cve case file' },
     { path: 'content-viewer.html?type=conference&id=blackhat-2026', name: 'conference case file' },
     { path: 'content-viewer.html?type=television&id=bbc-2026', name: 'television case file' },
     { path: 'content-viewer.html?type=television&id=bbc-ethical-hacking-2026-12-11', name: 'BBC ethical hacking case file' },
     { path: '404.html', name: '404' },
+    { path: 'conferences/index.html', name: 'conferences' },
     { path: 'podcasts/index.html', name: 'podcasts' },
     { path: 'publications/index.html', name: 'publications' },
     { path: 'television/index.html', name: 'television' },
-    { path: 'volunteering/index.html', name: 'volunteering' }
+    { path: 'volunteering/index.html', name: 'volunteering' },
+    { path: 'accolades/index.html', name: 'accolades' }
 ];
 
 const WIDTHS = [320, 375, 768, 1024, 1440];
@@ -441,15 +444,15 @@ test.describe('Interaction details', () => {
 
         await open(page, 'publications/index.html');
         const category = await page.evaluate(() => {
-            const sticker = document.querySelector('.intro-panel .skull-sticker');
-            const pattern = getComputedStyle(document.querySelector('.intro-panel'), '::before');
-            const box = sticker?.getBoundingClientRect();
+            const emblem = document.querySelector('.col-emblem');
+            const pattern = getComputedStyle(document.querySelector('.col-hero'), '::before');
+            const box = emblem?.getBoundingClientRect();
             return {
-                stickerWidth: box ? Math.round(box.width) : 0,
-                mask: (pattern.maskImage || pattern.webkitMaskImage || '').includes('skeleton-pattern')
+                emblemWidth: box ? Math.round(box.width) : 0,
+                mask: (pattern.maskImage || pattern.webkitMaskImage || '').includes('bug-pattern')
             };
         });
-        expect({ sticker: category.stickerWidth >= 56 }).toEqual({ sticker: true });
+        expect({ emblem: category.emblemWidth >= 120 }).toEqual({ emblem: true });
         expect({ mask: category.mask }).toEqual({ mask: true });
     });
 
@@ -524,7 +527,7 @@ test.describe('Interaction details', () => {
 
         await open(page, 'publications/index.html');
         const panel = await page.evaluate(() => {
-            const button = document.querySelector('.intro-panel .btn-back');
+            const button = document.querySelector('.col-cta .col-btn');
             button.focus();
             const style = getComputedStyle(button);
             return { colour: style.outlineColor, style: style.outlineStyle };
@@ -704,16 +707,12 @@ test.describe('Reduced motion', () => {
         expect(home.transition).toBeLessThanOrEqual(0.002);
 
         await open(page, 'publications/index.html');
-        const panels = await page.evaluate(() => {
-            const panel = document.querySelector('.comic-panel');
-            panel.classList.add('animate');
-            return {
-                animation: getComputedStyle(panel).animationName,
-                transition: parseFloat(getComputedStyle(panel).transitionDuration)
-            };
-        });
-        expect(panels.animation).toBe('none');
-        expect(panels.transition).toBeLessThanOrEqual(0.002);
+        const panels = await page.evaluate(() => ({
+            emblemAnimation: getComputedStyle(document.querySelector('.col-emblem')).animationName,
+            maskAnimation: getComputedStyle(document.querySelector('.col-hero'), '::before').animationName
+        }));
+        expect(panels.emblemAnimation).toBe('none');
+        expect(panels.maskAnimation).toBe('none');
 
         await open(page, 'leaderboards.html');
         const board = await page.evaluate(() => {

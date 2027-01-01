@@ -24,6 +24,15 @@
         television: 'Television',
         achievement: 'Achievement'
     };
+    const typeIcons = {
+        conference: 'fa-microphone-alt',
+        podcast: 'fa-podcast',
+        publication: 'fa-book',
+        volunteering: 'fa-hands-helping',
+        television: 'fa-tv',
+        achievement: 'fa-trophy'
+    };
+    const viewerIcon = document.getElementById('viewer-icon');
     const titleEl = document.getElementById('view-title');
     const subtitleEl = document.getElementById('view-subtitle');
     const eyebrowEl = document.getElementById('viewer-eyebrow');
@@ -169,6 +178,8 @@
         const date = record?.date || record?.dateStart;
         const year = record?.year || requestedYear;
 
+        document.body.dataset.contentType = typeCollections[type] ? type : 'portfolio';
+        if (viewerIcon) viewerIcon.className = `fas ${typeIcons[type] || 'fa-folder-open'}`;
         eyebrowEl.textContent = `${typeLabel} / case file`;
         titleEl.textContent = title;
         subtitleEl.textContent = description;
@@ -205,7 +216,12 @@
     function renderResources(record, contentPath) {
         const resources = [];
         if (record?.url) resources.push(resourceLink(type === 'publication' ? 'Read the original publication' : 'Open source link', record.url, 'fa-arrow-up-right-from-square'));
-        if (record?.videoUrl) resources.push(resourceLink('Watch video', record.videoUrl, 'fa-play'));
+        if (Array.isArray(record?.links)) {
+            for (const link of record.links) {
+                if (link && link.url) resources.push(resourceLink(link.label || 'Related link', link.url, link.icon || 'fa-link'));
+            }
+        }
+        if (record?.videoUrl) resources.push(resourceLink(type === 'conference' ? 'Watch the talk' : 'Watch video', record.videoUrl, 'fa-play'));
         if (record?.audioUrl) resources.push(resourceLink('Listen to audio', record.audioUrl, 'fa-volume-high'));
         if (contentPath) {
             resources.push(resourceLink('Browse archived materials', `https://github.com/GangGreenTemperTatum/speaking/tree/main/docs/${contentPath}`, 'fa-folder-open'));

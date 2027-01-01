@@ -48,7 +48,10 @@ Rules:
 - `.label`, `.meta-label`, `.eyebrow`: monospaced uppercase metadata.
 - `.skip-link` / `.visually-hidden`: keyboard bypass and screen-reader-only text.
 - Buttons: 44px minimum target, ink outline, hard shadow, translate on hover, visible `:focus-visible` ring. Focus colour flips to `--on-inverse` on footers and `--panel-ink` on saturated panels.
-- Pages own their component class names (`tab-btn`, `content-card`, `cve-entry`, `btn-read`, `comic-panel`); `theme.css` supplies the shared look.
+- Pages own their component class names (`tab-btn`, `content-card`, `collection-card`, `cve-entry`, `cve-card`, `col-emblem`); `theme.css` supplies the shared look.
+- **Collection hubs** (`conferences/`, `podcasts/`, `publications/`, `television/`, `volunteering/`, `accolades/`) share `css/collections.css` and `js/collections.js`. Each page sets `data-collection` / `data-accent` / `data-root` on `<body>`, has its own display headline, sticker emblem and copy, and renders its cards, search and year filter from `window.ContentData`. A first un-filtered record is promoted to a full-width featured card. Cards open the unified viewer (`content-viewer.html?type=…&id=…`) except the HackerOne #1 accolade, which opens `hackerone-2026.html`.
+- **CVE hub + case files**: `cves.html` renders a severity-accented searchable/filterable card grid; `cves.html?id=<id>` switches the same page into an individual case file with CVSS score panel, facts rail, timeline, CISA enrichment and references. Both live in `css/cves.css` and `js/cves.js`.
+- **Individual viewer**: `content-viewer.html` keeps its query-based route and markdown archive reader, but sets `data-content-type` on the body for per-type accent colours, an animated type emblem and accent rails/summary border.
 
 ## Homepage layout
 
@@ -58,7 +61,7 @@ The homepage uses an editorial rhythm borrowed structurally, not visually, from 
 - A compact `.hero-proof` box under the podcast line surfaces the #1 HackerOne BBP result above the fold and links to the full strip. Below the hero, a full-width `.story-callout` banner links to `hackerone-2026.html`; it is followed by a full-bleed hairline `Honors & affiliations` strip: eight linked tiles, 8-up at wide screens, 4-up on tablets and 2-up on phones, plus a `.strip-more` bar linking to `leaderboards.html`.
 - A `Focus` band on the surface token then frames three practice areas (AI red teaming, security research, talks & media) under a display “What I do” heading, with hairline dividers and direct archive links. A compact podcast band follows with three outlined platform boxes (Website, Apple Podcasts, Spotify).
 - `01 / Archive` and `02 / Contact` kickers sit above the main archive and closing band. The Play section is labelled without a number because it is a secondary break, not the primary archive.
-- The archive keeps thick sticker cards but gets a 320px minimum track and a wider 1400px page at ≥1201px, so cards stay readable rather than collapsing into a tight three-up wall. The game/archive split stacks below 1200px. The newest archive item spans the full grid as an editorial lead with a Latest tag; the visible result count sits beside the Published work heading.
+- The archive keeps thick sticker cards but gets a 320px minimum track and a wider 1400px page at ≥1201px, so cards stay readable rather than collapsing into a tight three-up wall. A `.section-links` row above the tabs links to each collection hub. The game/archive split stacks below 1200px. The newest archive item spans the full grid as an editorial lead with a Latest tag; the visible result count sits beside the Published work heading.
 - A `.contact-band` closes the page with a display heading and outlined link buttons; the dark `.footer-inner` is a three-column colophon.
 - Hairline = structure (mast, section boundaries, strip grid, closing band, colophon). Thick borders, radii and hard shadows = sticker objects (cards, tabs, buttons, Doom). Tokens: `--rule`, `--page-gutter`, `--bw-hair`, `--shadow-sm`, `--radius-xs`.
 

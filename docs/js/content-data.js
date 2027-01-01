@@ -946,6 +946,11 @@ const publications = [
         publisher: "Meta Bug Bounty",
         description: "Meta announced an open-source MCP server and API endpoints for FBDL, based on community tooling started during MBBRC 2026 and extended by Meta so researchers can manage test-environment runs from their own AI-agent workflows.",
         url: "publications/meta/2026/july/fbdl-goes-agentic-meta-bug-bounty.html",
+        links: [
+            { label: "Meta PDF", url: "publications/meta/2026/july/fbdl-goes-agentic-meta-bug-bounty.pdf" },
+            { label: "LinkedIn post — Samuel Cohen", url: "https://www.linkedin.com/posts/samuel-cohen-817896198_bugbounty-securityresearch-ai-share-7482445371919736832-IKeW/" },
+            { label: "LinkedIn post — Ads Dawson", url: "https://www.linkedin.com/posts/adamdawson0_this-is-so-dope-i-had-the-incredible-opportunity-share-7482454598335541249-CRAK/" }
+        ],
         icon: "fab fa-meta",
         year: "2026",
         type: "publication",
@@ -994,6 +999,10 @@ const publications = [
         publisher: "arXiv",
         description: "Co-authored with Adrian Wood. Introduces a benchmark for evaluating operational stealth in autonomous security agents across 14 scenarios and six OPSEC dimensions. No model exceeds 54% safe success rate when requiring both task completion and stealth compliance.",
         url: "https://arxiv.org/abs/2607.26314",
+        links: [
+            { label: "StealthBench website", url: "https://stealthbench.com" },
+            { label: "Hugging Face dataset", url: "https://huggingface.co/datasets/0xmoose/stealthbench" }
+        ],
         icon: "fas fa-file-alt",
         year: "2026",
         type: "publication",
@@ -1163,6 +1172,10 @@ const publications = [
         publisher: "BugCrowd",
         description: "Bugcrowd's Hacker Culture Manual celebrates hacker culture and includes Ads Dawson among the contributing hackers featured in the manual.",
         url: "https://www.bugcrowd.com/blog/the-hacker-culture-manual/",
+        links: [
+            { label: "Local HTML archive", url: "publications/bugcrowd/The Hacker Culture Manual ｜ @Bugcrowd (8_15_2026 7：25：10 PM).html" },
+            { label: "PDF archive", url: "publications/bugcrowd/Bugcrowds-Hacker-Culture-Manual_2026Digital-Spreads.pdf" }
+        ],
         icon: "fas fa-bug",
         year: "2026",
         type: "publication",
@@ -1199,6 +1212,9 @@ const publications = [
         publisher: "Dreadnode",
         description: "Research where AI models crushed a cybersecurity challenge that 94% of human hackers fail.",
         url: "https://dreadnode.io/blog/ai-red-teaming-case-study-claude-sonnet-solves-turtle",
+        links: [
+            { label: "Local HTML archive", url: "publications/dreadnode/AI Red Teaming Case Study： Claude 3.7 Sonnet Solves the Turtle Challenge ｜ Dreadnode (6_23_2026 2：35：49 PM).html" }
+        ],
         icon: "fas fa-skull",
         year: "2025",
         type: "publication",
@@ -1211,6 +1227,9 @@ const publications = [
         publisher: "Dreadnode",
         description: "Introduction to AIRTBench, an AI red teaming framework testing LLMs against CTF challenges.",
         url: "https://dreadnode.io/blog/ai-red-team-benchmark",
+        links: [
+            { label: "Local HTML archive", url: "publications/dreadnode/Do LLM Agents Have AI Red Team Capabilities？ We Built a Benchmark to Find Out ｜ Dreadnode (6_23_2026 2：34：50 PM).html" }
+        ],
         icon: "fas fa-skull",
         year: "2025",
         type: "publication",
@@ -1392,6 +1411,9 @@ const publications = [
         publisher: "Lakera",
         description: "Contributing advisor to the Lakera 2024 GenAI Security Readiness Report",
         url: "https://lakera-marketing-public.s3.eu-west-1.amazonaws.com/Lakera_AI_Global_GenAI_Security_Readiness_Report.pdf",
+        links: [
+            { label: "Archived PDF", url: "publications/Lakera_AI_Global_GenAI_Security_Readiness_Report.pdf" }
+        ],
         icon: "fas fa-shield-alt",
         year: "2024",
         type: "publication",
@@ -1404,6 +1426,9 @@ const publications = [
         publisher: "Lakera",
         description: "Contributing advisor to the Lakera 2025 GenAI Security Readiness Report",
         url: "https://www.lakera.ai/genai-security-report-2025",
+        links: [
+            { label: "Local HTML archive", url: "publications/Lakera’s 2025 GenAI Security Readiness Report (10_22_2025 8：09：13 AM).html" }
+        ],
         icon: "fas fa-shield-alt",
         year: "2025",
         type: "publication",
@@ -1420,6 +1445,54 @@ const publications = [
         year: "2023",
         type: "publication",
         date: "2023-08-01",
+        featured: true
+    },
+    {
+        id: "bugcrowd-jeopardy-terminator",
+        title: "From Jeopardy! to The Terminator: AI vs. AGI vs. ASI",
+        publisher: "BugCrowd",
+        description: "I’ll be back (but first, let’s win Jeopardy!)",
+        url: "https://www.bugcrowd.com/blog/from-jeopardy-to-the-terminator-ai-vs-agi-vs-asi/",
+        icon: "fas fa-newspaper",
+        year: "2023",
+        type: "publication",
+        date: "2023-01-01",
+        featured: true
+    },
+    {
+        id: "bugcrowd-defining-ai-vulnerabilities",
+        title: "Defining and Prioritizing AI Vulnerabilities for Security Testing",
+        publisher: "BugCrowd",
+        description: "VRT version 1.12",
+        url: "https://www.bugcrowd.com/blog/defining-and-prioritizing-ai-vulnerabilities-for-security-testing/",
+        icon: "fas fa-newspaper",
+        year: "2023",
+        type: "publication",
+        date: "2023-01-01",
+        featured: true
+    },
+    {
+        id: "bugcrowd-12-hacker-battlestations",
+        title: "The 12 Hacker “Battlestations” of the Holidays",
+        publisher: "BugCrowd",
+        description: "On the 12th day of Christmas, a hacker gave to me…",
+        url: "https://www.bugcrowd.com/blog/the-12-hacker-battlestations-of-the-holidays/",
+        icon: "fas fa-newspaper",
+        year: "2024",
+        type: "publication",
+        date: "2024-12-01",
+        featured: true
+    },
+    {
+        id: "packt-llm-security-handbook-chapter-8",
+        title: "LLM Security Handbook - Chapter 8: Mitigating LLM Risks",
+        publisher: "Packt",
+        description: "Strategies and techniques for mitigating risks in LLM applications.",
+        url: "https://www.packtpub.com/en-ca/product/ai-native-llm-security-9781836203742",
+        icon: "fas fa-book",
+        year: "2024",
+        type: "publication",
+        date: "2024-01-01",
         featured: true
     },
     {
@@ -1534,6 +1607,113 @@ const volunteering = [
         icon: "fas fa-shield-virus",
         year: "2023",
         url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "defcon-appsec-village-volunteer",
+        title: "Volunteer Staff – AppSec Village",
+        organization: "DEF CON",
+        description: "Support event operations, speaker coordination, and hands-on content delivery in a village dedicated to appsec research and education.",
+        sector: "Science & Technology",
+        date: "Jun 2024 – Present",
+        dateStart: "2024-06-01",
+        icon: "fas fa-users",
+        year: "2024",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "owasp-aivss-founding-member",
+        title: "Founding Technical Member – OWASP AIVSS",
+        organization: "OWASP Agentic AI Vulnerability Scoring System",
+        description: "Founding technical contributor to OWASP AIVSS, a framework for scoring vulnerabilities in agentic AI systems. Helped define scoring metrics, develop the scoring calculator roadmap, and shape the launch of OWASP's first standardized AI vulnerability scoring system.",
+        sector: "Science & Technology",
+        date: "Jun 2025 – Present",
+        dateStart: "2025-06-01",
+        icon: "fas fa-chart-line",
+        year: "2025",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "owasp-chapter-lead",
+        title: "Board Member & Chapter Lead",
+        organization: "OWASP Vancouver & Toronto",
+        description: "Chapter Lead and Technical Leader for OWASP Vancouver and Toronto. Organise and curate technical talks, workshops and community events, mentor contributors, and shape OWASP projects at chapter level.",
+        sector: "Science & Technology",
+        date: "Sep 2023 – Present",
+        dateStart: "2023-09-01",
+        icon: "fas fa-users",
+        year: "2023",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "defcon-wall-of-sheep",
+        title: "Village Board / Volunteer – Wall of Sheep, Packet Hacking Village",
+        organization: "DEF CON",
+        description: "Contributing to cybersecurity education and awareness through hands-on demonstrations and community engagement at one of the world's largest hacker conferences.",
+        sector: "Science & Technology",
+        date: "Aug 2023 – Present",
+        dateStart: "2023-08-01",
+        icon: "fas fa-network-wired",
+        year: "2023",
+        url: "https://www.wallofsheep.com/pages/packet-hacking-village",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "owasp-asvs-contributor",
+        title: "Technical Expert Contributor",
+        organization: "OWASP Application Security Verification Standard (ASVS)",
+        description: "Contributor to ASVS, focusing on improving test cases, reviewing security controls, and aligning requirements with modern threat models.",
+        sector: "Science & Technology",
+        date: "Jan 2023 – Present",
+        dateStart: "2023-01-01",
+        icon: "fas fa-check-double",
+        year: "2023",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "packt-technical-reviewer",
+        title: "Technical Reviewer",
+        organization: "Packt Publishing",
+        description: "Reviewed technical content across multiple titles: Adversarial AI, Reverse Engineering Cookbook, and Executive's Cybersecurity Program Handbook.",
+        sector: "Education",
+        date: "Jul 2023 – Present",
+        dateStart: "2023-07-01",
+        icon: "fas fa-book-open",
+        year: "2023",
+        url: "https://github.com/PacktPublishing/Adversarial-AI",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "springer-technical-reviewer",
+        title: "Technical Reviewer",
+        organization: "Springer Publishing",
+        description: "Reviewed Generative AI Security – Theories and Practices. Provided technical expertise on AI security frameworks and methodologies.",
+        sector: "Education",
+        date: "Nov 2023 – Jan 2024",
+        dateStart: "2023-11-01",
+        icon: "fas fa-book",
+        year: "2023",
+        url: "https://link.springer.com/book/9783031542510",
+        type: "volunteering",
+        featured: true
+    },
+    {
+        id: "gvfb-volunteer",
+        title: "Volunteer Staff",
+        organization: "Greater Vancouver Food Bank",
+        description: "Supporting community food security initiatives through direct service and volunteer coordination in the Greater Vancouver area.",
+        sector: "Health",
+        date: "Aug 2023 – Present",
+        dateStart: "2023-08-01",
+        icon: "fas fa-utensils",
+        year: "2023",
         type: "volunteering",
         featured: true
     }

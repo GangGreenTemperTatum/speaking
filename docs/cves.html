@@ -21,19 +21,32 @@
             </button>
             <span class="brand-mark">ADS DAWSON <span>/</span> SECURITY RESEARCH</span>
         </nav>
+        <nav class="site-subnav" aria-label="Site">
+            <a href="index.html#archive">Work</a>
+            <a href="cves.html" aria-current="page">CVEs</a>
+            <a href="publications/index.html">Writing</a>
+            <a href="https://www.criticalthinkingpodcast.io/" target="_blank" rel="noopener noreferrer">Podcast</a>
+            <a href="index.html#contact">Connect</a>
+        </nav>
         <div class="case-header-content">
-            <p class="eyebrow">Security research / case files</p>
-            <h1>Published CVE records</h1>
-            <p class="header-dek">A precise record of vulnerabilities disclosed through coordinated reporting, with the public CVE data and supporting disclosure references kept together.</p>
+            <p class="eyebrow" id="cve-eyebrow">Security research / case files</p>
+            <h1 id="cve-title">Published CVE records</h1>
+            <p class="header-dek" id="cve-dek">A precise record of vulnerabilities disclosed through coordinated reporting, with the public CVE data and supporting disclosure references kept together.</p>
             <div class="header-meta" role="group" aria-label="Collection summary">
-                <span id="cve-count">Loading records…</span>
-                <span>Updated as records are published</span>
+                <span id="cve-count" role="status" aria-live="polite" aria-atomic="true">Loading records…</span>
+                <span id="cve-meta-note">Updated as records are published</span>
             </div>
         </div>
     </header>
 
     <main class="case-main" id="main" tabindex="-1">
-        <div id="cve-list" class="cve-list" aria-busy="true"></div>
+        <div class="cve-toolbar" id="cve-toolbar">
+            <input type="search" id="cve-search" placeholder="Search CVE, vendor or product…" aria-label="Search CVE records">
+            <select id="cve-severity" aria-label="Filter CVE records by severity">
+                <option value="all">All severities</option>
+            </select>
+        </div>
+        <div id="cve-list" class="cve-grid" aria-busy="true"></div>
         <noscript>
             <p class="empty-state">JavaScript is required to load the CVE records. Return to the <a href="index.html">main portfolio</a>.</p>
         </noscript>
@@ -41,6 +54,7 @@
 
     <footer class="case-footer">
         <a href="index.html">Ads Dawson</a>
+        <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer">CVE Program</a>
         <span>Public record links open the authoritative source.</span>
     </footer>
 
